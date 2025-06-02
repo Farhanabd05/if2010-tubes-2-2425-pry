@@ -1,0 +1,34 @@
+package com.labpro.Logistic;
+
+public class Dimension {
+        private double length; // in mm
+        private double width; // in mm
+        private double height; // in mm
+        
+        public Dimension(double length, double width, double height) {
+                this.length = length;
+                this.width = width;
+                this.height = height;
+        }
+        
+        public double getLength() {
+                return this.length;
+        }
+        
+        public double getWidth() {
+                return this.width;
+        }
+        
+        public double getHeight() {
+                return this.height;
+        }
+
+        public double getVolume() {
+                return this.length * this.width * this.height; // volume in cubic mm
+        }
+        
+        @Override
+        public String toString() {
+                return String.format("Dimensions{length=%.2f mm, width=%.2f mm, height=%.2f mm}", this.length, this.width, this.height);
+        }
+}
