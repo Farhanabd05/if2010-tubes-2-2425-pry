@@ -1,4 +1,4 @@
-package com.labpro;
+package com.labpro.Logistic;
 
 public class InternationalShipment extends Shipment{
     private String taxCode;
