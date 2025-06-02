@@ -1,0 +1,51 @@
+package com.labpro.Logistic;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.HashMap;
+/**
+ * Generic repository class that can store any type of object
+ * and retrieve it by its ID.
+ *
+ * @param <T> the type of objects to be stored in the repository
+ */
+class GenericRepository<T>{
+    protected final Map<Integer, T> dataStore = new HashMap<>();
+    protected final Function<T, Integer> idGetter;
+
+    public GenericRepository(Function<T, Integer> idGetter) {
+        this.idGetter = idGetter;
+    }
+    public void add(T item) {
+        int id = idGetter.apply(item);
+        dataStore.put(id, item);
+    }
+    public T get(int id) {
+        return dataStore.get(id);
+    }
+    public void remove(int id) {
+        dataStore.remove(id);
+    }
+    public boolean contains(int id) {
+        return dataStore.containsKey(id);
+    }
+    public Map<Integer, T> getAll() {
+        return new HashMap<>(dataStore);
+    }
+    public int size() {
+        return dataStore.size();
+    }
+    public void clear() {
+        dataStore.clear();
+    }
+    public boolean isEmpty() {
+        return dataStore.isEmpty();
+    }
+    public void update(T item) {
+        int id = idGetter.apply(item);
+        if (dataStore.containsKey(id)) {
+            dataStore.put(id, item);
+        } else {
+            throw new IllegalArgumentException("Item with ID " + id + " does not exist.");
+        }
+    }
+}
