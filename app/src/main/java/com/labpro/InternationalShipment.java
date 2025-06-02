@@ -16,12 +16,18 @@ public class InternationalShipment extends Shipment{
         return taxCode;
     }
     public void setTaxCode(String taxCode) {
+        if (taxCode == null || taxCode.isEmpty()) {
+            throw new IllegalArgumentException("Tax code cannot be null or empty");
+        }
         this.taxCode = taxCode;
     }
     public String getFilepath() {
         return filepath;
     }
     public void setFilepath(String filepath) {
+        if (filepath == null || filepath.isEmpty()) {
+            throw new IllegalArgumentException("Filepath cannot be null or empty");
+        }
         this.filepath = filepath;
     }
     @Override
