@@ -17,8 +17,95 @@ enum ShipmentType{
     INTERNASIONAL
 }
 
+class Dimension {
+    private double length; // in mm
+    private double width; // in mm
+    private double height; // in mm
+
+    public Dimension(double length, double width, double height) {
+        this.length = length;
+        this.width = width;
+        this.height = height;
+    }
+
+    public double getLength() {
+        return length;
+    }
+
+    public double getWidth() {
+        return width;
+    }
+
+    public double getHeight() {
+        return height;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("Dimensions{length=%.2f mm, width=%.2f mm, height=%.2f mm}", length, width, height);
+    }
+}
+
+enum ParcelStatus {
+    REGISTERED,
+    ASSIGNED,
+    IN_TRANSIT,
+    DELIVERED,
+    FAILED,
+}
+
 class Parcel{
-    public int id;
+    private static int counter = 0;
+    // id parcel (unik, auto increment)
+    private int id;
+    private Dimension dimension;
+    private double weight; // in grams
+    private String itemType; // e.g. electronics, clothing, etc.
+    private ParcelStatus parcelStatus;
+    public Parcel(Dimension dimension, double weight, String itemType) {
+        this.id = ++counter;
+        this.dimension = dimension;
+        this.weight = weight;
+        this.itemType = itemType;
+        this.parcelStatus = ParcelStatus.REGISTERED;
+    }
+
+    // getter
+    public int getId() {
+        return id;
+    }
+
+    public Dimension getDimension() {
+        return dimension;
+    }
+
+    public double getWeight() {
+        return weight;
+    }
+
+    public String getItemType() {
+        return itemType;
+    }
+
+    public ParcelStatus getParcelStatus() {
+        return parcelStatus;
+    }
+
+    @Override
+    public String toString() {
+        // ANSI color codes
+        String RESET = "\u001B[0m"; String BOLD = "\u001B[1m"; String CYAN = "\u001B[36m";
+        String GREEN = "\u001B[32m"; String YELLOW = "\u001B[33m"; String RED = "\u001B[31m";
+        String BLUE = "\u001B[34m"; String MAGENTA = "\u001B[35m";
+
+        return BOLD + CYAN + "Parcel{" + RESET +
+                "\n  " + YELLOW + "id=" + RESET + GREEN + id + RESET +
+                "\n  " + YELLOW + "dimension=" + RESET + BLUE + dimension + RESET +
+                "\n  " + YELLOW + "weight=" + RESET + MAGENTA + String.format("%.2f g", weight) + RESET +
+                "\n  " + YELLOW + "itemType='" + RESET + GREEN + itemType + RESET + "'" +
+                "\n  " + YELLOW + "parcelStatus=" + RESET + RED + parcelStatus + RESET +
+                "\n" + BOLD + CYAN + '}' + RESET;
+    }
 }
 
 class ShipmentLog{
@@ -223,8 +310,11 @@ public class Shipment {
         System.out.println(shipment);
 
         // Tambahkan parcel
-        Parcel parcel1 = new Parcel();
-        parcel1.id = 1;
+        Dimension dimension1 = new Dimension(300, 200, 100); // in mm
+        Parcel parcel1 = new Parcel(dimension1, 1500, "Electronics");
+        System.out.println("Adding a parcel:");
+        System.out.println(parcel1);
+        // Tambahkan parcel ke shipment
         shipment.addParcel(parcel1);
         System.out.println("After adding a parcel:");
         System.out.println(shipment);
