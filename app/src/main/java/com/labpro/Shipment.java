@@ -13,7 +13,7 @@ enum ShipmentStatus {
 }
 
 enum ShipmentType{
-    DOMESTIK,
+    DOMESTIC,
     INTERNASIONAL
 }
 
@@ -91,12 +91,35 @@ class Parcel{
         return parcelStatus;
     }
 
+    // setter
+    public void setParcelStatus(ParcelStatus parcelStatus) {
+        if (parcelStatus == null) {
+            throw new IllegalArgumentException("Parcel status cannot be null");
+        }
+        this.parcelStatus = parcelStatus;
+    }
+    public void setDimension(Dimension dimension) {
+        if (dimension == null) {
+            throw new IllegalArgumentException("Dimension cannot be null");
+        }
+        this.dimension = dimension;
+    }
+    public void setWeight(double weight) {
+        if (weight <= 0) {
+            throw new IllegalArgumentException("Weight must be greater than zero");
+        }
+        this.weight = weight;
+    }
+    public void setItemType(String itemType) {
+        if (itemType == null || itemType.isEmpty()) {
+            throw new IllegalArgumentException("Item type cannot be null or empty");
+        }
+        this.itemType = itemType;
+    }
     @Override
     public String toString() {
         // ANSI color codes
-        String RESET = "\u001B[0m"; String BOLD = "\u001B[1m"; String CYAN = "\u001B[36m";
-        String GREEN = "\u001B[32m"; String YELLOW = "\u001B[33m"; String RED = "\u001B[31m";
-        String BLUE = "\u001B[34m"; String MAGENTA = "\u001B[35m";
+        String RESET = "\u001B[0m"; String BOLD = "\u001B[1m"; String CYAN = "\u001B[36m";String GREEN = "\u001B[32m"; String YELLOW = "\u001B[33m"; String RED = "\u001B[31m";String BLUE = "\u001B[34m"; String MAGENTA = "\u001B[35m";
 
         return BOLD + CYAN + "Parcel{" + RESET +
                 "\n  " + YELLOW + "id=" + RESET + GREEN + id + RESET +
@@ -131,24 +154,21 @@ class ShipmentLog{
     }
     // setter
     public void setShipmentStatus(ShipmentStatus shipmentStatus) {
-        if (shipmentStatus != null) {
-            this.shipmentStatus = shipmentStatus;
-        } else {
+        if (shipmentStatus == null) {
             throw new IllegalArgumentException("Shipment status cannot be null");
         }
+        this.shipmentStatus = shipmentStatus;
     }
     public void setMsg(String msg) {
-        if (msg != null && !msg.isEmpty()) {
-            this.msg = msg;
-        } else {
+        if (msg == null || msg.isEmpty()) {
             throw new IllegalArgumentException("Message cannot be null or empty");
         }
+        this.msg = msg;
     }
     @Override
     public String toString() {
         // ANSI color codes
-        String RESET = "\u001B[0m"; String BOLD = "\u001B[1m"; String CYAN = "\u001B[36m";
-        String GREEN = "\u001B[32m"; String YELLOW = "\u001B[33m"; String RED = "\u001B[31m";
+        String RESET = "\u001B[0m"; String BOLD = "\u001B[1m"; String CYAN = "\u001B[36m";String GREEN = "\u001B[32m"; String YELLOW = "\u001B[33m"; String RED = "\u001B[31m";
 
         return BOLD + CYAN + "ShipmentLog{" + RESET +
                 "\n  " + YELLOW + "timestamp=" + RESET + CYAN + timestamp + RESET +
@@ -248,44 +268,48 @@ public class Shipment {
     }
     //  tambahkan setter
     public void setShipmentStatus(ShipmentStatus shipmentStatus) {
-        if (shipmentStatus != null) {
-            this.shipmentStatus = shipmentStatus;
-        } else {
+        if (shipmentStatus == null) {
             throw new IllegalArgumentException("Shipment status cannot be null");
         }
+        this.shipmentStatus = shipmentStatus;
     }
     public void setCourierName(String courier_name) {
-        if (courier_name != null && !courier_name.isEmpty()) {
-            this.courier_name = courier_name;
-        } else {
+        if (courier_name == null || courier_name.isEmpty()) {
             throw new IllegalArgumentException("Courier name cannot be null or empty");
         }
+        this.courier_name = courier_name;
     }
     // tambahkan method untuk menambahkan parcel
     public void addParcel(Parcel parcel) {
-        if (parcel != null) {
-            this.parcels.add(parcel);
-        } else {
+        if (parcel == null) {
             throw new IllegalArgumentException("Parcel cannot be null");
         }
+        parcel.setParcelStatus(ParcelStatus.ASSIGNED); // set status parcel ke ASSIGNED
+        this.parcels.add(parcel);
+        this.shipmentStatus = ShipmentStatus.DIPROSES; // update shipment status
+        this.date_update = LocalDateTime.now(); // update date_update
+        // tambahkan log untuk penambahan parcel
+        ShipmentLog log = new ShipmentLog();
+        log.setShipmentStatus(this.shipmentStatus);
+        log.setMsg("Parcel added with ID: " + parcel.getId() + ", Item Type: " + parcel.getItemType());
+        this.logs.add(log);
     }
 
     // tambahkan method untuk menambahkan log
     public void addLog(ShipmentLog log) {
-        if (log != null) {
-            this.logs.add(log);
-            this.date_update = LocalDateTime.now(); // update date_update setiap kali log ditambahkan
-        } else {
+        if (log == null) {
             throw new IllegalArgumentException("Log cannot be null");
         }
+        log.setShipmentStatus(this.shipmentStatus);
+        log.setMsg("Log added for shipment ID: " + this.id);
+        this.logs.add(log);
+        this.date_update = LocalDateTime.now(); 
     }
 
     @Override
     public String toString() {
         // ANSI color codes
-        String RESET = "\u001B[0m";String BOLD = "\u001B[1m";String CYAN = "\u001B[36m";
-        String GREEN = "\u001B[32m";String YELLOW = "\u001B[33m";String BLUE = "\u001B[34m";
-        String MAGENTA = "\u001B[35m";String RED = "\u001B[31m";
+        String RESET = "\u001B[0m";String BOLD = "\u001B[1m";String CYAN = "\u001B[36m";String GREEN = "\u001B[32m";String YELLOW = "\u001B[33m";String BLUE = "\u001B[34m";String MAGENTA = "\u001B[35m";String RED = "\u001B[31m";
 
         return BOLD + CYAN + "Shipment{" + RESET +
                 "\n  " + YELLOW + "id=" + RESET + GREEN + id + RESET +
@@ -306,7 +330,7 @@ public class Shipment {
     }
     // buat testing
     public static void main(String[] args) {
-        Shipment shipment = new Shipment("jokowi","Jakarta", ShipmentType.DOMESTIK, "John Doe", 1234567890L, "Jane Doe", 9876543210L);
+        Shipment shipment = new Shipment("jokowi","Jakarta", ShipmentType.DOMESTIC, "John Doe", 1234567890L, "Jane Doe", 9876543210L);
         System.out.println(shipment);
 
         // Tambahkan parcel

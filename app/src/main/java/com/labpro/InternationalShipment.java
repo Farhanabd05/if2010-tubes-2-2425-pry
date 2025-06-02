@@ -1,0 +1,47 @@
+package com.labpro;
+
+public class InternationalShipment extends Shipment{
+    private String taxCode;
+    private String filepath; //pdf
+
+    // Color constants
+    String RESET = "\033[0m";String BOLD = "\033[1m";String RED = "\033[31m";String GREEN = "\033[32m";String YELLOW = "\033[33m";String BLUE = "\033[34m";String MAGENTA = "\033[35m";String CYAN = "\033[36m";
+
+    public InternationalShipment(String courier_name, String destination, String sender_name, long sender_phone, String receiver_name, long receiver_phone, String taxCode, String filepath) {
+        super(courier_name, destination, ShipmentType.INTERNASIONAL, sender_name, sender_phone, receiver_name, receiver_phone);
+        this.taxCode = taxCode;
+        this.filepath = filepath;
+    }
+    public String getTaxCode() {
+        return taxCode;
+    }
+    public void setTaxCode(String taxCode) {
+        this.taxCode = taxCode;
+    }
+    public String getFilepath() {
+        return filepath;
+    }
+    public void setFilepath(String filepath) {
+        this.filepath = filepath;
+    }
+    @Override
+    public String toString() {
+        return BOLD + CYAN + "InternationalShipment{" + RESET +
+                "\n  " + YELLOW + "taxCode='" + RESET + GREEN + taxCode + RESET + "'" +
+                "\n  " + YELLOW + "filepath='" + RESET + BLUE + filepath + RESET + "'" +
+                "\n  " + YELLOW + "courier_name='" + RESET + BLUE + super.getCourierName() + RESET + "'" +
+                "\n  " + YELLOW + "destination='" + RESET + GREEN + super.getDestination() + RESET + "'" +
+                "\n  " + YELLOW + "shipmentType=" + RESET + BLUE + super.getShipmentType() + RESET +
+                "\n  " + YELLOW + "sender_name='" + RESET + GREEN + super.getSenderName() + RESET + "'" +
+                "\n  " + YELLOW + "sender_phone=" + RESET + GREEN + super.getSenderPhone() + RESET +
+                "\n  " + YELLOW + "receiver_name='" + RESET + BLUE + super.getReceiverName() + RESET + "'" +
+                "\n  " + YELLOW + "receiver_phone=" + RESET + BLUE + super.getReceiverPhone() + RESET +
+                "\n" + BOLD + CYAN + '}' + RESET;
+    } 
+
+    // main
+    public static void main(String[] args) {
+        InternationalShipment shipment = new InternationalShipment("DHL", "New York", "Alice", 1234567890L, "Bob", 9876543210L, "TAX12345", "/path/to/document.pdf");
+        System.out.println(shipment);
+    }
+}
