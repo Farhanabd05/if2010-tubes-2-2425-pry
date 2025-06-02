@@ -23,6 +23,28 @@ public class Dimension {
                 return this.height;
         }
 
+        public double setLength(double length) {
+                if (length <= 0) {
+                        throw new IllegalArgumentException("Length must be greater than zero");
+                }
+                this.length = length;
+                return this.length;
+        }
+        public double setWidth(double width) {
+                if (width <= 0) {
+                        throw new IllegalArgumentException("Width must be greater than zero");
+                }
+                this.width = width;
+                return this.width;
+        }
+        public double setHeight(double height) {
+                if (height <= 0) {
+                        throw new IllegalArgumentException("Height must be greater than zero");
+                }
+                this.height = height;
+                return this.height;
+        }
+
         public double getVolume() {
                 return this.length * this.width * this.height; // volume in cubic mm
         }
