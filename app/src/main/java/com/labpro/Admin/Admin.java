@@ -46,20 +46,20 @@ public class Admin {
      */
     public void addCourier(Courier courier) {
         // placeholder: nanti panggil 
-        courierRepo.add(courier);
         Objects.requireNonNull(courier, "Courier tidak boleh null");
+        courierRepo.add(courier);
         System.out.println("Menambahkan kurir: " + courier.getName());
     }
     public void addParcel(Parcel parcel) {
         // placeholder: nanti panggil 
-        parcelRepo.add(parcel);
         Objects.requireNonNull(parcel, "Parcel tidak boleh null");
+        parcelRepo.add(parcel);
         System.out.println("Menambahkan parcel: " + parcel.getItemType());
     }
     public void addShipment(Shipment shipment) {
         // placeholder: nanti panggil 
-        shipmentRepo.add(shipment);
         Objects.requireNonNull(shipment, "Shipment tidak boleh null");
+        shipmentRepo.add(shipment);
         System.out.println("Menambahkan shipment: " + shipment.getDestination());
     }
 
@@ -120,20 +120,20 @@ public class Admin {
      */
     public void updateCourier(Courier courier) {
         // placeholder: nanti panggil 
-        courierRepo.update(courier);
         Objects.requireNonNull(courier, "Courier tidak boleh null");
+        courierRepo.update(courier);
         System.out.println("Mengupdate kurir: " + courier.getName());
     }
     public void updateParcel(Parcel parcel) {
         // placeholder: nanti panggil 
-        parcelRepo.update(parcel);
         Objects.requireNonNull(parcel, "Parcel tidak boleh null");
+        parcelRepo.update(parcel);
         System.out.println("Mengupdate parcel: " + parcel.getItemType());
     }
     public void updateShipment(Shipment shipment) {
         // placeholder: nanti panggil 
-        shipmentRepo.update(shipment);
         Objects.requireNonNull(shipment, "Shipment tidak boleh null");
+        shipmentRepo.update(shipment);
         System.out.println("Mengupdate shipment: " + shipment.getDestination());
     }
     /**
