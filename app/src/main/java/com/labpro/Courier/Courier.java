@@ -9,21 +9,14 @@ public class Courier {
     private String phoneNumber;
     private boolean isDeleted;
     private String photoPath;
-    // tanggal lahir
-    private LocalDate birthDate; // Uncomment if you want to use birth date
+    private LocalDate birthDate;
     public Courier(String name, Gender gender, String phoneNumber, String photoPath, LocalDate birthDate) {
-        if (name == null || name.isEmpty()) throw new IllegalArgumentException("Name cannot be null or empty");
-        if (gender == null) throw new IllegalArgumentException("Gender cannot be null");
-        if (phoneNumber == null || phoneNumber.length() < 10 || phoneNumber.length() > 15) throw new IllegalArgumentException("Phone number must be between 10 and 15 digits");
-        if (photoPath == null || photoPath.isEmpty()) throw new IllegalArgumentException("Photo path cannot be null or empty");
-        if (birthDate == null) throw new IllegalArgumentException("Birth date cannot be null");
-        this.id = ++counter;
-        this.name = name;
-        this.gender = gender;
-        this.phoneNumber = phoneNumber;
-        this.isDeleted = false;
-        this.photoPath = photoPath;
-        this.birthDate = birthDate; // Uncomment if you want to use birth date
+        this.setId(++counter);
+        this.setName(name);
+        this.setGender(gender);
+        this.setPhoneNumber(phoneNumber);
+        this.setPhotoPath(photoPath);
+        this.setBirthDate(birthDate);
     }
 
     // Getters and Setters
@@ -44,6 +37,7 @@ public class Courier {
         return gender;
     }
     public void setGender(Gender gender) {
+        if (gender == null) throw new IllegalArgumentException("Gender cannot be null");
         this.gender = gender;
     }
 
@@ -68,11 +62,11 @@ public class Courier {
         this.photoPath = photoPath;
     }
     public LocalDate getBirthDate() {
-        return birthDate; // Uncomment if you want to use birth date
+        return birthDate; 
     }
     public void setBirthDate(LocalDate birthDate) {
         if (birthDate == null) throw new IllegalArgumentException("Birth date cannot be null");
-        this.birthDate = birthDate; // Uncomment if you want to use birth date
+        this.birthDate = birthDate; 
     }
 
     // Methodes
