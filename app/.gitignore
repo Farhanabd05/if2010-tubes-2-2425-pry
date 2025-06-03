@@ -2,3 +2,4 @@ target/
 javafx-sdk-17.0.1/
 javafx-sdk.zip
 *.class
+*.zip

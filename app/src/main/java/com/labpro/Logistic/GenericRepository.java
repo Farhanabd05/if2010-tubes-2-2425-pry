@@ -41,7 +41,9 @@ class GenericRepository<T>{
         return dataStore.isEmpty();
     }
     public void update(T item) {
+        assert item != null : "Item tidak boleh null";
         int id = idGetter.apply(item);
+        assert id != 0 : "ID tidak boleh 0";
         if (dataStore.containsKey(id)) {
             dataStore.put(id, item);
         } else {

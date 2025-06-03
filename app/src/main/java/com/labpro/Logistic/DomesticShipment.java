@@ -1,4 +1,5 @@
 package com.labpro.Logistic;
+import com.labpro.Courier.Courier;
 import com.labpro.Logistic.enums.ShipmentType;
 public class DomesticShipment extends Shipment {
     private String province;
@@ -14,8 +15,8 @@ public class DomesticShipment extends Shipment {
     String MAGENTA = "\033[35m";
     String CYAN = "\033[36m";
 
-    public DomesticShipment(String courier_name, String destination, String sender_name, long sender_phone, String receiver_name, long receiver_phone, String province, String city) {
-        super(courier_name, destination, ShipmentType.DOMESTIC, sender_name, sender_phone, receiver_name, receiver_phone);
+    public DomesticShipment(Courier courier, String destination, String sender_name, long sender_phone, String receiver_name, long receiver_phone, String province, String city) {
+        super(destination, ShipmentType.DOMESTIC, sender_name, sender_phone, receiver_name, receiver_phone);
     }
 
     @Override

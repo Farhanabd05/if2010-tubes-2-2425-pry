@@ -1,6 +1,8 @@
 package com.labpro.Logistic;
+import com.labpro.Courier.Courier;
+import com.labpro.Courier.Gender;
 import com.labpro.Logistic.enums.ShipmentType;
-
+import java.time.LocalDate;
 public class InternationalShipment extends Shipment{
     private String taxCode;
     private String filepath; //pdf
@@ -8,8 +10,8 @@ public class InternationalShipment extends Shipment{
     // Color constants
     String RESET = "\033[0m";String BOLD = "\033[1m";String RED = "\033[31m";String GREEN = "\033[32m";String YELLOW = "\033[33m";String BLUE = "\033[34m";String MAGENTA = "\033[35m";String CYAN = "\033[36m";
 
-    public InternationalShipment(String courier_name, String destination, String sender_name, long sender_phone, String receiver_name, long receiver_phone, String taxCode, String filepath) {
-        super(courier_name, destination, ShipmentType.INTERNASIONAL, sender_name, sender_phone, receiver_name, receiver_phone);
+    public InternationalShipment(Courier courier, String destination, String sender_name, long sender_phone, String receiver_name, long receiver_phone, String taxCode, String filepath) {
+        super(courier, destination, ShipmentType.INTERNATIONAL, sender_name, sender_phone, receiver_name, receiver_phone);
         this.taxCode = taxCode;
         this.filepath = filepath;
     }
@@ -48,7 +50,8 @@ public class InternationalShipment extends Shipment{
 
     // main
     public static void main(String[] args) {
-        InternationalShipment shipment = new InternationalShipment("DHL", "New York", "Alice", 1234567890L, "Bob", 9876543210L, "TAX12345", "/path/to/document.pdf");
+        Courier kurir = new Courier("FastCourier", Gender.MALE, 1234567890L, "path/to/photo", LocalDate.of(2023, 10, 25));
+        InternationalShipment shipment = new InternationalShipment(kurir, "New York", "Alice", 1234567890L, "Bob", 9876543210L, "TAX12345", "/path/to/document.pdf");
         System.out.println(shipment);
     }
 }

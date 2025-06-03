@@ -6,6 +6,10 @@ public class Dimension {
         private double height; // in mm
         
         public Dimension(double length, double width, double height) {
+                if (length <= 0 || width <= 0 || height <= 0) {
+                        throw new IllegalArgumentException("Dimensi harus lebih besar dari 0");
+                }
+
                 this.length = length;
                 this.width = width;
                 this.height = height;
