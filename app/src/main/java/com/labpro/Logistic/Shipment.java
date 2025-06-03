@@ -78,6 +78,10 @@ public class Shipment {
     public String getSenderName() {
         return sender_name;
     }
+    public void setSenderName(String sender_name) {
+        if (sender_name == null || sender_name.length() < 3) throw new IllegalArgumentException("Sender name must be at least 3 characters long");
+        this.sender_name = sender_name;
+    }
     public String getSenderPhone() {
         return sender_phone;
     }

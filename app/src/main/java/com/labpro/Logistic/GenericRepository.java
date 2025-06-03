@@ -8,7 +8,7 @@ import java.util.HashMap;
  *
  * @param <T> the type of objects to be stored in the repository
  */
-class GenericRepository<T>{
+public class GenericRepository<T>{
     protected final Map<Integer, T> dataStore = new HashMap<>();
     protected final Function<T, Integer> idGetter;
 
