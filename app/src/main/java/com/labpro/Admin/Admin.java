@@ -253,13 +253,16 @@ public class Admin {
             System.out.println("Error: Username tidak boleh kosong.");
             return false;
         }
-        // cari name di courierRepo
-        for (Courier courier : courierRepo.getAll().values()) {
-            if (courier.getName().equalsIgnoreCase(username)) {
-                System.out.println("Login sukses sebagai Courier: " + username);
-                return true;
-            }
+        if (loginAsAdmin(username)) {
+            System.out.println("Login sukses sebagai Admin: " + username);
+            return true; // jika ditemukan, login sukses
         }
+
+        if (loginAsCourier(username)) {
+            System.out.println("Login sukses sebagai Kurir: " + username);
+            return true; // jika ditemukan, login sukses
+        }
+        System.out.println("Error: Username tidak ditemukan.");
         return false; // jika tidak ditemukan, login gagal
     }
 
