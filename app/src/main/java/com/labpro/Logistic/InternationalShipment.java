@@ -1,4 +1,5 @@
 package com.labpro.Logistic;
+import com.labpro.Logistic.enums.ShipmentType;
 
 public class InternationalShipment extends Shipment{
     private String taxCode;

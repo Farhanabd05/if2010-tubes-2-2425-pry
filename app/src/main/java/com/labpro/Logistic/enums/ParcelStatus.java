@@ -1,4 +1,4 @@
-package com.labpro.Logistic;
+package com.labpro.Logistic.enums;
 
 public enum ParcelStatus {
         REGISTERED,

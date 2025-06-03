@@ -1,5 +1,5 @@
 package com.labpro.Logistic;
-
+import com.labpro.Logistic.enums.ParcelStatus;
 public class Parcel {
 
         private static int counter = 0;

@@ -2,21 +2,10 @@ package com.labpro.Logistic;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-
-enum ShipmentStatus {
-    MENUNGGU_KONFIRMASI,
-    DIPROSES,
-    MENUNGGU_KURIR,
-    DIKIRIM,
-    TIBA_DI_TUJUAN,
-    GAGAL
-}
-
-enum ShipmentType{
-    DOMESTIC,
-    INTERNASIONAL
-}
-
+import com.labpro.Logistic.Parcel;
+import com.labpro.Logistic.enums.ShipmentStatus;
+import com.labpro.Logistic.enums.ShipmentType;
+import com.labpro.Logistic.enums.ParcelStatus;
 class ShipmentLog{
     private LocalDateTime timestamp;
     private ShipmentStatus shipmentStatus;

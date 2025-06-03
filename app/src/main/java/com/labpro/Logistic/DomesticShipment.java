@@ -1,5 +1,5 @@
 package com.labpro.Logistic;
-
+import com.labpro.Logistic.enums.ShipmentType;
 public class DomesticShipment extends Shipment {
     private String province;
     private String city;
