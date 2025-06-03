@@ -22,13 +22,13 @@ public class Shipment {
     private LocalDateTime date_creation; //
     private LocalDateTime date_update;
     private String sender_name; // minimal 3 karakter.
-    private long sender_phone; // 10-15 karakter.
+    private String sender_phone; // 10-15 karakter.
     private String receiver_name; // minimal 3 karakter
-    private long receiver_phone; // 10-15 karakter.
+    private String receiver_phone; // 10-15 karakter.
     private List<Parcel> parcels;
     private List<ShipmentLog> logs;
 
-    public Shipment(String destination, ShipmentType shipmentType, String sender_name, long sender_phone, String receiver_name, long receiver_phone) {
+    public Shipment(String destination, ShipmentType shipmentType, String sender_name, String sender_phone, String receiver_name, String receiver_phone) {
         if (destination == null || destination.isEmpty()) throw new IllegalArgumentException("Destination cannot be null or empty");
         if (shipmentType == null) throw new IllegalArgumentException("Shipment type cannot be null");
         if (sender_name == null || sender_name.length() < 3) throw new IllegalArgumentException("Sender name must be at least 3 characters long");
@@ -78,13 +78,13 @@ public class Shipment {
     public String getSenderName() {
         return sender_name;
     }
-    public long getSenderPhone() {
+    public String getSenderPhone() {
         return sender_phone;
     }
     public String getReceiverName() {
         return receiver_name;
     }
-    public long getReceiverPhone() {
+    public String getReceiverPhone() {
         return receiver_phone;
     }
 
@@ -115,7 +115,7 @@ public class Shipment {
         this.courier = c;
         // set status shipment ke DIKIRIM jika belum
         if (this.shipmentStatus == ShipmentStatus.MENUNGGU_KURIR){
-            this.setShipmentStatus(shipmentStatus.DIKIRIM);
+            this.setShipmentStatus(ShipmentStatus.DIKIRIM);
             this.date_update = LocalDateTime.now(); 
         }
     }
@@ -160,7 +160,7 @@ public class Shipment {
     // klo courrier_namenya admin, berarti ubah shipmentStatus dari MENUNGGU_KONFIRMASI ke DIPROSES
     public void confirmShipment() {
         if (this.shipmentStatus == ShipmentStatus.MENUNGGU_KONFIRMASI) {
-            this.setShipmentStatus(shipmentStatus.DIPROSES); // set status shipment ke DIPROSES
+            this.setShipmentStatus(ShipmentStatus.DIPROSES); // set status shipment ke DIPROSES
             this.date_update = LocalDateTime.now(); // update date_update
         } else {
             throw new IllegalArgumentException("Shipment status is not MENUNGGU_KONFIRMASI");
@@ -223,7 +223,7 @@ public class Shipment {
     // buat testing
     public static void main(String[] args) {
         Courier kurir = new Courier("FastCourier", Gender.MALE, 1234567890L, "path/to/photo", LocalDate.of(2023, 10, 25));
-        Shipment shipment = new Shipment( "Jakarta", ShipmentType.DOMESTIC, "John Doe", 1234567890L, "Jane Doe", 9876543210L);
+        Shipment shipment = new Shipment( "Jakarta", ShipmentType.DOMESTIC, "John Doe", "1234567890", "Jane Doe", "9876543210");
         shipment.confirmShipment();
         shipment.updateShipmentToMenungguKurir();
         shipment.setCourier(kurir);
