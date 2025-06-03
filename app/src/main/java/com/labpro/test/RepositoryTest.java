@@ -4,6 +4,7 @@ import java.util.Map;
 
 import com.labpro.Logistic.ShipmentRepository;
 import com.labpro.Logistic.enums.ShipmentType;
+import com.labpro.Logistic.enums.ShipmentStatus;
 import com.labpro.Logistic.Shipment;
 
 public class RepositoryTest {
@@ -15,7 +16,7 @@ public class RepositoryTest {
     // Example method to test adding an entity
     public void testAddEntity() {
         // Implementation for adding an entity to the repository
-        Shipment shipment = new Shipment("Test Dest", ShipmentType.DOMESTIC, "Test Sender", "628534567890", "Test Receiver", "6277832983");
+        Shipment shipment = new Shipment("Test Dest", ShipmentType.DOMESTIC, ShipmentStatus.MENUNGGU_KONFIRMASI, "Test Sender", "628534567890", "Test Receiver", "6277832983", null, null);
         shipmentRepo.add(shipment);
         assert shipmentRepo.contains(1) : "Shipment should be added successfully";
         System.out.println("✓ testAddEntity passed");
