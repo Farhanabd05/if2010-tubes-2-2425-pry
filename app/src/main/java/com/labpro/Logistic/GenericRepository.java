@@ -16,7 +16,9 @@ class GenericRepository<T>{
         this.idGetter = idGetter;
     }
     public void add(T item) {
+        assert item != null : "Item tidak boleh null";
         int id = idGetter.apply(item);
+        assert id != 0 : "ID tidak boleh 0";
         dataStore.put(id, item);
     }
     public T get(int id) {

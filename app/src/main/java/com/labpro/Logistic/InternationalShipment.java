@@ -54,7 +54,9 @@ public class InternationalShipment extends Shipment{
     public static void main(String[] args) {
         Courier kurir = new Courier("FastCourier", Gender.MALE, "1234567890", "path/to/photo", LocalDate.of(2023, 10, 25));
         InternationalShipment shipment = new InternationalShipment("New York", ShipmentStatus.MENUNGGU_KONFIRMASI, "Alice", "1234567890", "Bob", "9876543210", null, null, "TAX12345","/path/to/document.pdf");
-        shipment.confirmShipment();
+        Dimension dimensi = new Dimension(40, 30, 20); // Length, Width, Height in cm
+        Parcel parcel = new Parcel(dimensi, 1000, "Books");
+        shipment.addParcel(parcel);
         shipment.updateShipmentToMenungguKurir();
         shipment.setCourier(kurir);
         shipment.markAsDelivered();

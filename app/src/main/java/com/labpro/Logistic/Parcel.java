@@ -88,6 +88,12 @@ public class Parcel {
             case GAGAL:
                 this.parcelStatus = ParcelStatus.FAILED;
                 break;
+            case MENUNGGU_KURIR:
+                // No change in parcel status for MENUNGGU_KURIR
+                break;
+            case MENUNGGU_KONFIRMASI:
+                // No change in parcel status for MENUNGGU_KONFIRMASI
+                break;
             default:
                 throw new IllegalArgumentException("Unknown shipment status: " + shipmentStatus);
         }

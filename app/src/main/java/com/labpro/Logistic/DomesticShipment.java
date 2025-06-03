@@ -34,7 +34,9 @@ public class DomesticShipment extends Shipment {
     public static void main(String[] args) {
         Courier kurir = new Courier("LocalCourier", Gender.MALE, "1234567890", "path/to/photo", LocalDate.of(2023, 10, 25));
         DomesticShipment shipment = new DomesticShipment("Jakarta", ShipmentStatus.MENUNGGU_KONFIRMASI, "Alice", "1234567890", "Bob", "9876543210", null, null);
-        shipment.confirmShipment();
+        Dimension dimensi = new Dimension(30, 20, 10); // Length, Width, Height in cm
+        Parcel parcel = new Parcel(dimensi, 500, "Electronics");
+        shipment.addParcel(parcel);
         shipment.updateShipmentToMenungguKurir();
         shipment.setCourier(kurir);
         shipment.markAsDelivered();
