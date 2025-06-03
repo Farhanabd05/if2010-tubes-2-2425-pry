@@ -76,9 +76,6 @@ public class Parcel {
             throw new IllegalArgumentException("Shipment status cannot be null");
         }
         switch (shipmentStatus) {
-            case MENUNGGU_KONFIRMASI:
-                this.parcelStatus = ParcelStatus.REGISTERED;
-                break;
             case DIPROSES:
                 this.parcelStatus = ParcelStatus.ASSIGNED;
                 break;

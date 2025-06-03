@@ -2,7 +2,9 @@ package com.labpro.Logistic;
 import com.labpro.Courier.Courier;
 import com.labpro.Courier.Gender;
 import com.labpro.Logistic.enums.ShipmentType;
+import com.labpro.Logistic.enums.ShipmentStatus;
 import java.time.LocalDate;
+import java.util.List;
 public class InternationalShipment extends Shipment{
     private String taxCode;
     private String filepath; //pdf
@@ -10,16 +12,10 @@ public class InternationalShipment extends Shipment{
     // Color constants
     String RESET = "\033[0m";String BOLD = "\033[1m";String RED = "\033[31m";String GREEN = "\033[32m";String YELLOW = "\033[33m";String BLUE = "\033[34m";String MAGENTA = "\033[35m";String CYAN = "\033[36m";
 
-    public InternationalShipment(String destination, String sender_name, String sender_phone, String receiver_name, String receiver_phone, String taxCode, String filepath) {
-        super(destination, ShipmentType.INTERNATIONAL, sender_name, sender_phone, receiver_name, receiver_phone);
-        if (taxCode == null || taxCode.isEmpty()) {
-            throw new IllegalArgumentException("Tax code cannot be null or empty");
-        }
-        if (filepath == null || filepath.isEmpty()) {
-            throw new IllegalArgumentException("Filepath cannot be null or empty");
-        }
-        this.taxCode = taxCode;
-        this.filepath = filepath;
+    public InternationalShipment(String destination, ShipmentStatus shipmentStatus, String sender_name, String sender_phone, String receiver_name, String receiver_phone, List<Parcel> parcels, List<ShipmentLog> logs, String taxCode, String filepath) {
+        super(destination, ShipmentType.INTERNATIONAL, shipmentStatus, sender_name, sender_phone, receiver_name, receiver_phone, parcels, logs);
+        this.setTaxCode(taxCode);
+        this.setFilepath(filepath);
     }
     public String getTaxCode() {
         return taxCode;
@@ -57,7 +53,7 @@ public class InternationalShipment extends Shipment{
     // main
     public static void main(String[] args) {
         Courier kurir = new Courier("FastCourier", Gender.MALE, "1234567890", "path/to/photo", LocalDate.of(2023, 10, 25));
-        InternationalShipment shipment = new InternationalShipment("New York", "Alice", "1234567890", "Bob", "9876543210", "TAX12345", "/path/to/document.pdf");
+        InternationalShipment shipment = new InternationalShipment("New York", ShipmentStatus.MENUNGGU_KONFIRMASI, "Alice", "1234567890", "Bob", "9876543210", null, null, "TAX12345","/path/to/document.pdf");
         shipment.confirmShipment();
         shipment.updateShipmentToMenungguKurir();
         shipment.setCourier(kurir);
