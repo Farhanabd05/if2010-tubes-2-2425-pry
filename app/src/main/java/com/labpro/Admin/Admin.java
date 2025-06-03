@@ -253,17 +253,20 @@ public class Admin {
             System.out.println("Error: Username tidak boleh kosong.");
             return false;
         }
+        // Coba login sebagai admin terlebih dahulu
         if (loginAsAdmin(username)) {
             System.out.println("Login sukses sebagai Admin: " + username);
             return true; // jika ditemukan, login sukses
         }
 
+        // Jika bukan admin, coba login sebagai courier
         if (loginAsCourier(username)) {
             System.out.println("Login sukses sebagai Kurir: " + username);
             return true; // jika ditemukan, login sukses
         }
+        // Jika tidak ditemukan sebagai admin maupun courier
         System.out.println("Error: Username tidak ditemukan.");
-        return false; // jika tidak ditemukan, login gagal
+        return false;
     }
 
     // soft delete kurir jika kurir sudah melakukan pengiriman
