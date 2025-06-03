@@ -1,5 +1,4 @@
 // File: AdapterTest.java
-// Paket root dapat disesuaikan dengan struktur proyek Anda.
 package com.labpro.test;
 
 import com.labpro.Adapter.AdapterToXMLCourier;
