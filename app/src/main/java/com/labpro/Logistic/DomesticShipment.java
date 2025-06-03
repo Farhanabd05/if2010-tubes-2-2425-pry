@@ -4,6 +4,7 @@ import com.labpro.Logistic.enums.ShipmentType;
 import com.labpro.Logistic.enums.ShipmentStatus;
 import com.labpro.Courier.Gender;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 public class DomesticShipment extends Shipment {
     // Color constants
@@ -20,6 +21,12 @@ public class DomesticShipment extends Shipment {
         super(destination, ShipmentType.DOMESTIC, shipmentStatus, sender_name, sender_phone, receiver_name, receiver_phone, parcels, logs);
     }
 
+    // contructor untuk reading from database
+    // semuanya atributnya dipass dari argumen
+    public DomesticShipment(int id, String resi_number, String destination, ShipmentStatus shipmentStatus, LocalDateTime date_creation, LocalDateTime date_update, String sender_name, String sender_phone, String receiver_name, String receiver_phone, List<Parcel> parcels, List<ShipmentLog> logs, Courier courier) {
+        super(id, resi_number, destination, ShipmentType.DOMESTIC, shipmentStatus, date_creation, date_update, sender_name, sender_phone, receiver_name, receiver_phone, courier, parcels, logs);
+    }
+
     @Override
     public String toString() {
         return BOLD + CYAN + "DomesticShipment{" + RESET +
@@ -34,8 +41,7 @@ public class DomesticShipment extends Shipment {
     public static void main(String[] args) {
         Courier kurir = new Courier("LocalCourier", Gender.MALE, "1234567890", "path/to/photo", LocalDate.of(2023, 10, 25));
         DomesticShipment shipment = new DomesticShipment("Jakarta", ShipmentStatus.MENUNGGU_KONFIRMASI, "Alice", "1234567890", "Bob", "9876543210", null, null);
-        Dimension dimensi = new Dimension(30, 20, 10); // Length, Width, Height in cm
-        Parcel parcel = new Parcel(dimensi, 500, "Electronics");
+        Parcel parcel = new Parcel(30, 20, 10, 500, "Electronics");
         shipment.addParcel(parcel);
         shipment.updateShipmentToMenungguKurir();
         shipment.setCourier(kurir);

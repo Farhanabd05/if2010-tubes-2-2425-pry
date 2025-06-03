@@ -35,5 +35,9 @@ public class ShipmentRepository extends GenericRepository<Shipment> {
                 })
                 .collect(Collectors.toList());
     }
-    
+    public List<Shipment> getShipmentsByCourierId(int courierId) {
+        return this.getAll().values().stream()
+                .filter(shipment -> shipment.getCourier() != null && shipment.getCourier().getId() == courierId)
+                .collect(Collectors.toList());
+    }
 }

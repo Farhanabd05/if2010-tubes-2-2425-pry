@@ -18,7 +18,16 @@ public class Courier {
         this.setPhotoPath(photoPath);
         this.setBirthDate(birthDate);
     }
-
+    // contructor untuk reading from database
+    // semuanya atributnya dipass dari argumen
+    public Courier(int id, String name, Gender gender, String phoneNumber, String photoPath, LocalDate birthDate) {
+        this.setId(id);
+        this.setName(name);
+        this.setGender(gender);
+        this.setPhoneNumber(phoneNumber);
+        this.setPhotoPath(photoPath);
+        this.setBirthDate(birthDate);
+    }
     // Getters and Setters
     public int getId() {
         return id;

@@ -5,6 +5,7 @@ import com.labpro.Logistic.enums.ShipmentType;
 import com.labpro.Logistic.enums.ShipmentStatus;
 import java.time.LocalDate;
 import java.util.List;
+import java.time.LocalDateTime;
 public class InternationalShipment extends Shipment{
     private String taxCode;
     private String filepath; //pdf
@@ -14,6 +15,13 @@ public class InternationalShipment extends Shipment{
 
     public InternationalShipment(String destination, ShipmentStatus shipmentStatus, String sender_name, String sender_phone, String receiver_name, String receiver_phone, List<Parcel> parcels, List<ShipmentLog> logs, String taxCode, String filepath) {
         super(destination, ShipmentType.INTERNATIONAL, shipmentStatus, sender_name, sender_phone, receiver_name, receiver_phone, parcels, logs);
+        this.setTaxCode(taxCode);
+        this.setFilepath(filepath);
+    }
+    // contructor untuk reading from database
+    // semuanya atributnya dipass dari argumen
+    public InternationalShipment(int id, String resi_number, String destination, ShipmentStatus shipmentStatus, LocalDateTime date_creation, LocalDateTime date_update, String sender_name, String sender_phone, String receiver_name, String receiver_phone, List<Parcel> parcels, List<ShipmentLog> logs, Courier courier, String taxCode, String filepath) {
+        super(id, resi_number, destination, ShipmentType.INTERNATIONAL, shipmentStatus, date_creation, date_update, sender_name, sender_phone, receiver_name, receiver_phone, courier, parcels, logs);
         this.setTaxCode(taxCode);
         this.setFilepath(filepath);
     }
@@ -54,8 +62,7 @@ public class InternationalShipment extends Shipment{
     public static void main(String[] args) {
         Courier kurir = new Courier("FastCourier", Gender.MALE, "1234567890", "path/to/photo", LocalDate.of(2023, 10, 25));
         InternationalShipment shipment = new InternationalShipment("New York", ShipmentStatus.MENUNGGU_KONFIRMASI, "Alice", "1234567890", "Bob", "9876543210", null, null, "TAX12345","/path/to/document.pdf");
-        Dimension dimensi = new Dimension(40, 30, 20); // Length, Width, Height in cm
-        Parcel parcel = new Parcel(dimensi, 1000, "Books");
+        Parcel parcel = new Parcel(40, 30, 20, 1000, "Books");
         shipment.addParcel(parcel);
         shipment.updateShipmentToMenungguKurir();
         shipment.setCourier(kurir);

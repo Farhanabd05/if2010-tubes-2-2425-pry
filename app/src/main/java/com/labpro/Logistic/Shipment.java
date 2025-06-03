@@ -46,6 +46,27 @@ public class Shipment {
         this.logs = logs != null ? logs : new ArrayList<>();
         this.setShipmentStatus(shipmentStatus); // default status
     }
+    // contructor untuk reading from database
+    // semuanya atributnya dipass dari argumen
+    public Shipment(int id, String resi_number, String destination, ShipmentType shipmentType, 
+                    ShipmentStatus shipmentStatus, LocalDateTime date_creation, LocalDateTime date_update, 
+                    String sender_name, String sender_phone, String receiver_name, String receiver_phone, 
+                    Courier courier, List<Parcel> parcels, List<ShipmentLog> logs) {
+        this.setId(id);
+        this.setResiNumber(resi_number);
+        this.setDestination(destination);
+        this.setShipmentType(shipmentType);
+        this.setShipmentStatus(shipmentStatus);
+        this.setDateCreation(date_creation);
+        this.setDateUpdate(date_update);
+        this.setSenderName(sender_name);
+        this.setSenderPhone(sender_phone);
+        this.setReceiverName(receiver_name);
+        this.setReceiverPhone(receiver_phone);
+        this.courier = courier;
+        this.parcels = parcels != null ? parcels : new ArrayList<>();
+        this.logs = logs != null ? logs : new ArrayList<>();
+    }
     // tambahkan getter untuk id, resi_number, destination, shipmentType, shipmentStatus, date_creation, date_update, sender_name, sender_phone, receiver_name, receiver_phone
     public int getId() {
         return id;
@@ -266,8 +287,7 @@ public class Shipment {
         Shipment shipment = new Shipment("Jakarta", ShipmentType.DOMESTIC, ShipmentStatus.MENUNGGU_KONFIRMASI, "John Doe", "1234567890", "Jane Doe", "9876543210", null, null);
         
         // Tambahkan parcel
-        Dimension dimension1 = new Dimension(300, 200, 100); // in mm
-        Parcel parcel1 = new Parcel(dimension1, 1500, "Electronics");
+        Parcel parcel1 = new Parcel(300, 200, 100, 1500, "Electronics");
         System.out.println("Adding a parcel:");
         System.out.println(parcel1);
         // Tambahkan parcel ke shipment

@@ -1,10 +1,14 @@
 package com.labpro.Admin;
 import com.labpro.Logistic.*;
 import com.labpro.Logistic.enums.*;
-
+import com.labpro.Logistic.enums.ParcelStatus;
+import com.labpro.Logistic.enums.ShipmentType;
 import com.labpro.Courier.Courier;
-import java.util.Objects;
+import com.labpro.Courier.Gender;
 
+import java.time.LocalDate;
+import java.util.*;
+import java.util.stream.Collectors;
 /**
  * Kelas Admin menggunakan pola Singleton untuk memastikan hanya ada satu objek Admin
  * yang aktif di seluruh aplikasi. Pola ini dipilih sebagai salah satu implementasi
@@ -18,13 +22,14 @@ public class Admin {
     private GenericRepository<Courier> courierRepo;
     private GenericRepository<Parcel> parcelRepo;
     private ShipmentRepository shipmentRepo;
-
+    private String adminNames;
     // Konstruktor private agar tidak dapat diinstansiasi dari luar
     private Admin() {
         // Inisialisasi repository/adapter placeholder
         this.courierRepo = new GenericRepository<Courier>(Courier::getId);
         this.parcelRepo = new GenericRepository<Parcel>(Parcel::getId);
         this.shipmentRepo =  new ShipmentRepository();
+        this.adminNames = "admin";
     }
 
     /**
@@ -40,10 +45,6 @@ public class Admin {
         return instance;
     }
 
-    /**
-     * Contoh metode placeholder untuk menambah kurir.
-     * Nanti akan diimplementasikan sesuai spesifikasi CRUD Kurir :
-     */
     public void addCourier(Courier courier) {
         // placeholder: nanti panggil 
         Objects.requireNonNull(courier, "Courier tidak boleh null");
@@ -63,10 +64,6 @@ public class Admin {
         System.out.println("Menambahkan shipment: " + shipment.getDestination());
     }
 
-    /**
-     * Contoh metode placeholder untuk mendapatkan kurir berdasarkan ID.
-     * Nanti akan diimplementasikan sesuai spesifikasi CRUD Kurir :
-     */
     public Courier getCourier(int id) {
         // placeholder: nanti panggil 
         return courierRepo.get(id);
@@ -79,10 +76,7 @@ public class Admin {
         // placeholder: nanti panggil 
         return shipmentRepo.get(id);
     }
-    /**
-     * Contoh metode placeholder untuk menghapus kurir berdasarkan ID.
-     * Nanti akan diimplementasikan sesuai spesifikasi CRUD Kurir :
-     */
+
     public void removeCourier(int id) {
         // placeholder: nanti panggil 
         courierRepo.remove(id);
@@ -94,14 +88,13 @@ public class Admin {
         System.out.println("Menghapus parcel dengan ID: " + id);
     }
     public void removeShipment(int id) {
-        // placeholder: nanti panggil 
+        Shipment s = shipmentRepo.get(id);
+        if (s == null) throw new IllegalArgumentException("Shipment tidak ditemukan");
+        s.setParcelIfShipmentDeleted(); // kembalikan status parsel ke REGISTERED
         shipmentRepo.remove(id);
         System.out.println("Menghapus shipment dengan ID: " + id);
     }
-    /**
-     * Contoh metode placeholder untuk mendapatkan semua kurir.
-     * Nanti akan diimplementasikan sesuai spesifikasi CRUD Kurir :
-     */
+
     public GenericRepository<Courier> getAllCouriers() {
         // placeholder: nanti panggil 
         return courierRepo;
@@ -140,41 +133,75 @@ public class Admin {
      * Contoh metode placeholder untuk mencari kurir berdasarkan nama.
      * Nanti akan diimplementasikan sesuai spesifikasi CRUD Kurir :
      */
-    public GenericRepository<Courier> searchCourierByName(String name) {
-        // placeholder: nanti panggil 
-        GenericRepository<Courier> result = new GenericRepository<>(Courier::getId);
-        for (Courier courier : courierRepo.getAll().values()) {
-            if (courier.getName().equalsIgnoreCase(name)) {
-                result.add(courier);
-            }
-        }
-        return result;
-    }
-    public GenericRepository<Parcel> searchParcelByItemType(String itemType) {
-        // placeholder: nanti panggil 
-        GenericRepository<Parcel> result = new GenericRepository<>(Parcel::getId);
-        for (Parcel parcel : parcelRepo.getAll().values()) {
-            if (parcel.getItemType().equalsIgnoreCase(itemType)) {
-                result.add(parcel);
-            }
-        }
-        return result;
-    }
-    public ShipmentRepository searchShipmentByDestination(String destination) {
-        // placeholder: nanti panggil 
-        ShipmentRepository result = new ShipmentRepository();
-        for (Shipment shipment : shipmentRepo.getAll().values()) {
-            if (shipment.getDestination().equalsIgnoreCase(destination)) {
-                result.add(shipment);
-            }
-        }
-        return result;
+    public List<Shipment> searchShipmentByDestination(String destination) {
+        // Gunakan fungsi search dari ShipmentRepository dengan destination sebagai query
+        Map<String, String> searchCriteria = new HashMap<>();
+        searchCriteria.put("query", destination);
+        searchCriteria.put("type", "ALL");
+        searchCriteria.put("status", "ALL");
+        
+        return shipmentRepo.search(searchCriteria).stream()
+                .filter(shipment -> shipment.getDestination().toLowerCase().contains(destination.toLowerCase()))
+                .collect(Collectors.toList());
     }
 
-    /**
-     * Contoh metode placeholder untuk mendapatkan jumlah kurir.
-     * Nanti akan diimplementasikan sesuai spesifikasi CRUD Kurir :
-     */
+    public List<Shipment> searchShipmentBySenderName(String senderName) {
+        // Gunakan fungsi search dari ShipmentRepository dengan sender_name sebagai query
+        Map<String, String> searchCriteria = new HashMap<>();
+        searchCriteria.put("query", senderName);
+        searchCriteria.put("type", "ALL");
+        searchCriteria.put("status", "ALL");
+        
+        return shipmentRepo.search(searchCriteria).stream()
+                .filter(shipment -> shipment.getSenderName().toLowerCase().contains(senderName.toLowerCase()))
+                .collect(Collectors.toList());
+    }
+    public List<Shipment> searchShipmentByReceiverName(String receiverName) {
+        // Gunakan fungsi search dari ShipmentRepository dengan receiver_name sebagai query
+        Map<String, String> searchCriteria = new HashMap<>();
+        searchCriteria.put("query", receiverName);
+        searchCriteria.put("type", "ALL");
+        searchCriteria.put("status", "ALL");
+        
+        return shipmentRepo.search(searchCriteria).stream()
+                .filter(shipment -> shipment.getReceiverName().toLowerCase().contains(receiverName.toLowerCase()))
+                .collect(Collectors.toList());
+    }
+    public List<Shipment> searchShipmentByCourierName(String courierName) {
+        // Gunakan fungsi search dari ShipmentRepository dengan courier_name sebagai query
+        Map<String, String> searchCriteria = new HashMap<>();
+        searchCriteria.put("query", courierName);
+        searchCriteria.put("type", "ALL");
+        searchCriteria.put("status", "ALL");
+        
+        return shipmentRepo.search(searchCriteria).stream()
+                .filter(shipment -> shipment.getCourier() != null && 
+                                    shipment.getCourier().getName().toLowerCase().contains(courierName.toLowerCase()))
+                .collect(Collectors.toList());
+    }
+    public List<Shipment> searchShipmentByStatus(ShipmentStatus status) {
+        // Gunakan fungsi search dari ShipmentRepository dengan status sebagai query
+        Map<String, String> searchCriteria = new HashMap<>();
+        searchCriteria.put("query", "");
+        searchCriteria.put("type", "ALL");
+        searchCriteria.put("status", status.toString());
+        
+        return shipmentRepo.search(searchCriteria).stream()
+                .filter(shipment -> shipment.getShipmentStatus() == status)
+                .collect(Collectors.toList());
+    }
+    public List<Shipment> searchShipmentByType(ShipmentType type) {
+        // Gunakan fungsi search dari ShipmentRepository dengan type sebagai query
+        Map<String, String> searchCriteria = new HashMap<>();
+        searchCriteria.put("query", "");
+        searchCriteria.put("type", type.toString());
+        searchCriteria.put("status", "ALL");
+        
+        return shipmentRepo.search(searchCriteria).stream()
+                .filter(shipment -> shipment.getShipmentType() == type)
+                .collect(Collectors.toList());
+    }
+
     public int getCourierCount() {
         // placeholder: nanti panggil 
         return courierRepo.getAll().size();
@@ -187,10 +214,7 @@ public class Admin {
         // placeholder: nanti panggil 
         return shipmentRepo.getAll().size();
     }
-    /**
-     * Contoh metode placeholder untuk membersihkan semua data kurir.
-     * Nanti akan diimplementasikan sesuai spesifikasi CRUD Kurir :
-     */
+
     public void clearAllCouriers() {
         // placeholder: nanti panggil 
         courierRepo.clear();
@@ -222,17 +246,57 @@ public class Admin {
         // placeholder: nanti panggil 
         return shipmentRepo.contains(id);
     }
-    ;
-    /**
-     * Metode main untuk testing Singleton.
-     * Pada tahap ini cukup mengetes bahwa getInstance() selalu mengembalikan referensi yang sama.
-     */
-    public static void main(String[] args) {
-        Admin admin1 = Admin.getInstance();
-        Admin admin2 = Admin.getInstance();
+    public boolean authenticate(String username) {
+        // periksa apakah username ada di data Admin
+        // (spesifikasi: jika tidak ditemukan tampilkan error, jika ditemukan, login sukses)
+        if (username == null || username.trim().isEmpty()) {
+            System.out.println("Error: Username tidak boleh kosong.");
+            return false;
+        }
+        // cari name di courierRepo
+        for (Courier courier : courierRepo.getAll().values()) {
+            if (courier.getName().equalsIgnoreCase(username)) {
+                System.out.println("Login sukses sebagai Courier: " + username);
+                return true;
+            }
+        }
+        return false; // jika tidak ditemukan, login gagal
+    }
 
-        System.out.println("admin1 hashCode: " + admin1.hashCode());
-        System.out.println("admin2 hashCode: " + admin2.hashCode());
-        System.out.println("Kedua instance sama? " + (admin1 == admin2));
+    // soft delete kurir jika kurir sudah melakukan pengiriman
+    public void softDeleteCourier(int id) {
+        // check di shipmentRepo apakah ada shipment yang menggunakan kurir ini
+        List<Shipment> shipments = shipmentRepo.getShipmentsByCourierId(id);
+        if (shipments.size() > 0) {
+            // jika ada, lakukan soft delete
+            Courier courier = courierRepo.get(id);
+            if (courier != null) {
+                courier.softDelete();
+                courierRepo.update(courier);
+                System.out.println("Kurir dengan ID " + id + " telah di-soft delete.");
+                System.out.println("Kurir ini masih memiliki shipment yang aktif, tidak dapat dihapus secara permanen.");
+            } else {
+                System.out.println("Courier dengan ID " + id + " tidak ditemukan.");
+            }
+        } else {
+            System.out.println("Tidak ada shipment yang menggunakan kurir dengan ID " + id + ".");
+            // delete langsung jika tidak ada shipment
+            courierRepo.remove(id);
+        }
+    }
+
+    public boolean loginAsCourier(String courierName) {
+        // periksa di courierRepo apakah nama ada dan isDeleted == false
+        return courierRepo.getAll().values().stream()
+            .anyMatch(c -> c.getName().equalsIgnoreCase(courierName) && !c.isDeleted());
+    }
+    public boolean loginAsAdmin(String adminName) {
+        // misalnya, simpan list<String> adminNames atau panggil AdminRepository
+        return this.adminNames.equalsIgnoreCase(adminName);
+    }
+
+    public String getAdminName() {
+        // placeholder: nanti panggil 
+        return this.adminNames;
     }
 }

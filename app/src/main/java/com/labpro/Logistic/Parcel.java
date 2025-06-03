@@ -8,17 +8,34 @@ public class Parcel {
     private static int counter = 0;
     // id parcel (unik, auto increment)
     private int id;
-    private Dimension dimension;
+    private int length; // in mm
+    private int width; // in mm
+    private int height; // in mm
     private double weight; // in grams
     private String itemType; // e.g. electronics, clothing, etc.
     private ParcelStatus parcelStatus;
 
-    public Parcel(Dimension dimension, double weight, String itemType) {
+    public Parcel(int length, int width, int height, double weight, String itemType) {
         this.id = ++counter;
-        this.dimension = dimension;
-        this.weight = weight;
-        this.itemType = itemType;
-        this.parcelStatus = ParcelStatus.REGISTERED;
+        this.setLength(length);
+        this.setWidth(width);
+        this.setHeight(height);
+        this.setWeight(weight);
+        this.setItemType(itemType);
+        this.setParcelStatus(ParcelStatus.REGISTERED);
+    }
+
+    public Parcel(int id, int length, int width, int heigh, double weight, String itemType, ParcelStatus parcelStatus) {
+        if (id <= 0) {
+            throw new IllegalArgumentException("ID must be greater than zero");
+        }
+        this.id = id;
+        this.setLength(length);
+        this.setWidth(width);
+        this.setHeight(height);
+        this.setWeight(weight);
+        this.setItemType(itemType);
+        this.setParcelStatus(parcelStatus);
     }
 
     // getter
@@ -26,8 +43,16 @@ public class Parcel {
         return this.id;
     }
 
-    public Dimension getDimension() {
-        return this.dimension;
+    public int getLength() {
+        return this.length;
+    }
+
+    public int getWidth() {
+        return this.width;
+    }
+
+    public int getHeight() {
+        return this.height;
     }
 
     public double getWeight() {
@@ -50,11 +75,23 @@ public class Parcel {
         this.parcelStatus = parcelStatus;
     }
 
-    public void setDimension(Dimension dimension) {
-        if (dimension == null) {
-            throw new IllegalArgumentException("Dimension cannot be null");
+    public void setLength(int length) {
+        if (length <= 0) {
+            throw new IllegalArgumentException("Length must be greater than zero");
         }
-        this.dimension = dimension;
+        this.length = length;
+    }
+    public void setWidth(int width) {
+        if (width <= 0) {
+            throw new IllegalArgumentException("Width must be greater than zero");
+        }
+        this.width = width;
+    }
+    public void setHeight(int height) {
+        if (height <= 0) {
+            throw new IllegalArgumentException("Height must be greater than zero");
+        }
+        this.height = height;
     }
 
     public void setWeight(double weight) {
@@ -113,7 +150,9 @@ public class Parcel {
 
         return BOLD + CYAN + "Parcel{" + RESET +
                 "\n  " + YELLOW + "id=" + RESET + GREEN + this.id + RESET +
-                "\n  " + YELLOW + "dimension=" + RESET + BLUE + this.dimension + RESET +
+                "\n  " + YELLOW + "dimension=" + RESET + BLUE + this.length + RESET +
+                "mm x " + BLUE + this.width + RESET +
+                "mm x " + BLUE + this.height + RESET + "mm" +
                 "\n  " + YELLOW + "weight=" + RESET + MAGENTA + String.format("%.2f g", this.weight)
                 + RESET +
                 "\n  " + YELLOW + "itemType='" + RESET + GREEN + this.itemType + RESET + "'" +
