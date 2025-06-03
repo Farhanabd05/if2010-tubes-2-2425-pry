@@ -111,6 +111,9 @@ public class Shipment {
     public List<ShipmentLog> getLogs() {
         return logs;
     }
+    public void resetCounter() {
+        counter = 0; // reset counter
+    }
     //  tambahkan setter
     public void setShipmentStatus(ShipmentStatus s) {
         if (s == null) throw new IllegalArgumentException("Shipment status cannot be null");

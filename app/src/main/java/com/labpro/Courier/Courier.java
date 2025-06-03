@@ -20,13 +20,14 @@ public class Courier {
     }
     // contructor untuk reading from database
     // semuanya atributnya dipass dari argumen
-    public Courier(int id, String name, Gender gender, String phoneNumber, String photoPath, LocalDate birthDate) {
+    public Courier(int id, String name, Gender gender, String phoneNumber, String photoPath, LocalDate birthDate, boolean isDeleted) {
         this.setId(id);
         this.setName(name);
         this.setGender(gender);
         this.setPhoneNumber(phoneNumber);
         this.setPhotoPath(photoPath);
         this.setBirthDate(birthDate);
+        this.setDeleted(isDeleted);
     }
     // Getters and Setters
     public int getId() {
@@ -84,6 +85,9 @@ public class Courier {
 
     public void restore() {
         this.isDeleted = false;
+    }
+    public void resetCounter() {
+        counter = 0; // reset counter
     }
 }
 

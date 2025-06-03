@@ -9,9 +9,20 @@ public class ShipmentLog{
     // constructor
     public ShipmentLog(ShipmentStatus oldShipmentStatus, ShipmentStatus newShipmentStatus, String msg) {
         this.timestamp = LocalDateTime.now();
-        this.oldShipmentStatus = oldShipmentStatus;
-        this.newShipmentStatus = newShipmentStatus;
-        this.msg = msg;
+        this.setOldShipmentStatus(oldShipmentStatus);
+        this.setNewShipmentStatus(newShipmentStatus);
+        this.setMsg(msg);
+    }
+
+    // contructor with timestamp
+    public ShipmentLog(LocalDateTime timestamp, ShipmentStatus oldShipmentStatus, ShipmentStatus newShipmentStatus, String msg) {
+        if (timestamp == null) {
+            throw new IllegalArgumentException("Timestamp cannot be null");
+        }
+        this.timestamp = timestamp;
+        this.setOldShipmentStatus(oldShipmentStatus);
+        this.setNewShipmentStatus(newShipmentStatus);
+        this.setMsg(msg);
     }
 
     // getter

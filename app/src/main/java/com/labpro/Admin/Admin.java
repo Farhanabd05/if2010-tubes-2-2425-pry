@@ -5,6 +5,7 @@ import com.labpro.Logistic.enums.ParcelStatus;
 import com.labpro.Logistic.enums.ShipmentType;
 import com.labpro.Courier.Courier;
 import com.labpro.Courier.Gender;
+import com.labpro.Adapter.*;
 
 import java.time.LocalDate;
 import java.util.*;
@@ -22,6 +23,9 @@ public class Admin {
     private GenericRepository<Courier> courierRepo;
     private GenericRepository<Parcel> parcelRepo;
     private ShipmentRepository shipmentRepo;
+    private AdapterToXMLCourier courierAdapter;
+    private AdapterToXMLParcel parcelAdapter;
+    private AdapterToXMLShipment shipmentAdapter;
     private String adminNames;
     // Konstruktor private agar tidak dapat diinstansiasi dari luar
     private Admin() {
@@ -29,9 +33,16 @@ public class Admin {
         this.courierRepo = new GenericRepository<Courier>(Courier::getId);
         this.parcelRepo = new GenericRepository<Parcel>(Parcel::getId);
         this.shipmentRepo =  new ShipmentRepository();
+        this.courierAdapter = new AdapterToXMLCourier();
+        this.parcelAdapter = new AdapterToXMLParcel();
+        this.shipmentAdapter = new AdapterToXMLShipment();
         this.adminNames = "admin";
     }
 
+
+    public static Admin getAdmin() {
+        return instance;
+    }
     /**
      * Mengembalikan instance tunggal Admin.
      * Jika belum dibuat, maka dibuat terlebih dahulu.
@@ -290,6 +301,37 @@ public class Admin {
             courierRepo.remove(id);
         }
     }
+
+    public void saveAllCouriersToXML(String filePath) {
+        // panggil adapter untuk menyimpan semua kurir ke XML
+        courierAdapter.writeAllCourier(courierRepo, filePath);
+    }
+
+    public void loadAllCouriersFromXML(String filePath) {
+        // panggil adapter untuk memuat semua kurir dari XML
+        courierAdapter.readAllCourier(courierRepo, filePath);
+    }
+
+    public void saveAllParcelsToXML(String filePath) {
+        // panggil adapter untuk menyimpan semua parcel ke XML
+        parcelAdapter.writeAllParcel(parcelRepo, filePath);
+    }
+
+    public void loadAllParcelsFromXML(String filePath) {
+        // panggil adapter untuk memuat semua parcel dari XML
+        parcelAdapter.readAllParcel(parcelRepo, filePath);
+    }
+
+    public void saveAllShipmentsToXML(String filePath) {
+        // panggil adapter untuk menyimpan semua shipment ke XML
+        shipmentAdapter.writeAllShipment(shipmentRepo, filePath);
+    }
+
+    public void loadAllShipmentsFromXML(String filePath) {
+        // panggil adapter untuk memuat semua shipment dari XML
+        shipmentAdapter.readAllShipment(shipmentRepo, filePath);
+    }
+
 
     public boolean loginAsCourier(String courierName) {
         // periksa di courierRepo apakah nama ada dan isDeleted == false

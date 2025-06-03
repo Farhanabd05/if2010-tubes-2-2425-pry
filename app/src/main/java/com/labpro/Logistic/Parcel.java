@@ -8,14 +8,14 @@ public class Parcel {
     private static int counter = 0;
     // id parcel (unik, auto increment)
     private int id;
-    private int length; // in mm
-    private int width; // in mm
-    private int height; // in mm
+    private double length; // in mm
+    private double width; // in mm
+    private double height; // in mm
     private double weight; // in grams
     private String itemType; // e.g. electronics, clothing, etc.
     private ParcelStatus parcelStatus;
 
-    public Parcel(int length, int width, int height, double weight, String itemType) {
+    public Parcel(double length, double width, double height, double weight, String itemType) {
         this.id = ++counter;
         this.setLength(length);
         this.setWidth(width);
@@ -25,7 +25,7 @@ public class Parcel {
         this.setParcelStatus(ParcelStatus.REGISTERED);
     }
 
-    public Parcel(int id, int length, int width, int heigh, double weight, String itemType, ParcelStatus parcelStatus) {
+    public Parcel(int id, double length, double width, double height, double weight, String itemType, ParcelStatus parcelStatus) {
         if (id <= 0) {
             throw new IllegalArgumentException("ID must be greater than zero");
         }
@@ -43,15 +43,15 @@ public class Parcel {
         return this.id;
     }
 
-    public int getLength() {
+    public double getLength() {
         return this.length;
     }
 
-    public int getWidth() {
+    public double getWidth() {
         return this.width;
     }
 
-    public int getHeight() {
+    public double getHeight() {
         return this.height;
     }
 
@@ -66,6 +66,9 @@ public class Parcel {
     public ParcelStatus getParcelStatus() {
         return this.parcelStatus;
     }
+    public void resetCounter() {
+        counter = 0; // reset counter
+    }
 
     // setter
     public void setParcelStatus(ParcelStatus parcelStatus) {
@@ -75,19 +78,19 @@ public class Parcel {
         this.parcelStatus = parcelStatus;
     }
 
-    public void setLength(int length) {
+    public void setLength(double length) {
         if (length <= 0) {
             throw new IllegalArgumentException("Length must be greater than zero");
         }
         this.length = length;
     }
-    public void setWidth(int width) {
+    public void setWidth(double width) {
         if (width <= 0) {
             throw new IllegalArgumentException("Width must be greater than zero");
         }
         this.width = width;
     }
-    public void setHeight(int height) {
+    public void setHeight(double height) {
         if (height <= 0) {
             throw new IllegalArgumentException("Height must be greater than zero");
         }
