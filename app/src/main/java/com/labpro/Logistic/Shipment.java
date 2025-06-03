@@ -32,9 +32,9 @@ public class Shipment {
         if (destination == null || destination.isEmpty()) throw new IllegalArgumentException("Destination cannot be null or empty");
         if (shipmentType == null) throw new IllegalArgumentException("Shipment type cannot be null");
         if (sender_name == null || sender_name.length() < 3) throw new IllegalArgumentException("Sender name must be at least 3 characters long");
-        if (String.valueOf(sender_phone).length() < 10 || String.valueOf(sender_phone).length() > 15) throw new IllegalArgumentException("Sender phone must be between 10 and 15 characters long");
+        if (sender_phone == null || sender_phone.length() < 10 || sender_phone.length() > 15) throw new IllegalArgumentException("Sender phone must be between 10 and 15 characters long");
         if (receiver_name == null || receiver_name.length() < 3) throw new IllegalArgumentException("Receiver name must be at least 3 characters long");
-        if (String.valueOf(receiver_phone).length() < 10 || String.valueOf(receiver_phone).length() > 15) throw new IllegalArgumentException("Receiver phone must be between 10 and 15 characters long");
+        if (receiver_phone == null || receiver_phone.length() < 10 || receiver_phone.length() > 15) throw new IllegalArgumentException("Receiver phone must be between 10 and 15 characters long");
 
         this.id = ++counter;
         // generate resi_number dengan format SPX<ID>
@@ -222,7 +222,7 @@ public class Shipment {
 
     // buat testing
     public static void main(String[] args) {
-        Courier kurir = new Courier("FastCourier", Gender.MALE, 1234567890L, "path/to/photo", LocalDate.of(2023, 10, 25));
+        Courier kurir = new Courier("FastCourier", Gender.MALE, "1234567890", "path/to/photo", LocalDate.of(2023, 10, 25));
         Shipment shipment = new Shipment( "Jakarta", ShipmentType.DOMESTIC, "John Doe", "1234567890", "Jane Doe", "9876543210");
         shipment.confirmShipment();
         shipment.updateShipmentToMenungguKurir();

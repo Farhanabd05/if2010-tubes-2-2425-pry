@@ -6,15 +6,15 @@ public class Courier {
     private int id;
     private String name;
     private Gender gender;
-    private long phoneNumber;
+    private String phoneNumber;
     private boolean isDeleted;
     private String photoPath;
     // tanggal lahir
     private LocalDate birthDate; // Uncomment if you want to use birth date
-    public Courier(String name, Gender gender, long phoneNumber, String photoPath, LocalDate birthDate) {
+    public Courier(String name, Gender gender, String phoneNumber, String photoPath, LocalDate birthDate) {
         if (name == null || name.isEmpty()) throw new IllegalArgumentException("Name cannot be null or empty");
         if (gender == null) throw new IllegalArgumentException("Gender cannot be null");
-        if (String.valueOf(phoneNumber).length() < 10 || String.valueOf(phoneNumber).length() > 15) throw new IllegalArgumentException("Phone number must be between 10 and 15 digits");
+        if (phoneNumber == null || phoneNumber.length() < 10 || phoneNumber.length() > 15) throw new IllegalArgumentException("Phone number must be between 10 and 15 digits");
         if (photoPath == null || photoPath.isEmpty()) throw new IllegalArgumentException("Photo path cannot be null or empty");
         if (birthDate == null) throw new IllegalArgumentException("Birth date cannot be null");
         this.id = ++counter;
@@ -47,11 +47,11 @@ public class Courier {
         this.gender = gender;
     }
 
-    public long getPhoneNumber() {
+    public String getPhoneNumber() {
         return phoneNumber;
     }
-    public void setPhoneNumber(long phoneNumber) {
-        if (String.valueOf(phoneNumber).length() < 10 || String.valueOf(phoneNumber).length() > 15) throw new IllegalArgumentException("Phone number must be between 10 and 15 digits");
+    public void setPhoneNumber(String phoneNumber) {
+        if (phoneNumber == null || phoneNumber.length() < 10 || phoneNumber.length() > 15) throw new IllegalArgumentException("Phone number must be between 10 and 15 digits");
         this.phoneNumber = phoneNumber;
     }
     public boolean isDeleted() {

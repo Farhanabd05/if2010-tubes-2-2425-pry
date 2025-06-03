@@ -12,6 +12,12 @@ public class InternationalShipment extends Shipment{
 
     public InternationalShipment(String destination, String sender_name, String sender_phone, String receiver_name, String receiver_phone, String taxCode, String filepath) {
         super(destination, ShipmentType.INTERNATIONAL, sender_name, sender_phone, receiver_name, receiver_phone);
+        if (taxCode == null || taxCode.isEmpty()) {
+            throw new IllegalArgumentException("Tax code cannot be null or empty");
+        }
+        if (filepath == null || filepath.isEmpty()) {
+            throw new IllegalArgumentException("Filepath cannot be null or empty");
+        }
         this.taxCode = taxCode;
         this.filepath = filepath;
     }
@@ -50,8 +56,8 @@ public class InternationalShipment extends Shipment{
 
     // main
     public static void main(String[] args) {
-        Courier kurir = new Courier("FastCourier", Gender.MALE, 1234567890L, "path/to/photo", LocalDate.of(2023, 10, 25));
-        InternationalShipment shipment = new InternationalShipment("New York", "Alice", 1234567890L, "Bob", 9876543210L, "TAX12345", "/path/to/document.pdf");
+        Courier kurir = new Courier("FastCourier", Gender.MALE, "1234567890", "path/to/photo", LocalDate.of(2023, 10, 25));
+        InternationalShipment shipment = new InternationalShipment("New York", "Alice", "1234567890", "Bob", "9876543210", "TAX12345", "/path/to/document.pdf");
         shipment.confirmShipment();
         shipment.updateShipmentToMenungguKurir();
         shipment.setCourier(kurir);
