@@ -115,10 +115,8 @@ public class Shipment {
         this.courier = c;
         // set status shipment ke DIKIRIM jika belum
         if (this.shipmentStatus == ShipmentStatus.MENUNGGU_KURIR){
-            this.shipmentStatus = ShipmentStatus.DIKIRIM;
+            this.setShipmentStatus(shipmentStatus.DIKIRIM);
             this.date_update = LocalDateTime.now(); 
-            ShipmentLog log = new ShipmentLog(ShipmentStatus.MENUNGGU_KURIR, ShipmentStatus.DIKIRIM, "Shipment status updated to DIKIRIM due to courier assignment");
-            this.logs.add(log);
         }
     }
     // tambahkan method untuk menambahkan parcel
@@ -131,8 +129,6 @@ public class Shipment {
         pa.setParcelStatus(ParcelStatus.ASSIGNED); // set status parcel ke ASSIGNED
         this.parcels.add(pa);
         this.date_update = LocalDateTime.now(); // update date_update
-        ShipmentLog log = new ShipmentLog(this.shipmentStatus, this.shipmentStatus, "Parcel added with ID: " + pa.getId() + ", Item Type: " + pa.getItemType());
-        this.logs.add(log);
     }
     
     public void removeParcel(Parcel pa) {
@@ -166,8 +162,6 @@ public class Shipment {
         if (this.shipmentStatus == ShipmentStatus.MENUNGGU_KONFIRMASI) {
             this.setShipmentStatus(shipmentStatus.DIPROSES); // set status shipment ke DIPROSES
             this.date_update = LocalDateTime.now(); // update date_update
-            ShipmentLog log = new ShipmentLog(ShipmentStatus.MENUNGGU_KONFIRMASI, ShipmentStatus.DIPROSES, "Shipment confirmed, status updated to DIPROSES");
-            this.logs.add(log);
         } else {
             throw new IllegalArgumentException("Shipment status is not MENUNGGU_KONFIRMASI");
         }
@@ -179,8 +173,6 @@ public class Shipment {
         if (this.shipmentStatus == ShipmentStatus.DIPROSES) {
             this.setShipmentStatus(ShipmentStatus.MENUNGGU_KURIR); // set status shipment ke MENUNGGU_KURIR
             this.date_update = LocalDateTime.now(); // update date_update
-            ShipmentLog log = new ShipmentLog(ShipmentStatus.DIPROSES, ShipmentStatus.MENUNGGU_KURIR, "Shipment updated to MENUNGGU_KURIR, waiting for courier assignment");
-            this.logs.add(log);
         } else {
             throw new IllegalArgumentException("Shipment status is not DIPROSES");
         }
@@ -191,9 +183,6 @@ public class Shipment {
         if (this.shipmentStatus == ShipmentStatus.MENUNGGU_KURIR || this.shipmentStatus == ShipmentStatus.DIKIRIM ) {
             this.setShipmentStatus(ShipmentStatus.GAGAL); // set status shipment ke GAGAL
             this.date_update = LocalDateTime.now(); // update date_update
-            ShipmentLog log = new ShipmentLog(this.shipmentStatus, ShipmentStatus.GAGAL, "Shipment cancelled");
-            this.logs.add(log);
-            this.setParcelIfShipmentDeleted(); // set status parcel ke REGISTERED
         } else {
             throw new IllegalArgumentException("Shipment status is not MENUNGGU_KONFIRMASI or DIPROSES");
         }
@@ -204,8 +193,6 @@ public class Shipment {
         if (this.shipmentStatus == ShipmentStatus.DIKIRIM) {
             this.setShipmentStatus(ShipmentStatus.TIBA_DI_TUJUAN); // set status shipment ke TIBA_DI_TUJUAN
             this.date_update = LocalDateTime.now(); // update date_update
-            ShipmentLog log = new ShipmentLog(ShipmentStatus.DIKIRIM, ShipmentStatus.TIBA_DI_TUJUAN, "Shipment marked as delivered");
-            this.logs.add(log);
         } else {
             throw new IllegalArgumentException("Shipment status is not DIKIRIM");
         }
@@ -237,9 +224,11 @@ public class Shipment {
     public static void main(String[] args) {
         Courier kurir = new Courier("FastCourier", Gender.MALE, 1234567890L, "path/to/photo", LocalDate.of(2023, 10, 25));
         Shipment shipment = new Shipment( "Jakarta", ShipmentType.DOMESTIC, "John Doe", 1234567890L, "Jane Doe", 9876543210L);
-        shipment.setCourier(kurir); // set courier
+        shipment.confirmShipment();
+        shipment.updateShipmentToMenungguKurir();
+        shipment.setCourier(kurir);
         System.out.println(shipment);
-
+        
         // Tambahkan parcel
         Dimension dimension1 = new Dimension(300, 200, 100); // in mm
         Parcel parcel1 = new Parcel(dimension1, 1500, "Electronics");
@@ -249,13 +238,8 @@ public class Shipment {
         shipment.addParcel(parcel1);
         System.out.println("After adding a parcel:");
         System.out.println(shipment);
-
-        // Tambahkan log
-        ShipmentLog log1 = new ShipmentLog(shipment.getShipmentStatus(), ShipmentStatus.MENUNGGU_KURIR, "Shipment is being processed");
-        shipment.addLog(log1);
-        System.out.println("After adding a log:");
-        System.out.println(shipment);
-
+        shipment.markAsDelivered();
+        
         // print log
         for (ShipmentLog log : shipment.getLogs()) {
             System.out.println(log);
