@@ -1,4 +1,4 @@
-.PHONY: build run test clean all
+.PHONY: build run test test-local test-all-local clean all
 
 # Download JavaFX SDK if needed
 javafx-sdk:
@@ -15,6 +15,20 @@ build: javafx-sdk
 test: javafx-sdk
 	export PATH_TO_FX="$(PWD)/javafx-sdk-17.0.1/lib" && \
 	mvn test -Dtestfx.robot=glass -Dglass.platform=Monocle -Dmonocle.platform=Headless -Dprism.order=sw
+
+# Run local tests in labpro/test package (without JavaFX)
+test-local:
+	mvn compile
+	java -cp target/classes com.labpro.test.RepositoryTest
+
+# Run all test classes in labpro/test package
+test-all-local:
+	mvn compile
+	@echo "Running all tests in com.labpro.test package..."
+	@for test_class in $$(find target/classes/com/labpro/test -name "*.class" -exec basename {} .class \;); do \
+		echo "Running $$test_class..."; \
+		java -cp target/classes com.labpro.test.$$test_class || echo "Test $$test_class failed or has no main method"; \
+	done
 
 # Run the application
 run: javafx-sdk
