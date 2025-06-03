@@ -1,6 +1,8 @@
 package com.labpro.Logistic;
 import com.labpro.Courier.Courier;
 import com.labpro.Logistic.enums.ShipmentType;
+import com.labpro.Courier.Gender;
+import java.time.LocalDate;
 public class DomesticShipment extends Shipment {
     private String province;
     private String city;
@@ -24,12 +26,21 @@ public class DomesticShipment extends Shipment {
         return BOLD + CYAN + "DomesticShipment{" + RESET +
                 "\n  " + YELLOW + "province='" + RESET + GREEN + province + RESET + "'" +
                 "\n  " + YELLOW + "city='" + RESET + BLUE + city + RESET + "'" +
-                "\n  " + YELLOW + "courier_name='" + RESET + BLUE + super.getCourierName() + RESET + "'" +
+                "\n  " + YELLOW + "courier_name='" + RESET + BLUE + super.getCourier().getName() + RESET + "'" +
                 "\n  " + YELLOW + "destination='" + RESET + GREEN + super.getDestination() + RESET + "'" +
                 "\n  " + YELLOW + "shipmentType=" + RESET + BLUE + super.getShipmentType() + RESET +
                 "\n  " + YELLOW + "sender_name='" + RESET + GREEN + super.getSenderName() + RESET + "'" +
                 "\n  " + YELLOW + "sender_phone=" + RESET + GREEN + super.getSenderPhone() + RESET +
                 "\n  " + YELLOW + "receiver_name='" + RESET + BLUE + super.getReceiverName() + RESET + "'" +
                 "\n  " + YELLOW + "receiver_phone=" + RESET + BLUE + super.getReceiverPhone() + RESET + "'";
+    }
+    public static void main(String[] args) {
+        Courier kurir = new Courier("LocalCourier", Gender.MALE, 1234567890L, "path/to/photo", LocalDate.of(2023, 10, 25));
+        DomesticShipment shipment = new DomesticShipment(kurir, "Jakarta", "Alice", 1234567890L, "Bob", 9876543210L, "DKI Jakarta", "Jakarta Selatan");
+        shipment.confirmShipment();
+        shipment.updateShipmentToMenungguKurir();
+        shipment.setCourier(kurir);
+        shipment.markAsDelivered();
+        System.out.println(shipment);
     }
 }
