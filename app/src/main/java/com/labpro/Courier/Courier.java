@@ -30,7 +30,7 @@ public class Courier {
         return name;
     }
     public void setName(String name) {
-        if (name == null || name.isEmpty()) throw new IllegalArgumentException("Name cannot be null or empty");
+        if (name.length() < 3) throw new IllegalArgumentException("Name must be at least 3 characters long");
         this.name = name;
     }
     public Gender getGender() {
@@ -45,7 +45,7 @@ public class Courier {
         return phoneNumber;
     }
     public void setPhoneNumber(String phoneNumber) {
-        if (phoneNumber == null || phoneNumber.length() < 10 || phoneNumber.length() > 15) throw new IllegalArgumentException("Phone number must be between 10 and 15 digits");
+        if (!phoneNumber.matches("\\d{10,15}")) throw new IllegalArgumentException("Phone number must be a number between 10 and 15 digits");
         this.phoneNumber = phoneNumber;
     }
     public boolean isDeleted() {
@@ -58,7 +58,6 @@ public class Courier {
         return photoPath;
     }
     public void setPhotoPath(String photoPath) {
-        if (photoPath == null || photoPath.isEmpty()) throw new IllegalArgumentException("Photo path cannot be null or empty");
         this.photoPath = photoPath;
     }
     public LocalDate getBirthDate() {

@@ -135,7 +135,7 @@ public class Shipment {
         this.date_update = LocalDateTime.now(); // update date_update
     }
     public void setSenderPhone(String sender_phone) {
-        if (sender_phone == null || sender_phone.length() < 10 || sender_phone.length() > 15) throw new IllegalArgumentException("Sender phone must be between 10 and 15 characters long");
+        if (!sender_phone.matches("\\d{10,15}")) throw new IllegalArgumentException("Sender phone must be a number between 10 and 15 characters long");
         this.sender_phone = sender_phone;
         this.date_update = LocalDateTime.now(); // update date_update
     }
@@ -145,7 +145,7 @@ public class Shipment {
         this.date_update = LocalDateTime.now(); // update date_update
     }
     public void setReceiverPhone(String receiver_phone) {
-        if (receiver_phone == null || receiver_phone.length() < 10 || receiver_phone.length() > 15) throw new IllegalArgumentException("Receiver phone must be between 10 and 15 characters long");
+        if (!receiver_phone.matches("\\d{10,15}")) throw new IllegalArgumentException("Receiver phone must be a number between 10 and 15 characters long");
         this.receiver_phone = receiver_phone;
         this.date_update = LocalDateTime.now(); // update date_update
     }
@@ -211,16 +211,6 @@ public class Shipment {
         }
     }
 
-    // klo courrier_namenya admin, berarti ubah shipmentStatus dari MENUNGGU_KONFIRMASI ke DIPROSES
-    public void confirmShipment() {
-        if (this.shipmentStatus == ShipmentStatus.MENUNGGU_KONFIRMASI) {
-            this.setShipmentStatus(ShipmentStatus.DIPROSES); // set status shipment ke DIPROSES
-            this.date_update = LocalDateTime.now(); // update date_update
-        } else {
-            throw new IllegalArgumentException("Shipment status is not MENUNGGU_KONFIRMASI");
-        }
-    }
-
     // prosedur untuk update shipment status dari DIPROSES ke MENUNGGU_KURIR (ini yg ngeset admin), 
     // jadi nanti shipmentnya bakal muncul di halaman kurir untuk diambil
     public void updateShipmentToMenungguKurir() {
@@ -258,7 +248,7 @@ public class Shipment {
 
         return BOLD + CYAN + "Shipment{" + RESET +
                 "\n  " + YELLOW + "id=" + RESET + GREEN + id + RESET +
-                "\n  " + YELLOW + "courier_name='" + RESET + BLUE + courier.getName() + RESET + "'" +
+                "\n  " + YELLOW + "courier_name='" + RESET + BLUE + (courier == null ? "Unassigned" : courier.getName()) + RESET + "'" +
                 "\n  " + YELLOW + "resi_number='" + RESET + MAGENTA + resi_number + RESET + "'" +
                 "\n  " + YELLOW + "destination='" + RESET + GREEN + destination + RESET + "'" +
                 "\n  " + YELLOW + "shipmentType=" + RESET + BLUE + shipmentType + RESET +
@@ -278,10 +268,6 @@ public class Shipment {
     public static void main(String[] args) {
         Courier kurir = new Courier("FastCourier", Gender.MALE, "1234567890", "path/to/photo", LocalDate.of(2023, 10, 25));
         Shipment shipment = new Shipment("Jakarta", ShipmentType.DOMESTIC, ShipmentStatus.MENUNGGU_KONFIRMASI, "John Doe", "1234567890", "Jane Doe", "9876543210", null, null);
-        shipment.confirmShipment();
-        shipment.updateShipmentToMenungguKurir();
-        shipment.setCourier(kurir);
-        System.out.println(shipment);
         
         // Tambahkan parcel
         Dimension dimension1 = new Dimension(300, 200, 100); // in mm
@@ -290,9 +276,11 @@ public class Shipment {
         System.out.println(parcel1);
         // Tambahkan parcel ke shipment
         shipment.addParcel(parcel1);
+        shipment.updateShipmentToMenungguKurir();
+        shipment.setCourier(kurir);
+        shipment.markAsDelivered();
         System.out.println("After adding a parcel:");
         System.out.println(shipment);
-        shipment.markAsDelivered();
         
         // print log
         for (ShipmentLog log : shipment.getLogs()) {
