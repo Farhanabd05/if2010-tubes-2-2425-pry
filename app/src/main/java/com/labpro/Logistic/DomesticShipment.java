@@ -17,7 +17,7 @@ public class DomesticShipment extends Shipment {
     String MAGENTA = "\033[35m";
     String CYAN = "\033[36m";
 
-    public DomesticShipment(Courier courier, String destination, String sender_name, long sender_phone, String receiver_name, long receiver_phone, String province, String city) {
+    public DomesticShipment(Courier courier, String destination, String sender_name, String sender_phone, String receiver_name, String receiver_phone, String province, String city) {
         super(destination, ShipmentType.DOMESTIC, sender_name, sender_phone, receiver_name, receiver_phone);
     }
 
