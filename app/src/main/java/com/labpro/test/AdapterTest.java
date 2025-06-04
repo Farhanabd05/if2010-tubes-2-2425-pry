@@ -34,9 +34,10 @@ import java.util.Map;
  * menggunakan Adapter Pattern.
  *
  * Gunakan -ea (enable assertions) saat menjalankan:
- *    java -ea com.labpro.Admin.AdapterTest
+ *    mvn compile && mvn exec:java -Dexec.mainClass="com.labpro.test.AdapterTest" -Dexec.vmOptions="-ea"
  *
  * Jika assertion gagal, JVM akan melempar AssertionError.
+ * 
  */
 public class AdapterTest {
 
@@ -93,7 +94,7 @@ public class AdapterTest {
         assert c2Loaded.isDeleted() : "Courier yang telah di-soft-delete harus tercatat isDeleted=true";
 
         // 5. Hapus file sementara
-        deleteFileIfExists(fileCourierXml);
+        // deleteFileIfExists(fileCourierXml);
 
         System.out.println(">>> testCourierAdapter selesai tanpa error.");
     }
@@ -141,7 +142,7 @@ public class AdapterTest {
         assert p2Loaded.getParcelStatus() == p2.getParcelStatus() : "ParcelStatus kedua tidak sama";
 
         // 5. Hapus file sementara
-        deleteFileIfExists(fileParcelXml);
+        // deleteFileIfExists(fileParcelXml);
 
         System.out.println(">>> testParcelAdapter selesai tanpa error.");
     }
@@ -186,6 +187,12 @@ public class AdapterTest {
                 null
         );
 
+        DomesticShipment dummyShipment = new DomesticShipment(
+            2,  "SPX0002", "Jalan Melati No.1, Jakarta", ShipmentStatus.MENUNGGU_KONFIRMASI,
+            LocalDateTime.now(), LocalDateTime.now(), "Ani", "0811223344", "Budi", "08999887766",
+            null, null, null
+        );
+
         // tambahkan parcel
         s1.addParcel(parc1);
         s1.addParcel(parc2);
@@ -194,8 +201,9 @@ public class AdapterTest {
         s1.setCourier(kurir);
         s1.markAsDelivered();                // misal langsung “Delivered”
         // Secara otomatis, setiap perpindahan status menambahkan ShipmentLog di dalam s1.getLogs()
-
+        dummyShipment.addParcel(parc2);
         shipmentRepo.add(s1);
+        shipmentRepo.add(dummyShipment); // Tambahkan dummy untuk memastikan ada lebih dari satu shipment
         System.out.println("=== ORIGINAL PARCELS DEBUG ===");
         for (Parcel p : s1.getParcels()) {
             System.out.println("Parcel ID: " + p.getId() + ", Type: " + p.getItemType() + 
@@ -222,6 +230,13 @@ public class AdapterTest {
         System.out.println("All loaded shipment IDs: ");
         for (Map.Entry<Integer, Shipment> entry : loadedShipmentRepo.getAll().entrySet()) {
             System.out.println("  ID: " + entry.getKey() + ", Shipment: " + entry.getValue().getResiNumber());
+            // coba print parcel yang ada di dalamnya
+            List<Parcel> parcels = entry.getValue().getParcels();
+            System.out.println("  Parcels: " + parcels.size());
+            for (Parcel p : parcels) {
+                System.out.println("    Parcel ID: " + p.getId() + ", Type: " + p.getItemType() +
+                                   ", Status: " + p.getParcelStatus() + ", Weight: " + p.getWeight());
+            }
         }
         System.out.println("==================");
         // 4. Verifikasi isi map
@@ -280,7 +295,7 @@ public class AdapterTest {
         assert foundDeliveredLog : "Log dengan status DELIVERED harus ada di dalam logs";
 
         // 5. Hapus file sementara
-        deleteFileIfExists(fileShipmentXml);
+        // deleteFileIfExists(fileShipmentXml);
 
         System.out.println(">>> testShipmentAdapter selesai tanpa error.");
     }

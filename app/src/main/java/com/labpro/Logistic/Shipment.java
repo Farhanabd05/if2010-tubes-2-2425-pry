@@ -197,9 +197,11 @@ public class Shipment {
         for (Parcel p : this.parcels) {
             if (p.getId() == pa.getId()) throw new IllegalArgumentException("Parcel with ID " + pa.getId() + " already exists in shipment");
         }
-        if (this.parcels.isEmpty()){
+        // Hanya ubah status jika shipment masih kosong dan dalam status yang memungkinkan
+        if (this.parcels.isEmpty() && this.shipmentStatus == ShipmentStatus.MENUNGGU_KONFIRMASI){
             this.setShipmentStatus(ShipmentStatus.DIPROSES);
         }
+    
         pa.setParcelStatus(ParcelStatus.ASSIGNED); // set status parcel ke ASSIGNED
         this.parcels.add(pa);
         this.date_update = LocalDateTime.now(); // update date_update

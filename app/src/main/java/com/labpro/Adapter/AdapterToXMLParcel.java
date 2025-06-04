@@ -1,6 +1,5 @@
 package com.labpro.Adapter;
 
-
 import com.labpro.Logistic.Parcel;
 
 import java.io.BufferedReader;
@@ -16,34 +15,51 @@ import com.labpro.Logistic.enums.ParcelStatus;
 
 public class AdapterToXMLParcel {
     public void writeAllParcel(GenericRepository<Parcel> parcelRepo, String filePath) {
-        // This method should implement the logic to write all data from the repository to XML format.
         if (parcelRepo == null || filePath == null || filePath.isEmpty()) {
             throw new IllegalArgumentException("Repository and file path cannot be null or empty");
         }
-        // Gunakan adapter untuk mengonversi setiap Parcel ke XML, lalu tulis ke file
+        
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
             for (Parcel parcel : parcelRepo.getAll().values()) {
                 String xml = this.parcelToXML(parcel);
                 writer.write(xml);
-                writer.newLine(); // satu baris untuk setiap parcel
+                writer.newLine(); // Tambahkan newline setelah setiap parcel
             }
             System.out.println("Semua parcel berhasil disimpan ke: " + filePath);
         } catch (IOException e) {
             System.err.println("Gagal menulis file XML untuk parcel: " + e.getMessage());
         }
     }
+
     public void readAllParcel(GenericRepository<Parcel> parcelRepo, String filePath) {
-        if (filePath == null || filePath.isEmpty()) {
+        if (parcelRepo == null || filePath == null || filePath.isEmpty()) {
             throw new IllegalArgumentException("Repository and file path cannot be null or empty");
         }
+        parcelRepo.clear();
 
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+            StringBuilder xmlBuilder = new StringBuilder();
             String line;
+            boolean insideParcel = false;
+            
             while ((line = reader.readLine()) != null) {
-                if (!line.trim().isEmpty()) {
+                line = line.trim();
+                if (line.isEmpty()) continue;
+                
+                if (line.equals("<Parcel>")) {
+                    insideParcel = true;
+                    xmlBuilder = new StringBuilder();
+                    xmlBuilder.append(line);
+                } else if (line.equals("</Parcel>")) {
+                    xmlBuilder.append(line);
+                    insideParcel = false;
+                    
                     // Konversi XML -> Parcel
-                    Parcel parcel = this.XMLToParcel(line.trim());
+                    String completeXml = xmlBuilder.toString();
+                    Parcel parcel = this.XMLToParcel(completeXml);
                     parcelRepo.add(parcel);
+                } else if (insideParcel) {
+                    xmlBuilder.append(line);
                 }
             }
             System.out.println("Semua parcel berhasil dimuat dari: " + filePath);
@@ -56,16 +72,17 @@ public class AdapterToXMLParcel {
 
     // helper
     public String parcelToXML(Parcel entity) {
-        // jika T adalah Parcel, maka konversi ke XML
-        return      "<Parcel>" +
-                    "<id>" + entity.getId() + "</id>" +
-                    "<length>" + entity.getLength() + "</length>" +
-                    "<width>" + entity.getWidth() + "</width>" +
-                    "<height>" + entity.getHeight() + "</height>" +
-                    "<weight>" + entity.getWeight() + "</weight>" +
-                    "<itemType>" + entity.getItemType() + "</itemType>" +
-                    "<status>" + entity.getParcelStatus() + "</status>" +
-                    "</Parcel>";
+        StringBuilder sb = new StringBuilder();
+        sb.append("<Parcel>\n");
+        sb.append("    <id>").append(entity.getId()).append("</id>\n");
+        sb.append("    <length>").append(entity.getLength()).append("</length>\n");
+        sb.append("    <width>").append(entity.getWidth()).append("</width>\n");
+        sb.append("    <height>").append(entity.getHeight()).append("</height>\n");
+        sb.append("    <weight>").append(entity.getWeight()).append("</weight>\n");
+        sb.append("    <itemType>").append(entity.getItemType()).append("</itemType>\n");
+        sb.append("    <status>").append(entity.getParcelStatus()).append("</status>\n");
+        sb.append("</Parcel>");
+        return sb.toString();
     }
 
     public Parcel XMLToParcel(String xml) {

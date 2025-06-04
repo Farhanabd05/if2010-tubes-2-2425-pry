@@ -12,27 +12,33 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.*;
 import com.labpro.Admin.*;
+
 public class AdapterToXMLShipment {
 
-    // This class is intended to convert data Shipment to XML format.
-
     public void writeAllShipment(ShipmentRepository shipmentRepo, String filePath) {
-        // This method should implement the logic to write all data from the repository to XML format.
         if (shipmentRepo == null || filePath == null || filePath.isEmpty()) {
             throw new IllegalArgumentException("Repository and file path cannot be null or empty");
         }
-        // Gunakan adapter untuk mengonversi setiap Shipment ke XML, lalu tulis ke file
+        
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
+            // Write XML header
+            writer.write("<Shipments>");
+            writer.newLine();
+            
+            // Write each shipment
             for (Shipment shipment : shipmentRepo.getAll().values()) {
                 String xml = this.shipmentToXML(shipment);
                 writer.write(xml);
-                writer.newLine(); // satu baris untuk setiap shipment
+                writer.newLine();
             }
+            
+            writer.write("</Shipments>");
             System.out.println("Semua shipment berhasil disimpan ke: " + filePath);
         } catch (IOException e) {
             System.err.println("Gagal menulis file XML untuk shipment: " + e.getMessage());
         }
     }
+
     public void readAllShipment(ShipmentRepository shipmentRepo, String filePath) {
         if (shipmentRepo == null || filePath == null || filePath.isEmpty()) {
             throw new IllegalArgumentException("Repository and file path cannot be null or empty");
@@ -40,12 +46,26 @@ public class AdapterToXMLShipment {
         shipmentRepo.clear();
 
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+            StringBuilder currentShipment = new StringBuilder();
             String line;
+            boolean inShipment = false;
+            
             while ((line = reader.readLine()) != null) {
-                if (!line.trim().isEmpty()) {
-                    // Konversi XML -> Shipment
-                    Shipment shipment = this.XMLToShipment(line.trim());
+                line = line.trim();
+                
+                if (line.startsWith("<Shipment>")) {
+                    inShipment = true;
+                    currentShipment = new StringBuilder();
+                    currentShipment.append(line);
+                } else if (line.equals("</Shipment>")) {
+                    currentShipment.append(line);
+                    inShipment = false;
+                    
+                    // Process complete shipment XML
+                    Shipment shipment = this.XMLToShipment(currentShipment.toString());
                     shipmentRepo.add(shipment);
+                } else if (inShipment) {
+                    currentShipment.append(line);
                 }
             }
             System.out.println("Semua shipment berhasil dimuat dari: " + filePath);
@@ -56,51 +76,56 @@ public class AdapterToXMLShipment {
         }
     }
 
-    // helper   
     public String shipmentToXML(Shipment shipment) {
-        // jika T adalah Shipment, maka konversi ke XML
         StringBuilder sb = new StringBuilder();
-        sb.append("<Shipment>")
-        .append("<id>").append(shipment.getId()).append("</id>")
-        .append("<resiNumber>").append(shipment.getResiNumber()).append("</resiNumber>")
-        .append("<destination>").append(shipment.getDestination()).append("</destination>")
-        .append("<shipmentStatus>").append(shipment.getShipmentStatus()).append("</shipmentStatus>")
-        .append("<senderName>").append(shipment.getSenderName()).append("</senderName>")
-        .append("<senderPhone>").append(shipment.getSenderPhone()).append("</senderPhone>")
-        .append("<receiverName>").append(shipment.getReceiverName()).append("</receiverName>")
-        .append("<receiverPhone>").append(shipment.getReceiverPhone()).append("</receiverPhone>")
-        .append("<dateCreation>").append(shipment.getDateCreation()).append("</dateCreation>")
-        .append("<dateUpdate>").append(shipment.getDateUpdate()).append("</dateUpdate>")
-        .append("<courierId>").append(shipment.getCourier() != null ? shipment.getCourier().getId() : 0).append("</courierId>")
-        .append("<parcels>");
+        String indent = "    ";
+        String indent2 = indent + indent;
+        String indent3 = indent2 + indent;
+        
+        sb.append("<Shipment>").append("\n")
+          .append(indent).append("<id>").append(shipment.getId()).append("</id>").append("\n")
+          .append(indent).append("<resiNumber>").append(shipment.getResiNumber()).append("</resiNumber>").append("\n")
+          .append(indent).append("<destination>").append(shipment.getDestination()).append("</destination>").append("\n")
+          .append(indent).append("<shipmentStatus>").append(shipment.getShipmentStatus()).append("</shipmentStatus>").append("\n")
+          .append(indent).append("<senderName>").append(shipment.getSenderName()).append("</senderName>").append("\n")
+          .append(indent).append("<senderPhone>").append(shipment.getSenderPhone()).append("</senderPhone>").append("\n")
+          .append(indent).append("<receiverName>").append(shipment.getReceiverName()).append("</receiverName>").append("\n")
+          .append(indent).append("<receiverPhone>").append(shipment.getReceiverPhone()).append("</receiverPhone>").append("\n")
+          .append(indent).append("<dateCreation>").append(shipment.getDateCreation()).append("</dateCreation>").append("\n")
+          .append(indent).append("<dateUpdate>").append(shipment.getDateUpdate()).append("</dateUpdate>").append("\n")
+          .append(indent).append("<courierId>").append(shipment.getCourier() != null ? shipment.getCourier().getId() : 0).append("</courierId>").append("\n")
+          .append(indent).append("<parcels>").append("\n");
         
         for (Parcel parcel : shipment.getParcels()) {
-            sb.append("<Parcel><id>").append(parcel.getId()).append("</id></Parcel>");
+            sb.append(indent2).append("<Parcel>").append("\n")
+              .append(indent3).append("<id>").append(parcel.getId()).append("</id>").append("\n")
+              .append(indent2).append("</Parcel>").append("\n");
         }
         
-        sb.append("</parcels>")
-          .append("<logs>");
+        sb.append(indent).append("</parcels>").append("\n")
+          .append(indent).append("<logs>").append("\n");
         
         for (ShipmentLog log : shipment.getLogs()) {
-            sb.append("<ShipmentLog>")
-              .append("<oldShipmentStatus>").append(log.getOldShipmentStatus()).append("</oldShipmentStatus>")
-              .append("<newShipmentStatus>").append(log.getNewShipmentStatus()).append("</newShipmentStatus>")
-              .append("<timestamp>").append(log.getTimestamp()).append("</timestamp>")
-              .append("<msg>").append(log.getMsg()).append("</msg>")
-              .append("</ShipmentLog>");
+            sb.append(indent2).append("<ShipmentLog>").append("\n")
+              .append(indent3).append("<oldShipmentStatus>").append(log.getOldShipmentStatus()).append("</oldShipmentStatus>").append("\n")
+              .append(indent3).append("<newShipmentStatus>").append(log.getNewShipmentStatus()).append("</newShipmentStatus>").append("\n")
+              .append(indent3).append("<timestamp>").append(log.getTimestamp()).append("</timestamp>").append("\n")
+              .append(indent3).append("<msg>").append(log.getMsg()).append("</msg>").append("\n")
+              .append(indent2).append("</ShipmentLog>").append("\n");
         }
-        sb.append("</logs>");
+        
+        sb.append(indent).append("</logs>").append("\n");
+        
         if (shipment instanceof DomesticShipment) {
-            sb.append("<shipmentType>DOMESTIC</shipmentType>");
+            sb.append(indent).append("<shipmentType>DOMESTIC</shipmentType>").append("\n");
         } else if (shipment instanceof InternationalShipment) {
-            sb.append("<shipmentType>INTERNATIONAL</shipmentType>")
-              .append("<taxCode>").append(((InternationalShipment) shipment).getTaxCode()).append("</taxCode>")
-              .append("<filepath>").append(((InternationalShipment) shipment).getFilepath()).append("</filepath>");
+            sb.append(indent).append("<shipmentType>INTERNATIONAL</shipmentType>").append("\n")
+              .append(indent).append("<taxCode>").append(((InternationalShipment) shipment).getTaxCode()).append("</taxCode>").append("\n")
+              .append(indent).append("<filepath>").append(((InternationalShipment) shipment).getFilepath()).append("</filepath>").append("\n");
         } else {
             throw new IllegalArgumentException("Unknown shipment type: " + shipment.getClass().getSimpleName());
         }
         sb.append("</Shipment>");
-
         return sb.toString();
     }
 
@@ -115,8 +140,11 @@ public class AdapterToXMLShipment {
     }
 
     public Shipment createShipmentByType(String type, String xml) {
-        // Parse common fields
-        int id = Integer.parseInt(xml.replaceAll(".*<id>(\\d+)</id>.*", "$1"));
+        // Parse common fields - PERBAIKI parsing ID untuk mengambil yang pertama
+        String idMatch = xml.split("<parcels>")[0]; // Ambil bagian sebelum <parcels>
+        int id = Integer.parseInt(idMatch.replaceAll(".*<id>(\\d+)</id>.*", "$1"));
+        
+        System.out.println("DEBUG: Parsed ID from XML: " + id); 
         String resiNumber = xml.replaceAll(".*<resiNumber>(.*?)</resiNumber>.*", "$1");
         String destination = xml.replaceAll(".*<destination>(.*?)</destination>.*", "$1");
         String status = xml.replaceAll(".*<shipmentStatus>(.*?)</shipmentStatus>.*", "$1");
@@ -129,14 +157,17 @@ public class AdapterToXMLShipment {
 
         switch (type) {
             case "DOMESTIC":
-                return new DomesticShipment(
-                        id, resiNumber, destination,
-                        ShipmentStatus.valueOf(status),
-                        LocalDateTime.parse(dateCreation),
-                        LocalDateTime.parse(dateUpdate),
-                        senderName, senderPhone, receiverName, receiverPhone,
-                        null, null, null
+                DomesticShipment shipment = new DomesticShipment(
+                    id, resiNumber, destination,
+                    ShipmentStatus.valueOf(status),
+                    LocalDateTime.parse(dateCreation),
+                    LocalDateTime.parse(dateUpdate),
+                    senderName, senderPhone, receiverName, receiverPhone,
+                    null, null, null
                 );
+                
+                System.out.println("DEBUG: Shipment ID after creation: " + shipment.getId()); // Tambahkan ini
+                return shipment;
             case "INTERNATIONAL":
                 String taxCode = xml.replaceAll(".*<taxCode>(.*?)</taxCode>.*", "$1");
                 String filepath = xml.replaceAll(".*<filepath>(.*?)</filepath>.*", "$1");
