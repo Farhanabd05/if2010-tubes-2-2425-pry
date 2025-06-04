@@ -20,11 +20,26 @@
         -fx-cursor: hand;
     }
     
+    .add-btn:hover {
+        -fx-background-color: #374151;
+    }
+    
     .action-btn {
         -fx-background-color: #e5e7eb;
         -fx-text-fill: #374151;
         -fx-padding: 10 20;
         -fx-background-radius: 6;
+        -fx-cursor: hand;
+    }
+    
+    .action-btn:hover {
+        -fx-background-color: #d1d5db;
+    }
+    
+    .search-label {
+        -fx-font-size: 14px;
+        -fx-font-weight: 600;
+        -fx-text-fill: #374151;
     }
     
     .search-field {
@@ -32,6 +47,10 @@
         -fx-border-color: #d1d5db;
         -fx-border-radius: 6;
         -fx-padding: 10 15;
+    }
+    
+    .search-field:focused {
+        -fx-border-color: #3b82f6;
     }
     
     /* PERFORMANCE: Optimized table styles */
@@ -105,6 +124,11 @@
         -fx-padding: 4 6;
         -fx-cursor: hand;
         -fx-font-size: 12px;
+        -fx-font-weight: bold;
+    }
+    
+    .action-btn-edit {
+        -fx-text-fill: #3b82f6;
     }
     
     .action-btn-edit:hover {
@@ -112,9 +136,32 @@
         -fx-border-color: #3b82f6;
     }
     
+    .action-btn-delete {
+        -fx-text-fill: #ef4444;
+    }
+    
     .action-btn-delete:hover {
         -fx-background-color: #fef2f2;
         -fx-border-color: #ef4444;
+    }
+    
+    /* Status bar */
+    .status-bar {
+        -fx-background-color: white;
+        -fx-border-color: #e5e7eb;
+        -fx-border-width: 1 0 0 0;
+        -fx-padding: 15 0 0 0;
+    }
+    
+    .count-label {
+        -fx-font-size: 14px;
+        -fx-font-weight: 600;
+        -fx-text-fill: #374151;
+    }
+    
+    .status-label {
+        -fx-font-size: 14px;
+        -fx-text-fill: #6b7280;
     }
     
     /* PERFORMANCE: Disable transitions and animations */

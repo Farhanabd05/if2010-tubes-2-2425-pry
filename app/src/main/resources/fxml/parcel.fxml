@@ -15,7 +15,7 @@
          <Region HBox.hgrow="ALWAYS" />
          <HBox spacing="10" alignment="CENTER_RIGHT">
             <children>
-               <Button fx:id="refreshButton" text="Refresh" styleClass="action-btn" />
+               <Button fx:id="refreshButton" text="⟲ Refresh" styleClass="action-btn" />
                <Button fx:id="addNewButton" text="+ Add New Parcel" styleClass="add-btn" />
             </children>
          </HBox>
@@ -35,13 +35,13 @@
    <TableView fx:id="parcelTable" styleClass="parcel-table" VBox.vgrow="ALWAYS">
       <columns>
          <TableColumn fx:id="idColumn" text="ID" prefWidth="70" />
-         <TableColumn fx:id="itemTypeColumn" text="Item Type" prefWidth="150" />
-         <TableColumn fx:id="lengthColumn" text="Length" prefWidth="100" />
-         <TableColumn fx:id="widthColumn" text="Width" prefWidth="100" />
-         <TableColumn fx:id="heightColumn" text="Height" prefWidth="100" />
-         <TableColumn fx:id="weightColumn" text="Weight" prefWidth="100" />
-         <TableColumn fx:id="statusColumn" text="Status" prefWidth="120" />
-         <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="100" />
+         <TableColumn fx:id="itemTypeColumn" text="Item Type" prefWidth="180" />
+         <TableColumn fx:id="lengthColumn" text="Length (mm)" prefWidth="120" />
+         <TableColumn fx:id="widthColumn" text="Width (mm)" prefWidth="120" />
+         <TableColumn fx:id="heightColumn" text="Height (mm)" prefWidth="120" />
+         <TableColumn fx:id="weightColumn" text="Weight (g)" prefWidth="120" />
+         <TableColumn fx:id="statusColumn" text="Status" prefWidth="150" />
+         <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="120" />
       </columns>
    </TableView>
    

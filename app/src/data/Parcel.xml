@@ -1,9 +1,9 @@
 <Parcel>
     <id>1</id>
-    <length>25.5</length>
-    <width>15.0</width>
-    <height>10.0</height>
-    <weight>2.5</weight>
+    <length>0.1</length>
+    <width>0.2</width>
+    <height>0.3</height>
+    <weight>0.4</weight>
     <itemType>Electronics</itemType>
     <status>REGISTERED</status>
 </Parcel>
