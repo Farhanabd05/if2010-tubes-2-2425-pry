@@ -74,4 +74,31 @@
     </logs>
     <shipmentType>DOMESTIC</shipmentType>
 </Shipment>
+<Shipment>
+    <id>3</id>
+    <resiNumber>SPX0004</resiNumber>
+    <destination>Jalan Melati No.1, Jakarta1</destination>
+    <shipmentStatus>DIPROSES</shipmentStatus>
+    <senderName>Ani</senderName>
+    <senderPhone>0811223344</senderPhone>
+    <receiverName>Budi</receiverName>
+    <receiverPhone>08999887766</receiverPhone>
+    <dateCreation>2025-06-04T17:26:02.680713633</dateCreation>
+    <dateUpdate>2025-06-04T17:26:02.694963845</dateUpdate>
+    <courierId>0</courierId>
+    <parcels>
+        <Parcel>
+            <id>4</id>
+        </Parcel>
+    </parcels>
+    <logs>
+        <ShipmentLog>
+            <oldShipmentStatus>MENUNGGU_KONFIRMASI</oldShipmentStatus>
+            <newShipmentStatus>DIPROSES</newShipmentStatus>
+            <timestamp>2025-06-04T17:26:02.694956802</timestamp>
+            <msg>Shipment status updated from MENUNGGU_KONFIRMASI to DIPROSES</msg>
+        </ShipmentLog>
+    </logs>
+    <shipmentType>DOMESTIC</shipmentType>
+</Shipment>
 </Shipments>

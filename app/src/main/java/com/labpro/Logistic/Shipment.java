@@ -114,6 +114,10 @@ public class Shipment {
     public void resetCounter() {
         counter = 0; // reset counter
     }
+    public void setCounter(int c) {
+        if (c < 0) throw new IllegalArgumentException("Counter cannot be negative");
+        counter = c; // set counter
+    }
     //  tambahkan setter
     public void setShipmentStatus(ShipmentStatus s) {
         if (s == null) throw new IllegalArgumentException("Shipment status cannot be null");

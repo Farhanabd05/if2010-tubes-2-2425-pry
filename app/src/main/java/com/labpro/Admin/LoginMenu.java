@@ -50,7 +50,7 @@ public class LoginMenu {
         String folderPath = scanner.nextLine();
 
         // 2) Load data
-        boolean loaded = DataLoader.loadData(folderPath);
+        boolean loaded = DataLoader.loadData(folderPath, "XML");
         if (!loaded) {
             System.err.println("Gagal memuat data XML dari \"" + folderPath + "\". Program dihentikan.");
             scanner.close();

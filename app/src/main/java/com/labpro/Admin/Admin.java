@@ -26,6 +26,9 @@ public class Admin {
     private AdapterToXMLCourier courierAdapter;
     private AdapterToXMLParcel parcelAdapter;
     private AdapterToXMLShipment shipmentAdapter;
+    private AdapterToJSONCourier courierJSONAdapter;
+    private AdapterToJSONParcel parcelJSONAdapter;
+    private AdapterToJSONShipment shipmentJSONAdapter;
     private String adminNames;
     // Konstruktor private agar tidak dapat diinstansiasi dari luar
     private Admin() {
@@ -36,6 +39,9 @@ public class Admin {
         this.courierAdapter = new AdapterToXMLCourier();
         this.parcelAdapter = new AdapterToXMLParcel();
         this.shipmentAdapter = new AdapterToXMLShipment();
+        this.courierJSONAdapter = new AdapterToJSONCourier();
+        this.parcelJSONAdapter = new AdapterToJSONParcel();
+        this.shipmentJSONAdapter = new AdapterToJSONShipment();
         this.adminNames = "admin";
     }
 
@@ -332,6 +338,30 @@ public class Admin {
         shipmentAdapter.readAllShipment(shipmentRepo, filePath);
     }
 
+    public void saveAllCouriersToJSON(String filePath) {
+        // panggil adapter untuk menyimpan semua kurir ke JSON
+        courierJSONAdapter.writeAllCourier(courierRepo, filePath);
+    }
+    public void loadAllCouriersFromJSON(String filePath) {
+        // panggil adapter untuk memuat semua kurir dari JSON
+        courierJSONAdapter.readAllCourier(courierRepo, filePath);
+    }
+    public void saveAllParcelsToJSON(String filePath) {
+        // panggil adapter untuk menyimpan semua parcel ke JSON
+        parcelJSONAdapter.writeAllParcel(parcelRepo, filePath);
+    }
+    public void loadAllParcelsFromJSON(String filePath) {
+        // panggil adapter untuk memuat semua parcel dari JSON
+        parcelJSONAdapter.readAllParcel(parcelRepo, filePath);
+    }
+    public void saveAllShipmentsToJSON(String filePath) {
+        // panggil adapter untuk menyimpan semua shipment ke JSON
+        shipmentJSONAdapter.writeAllShipment(shipmentRepo, filePath);
+    }
+    public void loadAllShipmentsFromJSON(String filePath) {
+        // panggil adapter untuk memuat semua shipment dari JSON
+        shipmentJSONAdapter.readAllShipment(shipmentRepo, filePath);
+    }
 
     public boolean loginAsCourier(String courierName) {
         // periksa di courierRepo apakah nama ada dan isDeleted == false
