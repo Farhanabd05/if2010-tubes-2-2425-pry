@@ -193,6 +193,7 @@ public class Shipment {
     // tambahkan method untuk menambahkan parcel
     public void addParcel(Parcel pa) {
         if (pa == null) throw new IllegalArgumentException("Parcel cannot be null");
+        if (pa.getParcelStatus() != ParcelStatus.REGISTERED) throw new IllegalArgumentException("Parcel must be in REGISTERED status to be added to shipment");
         // cek apakah parcel sudah ada di shipment
         for (Parcel p : this.parcels) {
             if (p.getId() == pa.getId()) throw new IllegalArgumentException("Parcel with ID " + pa.getId() + " already exists in shipment");
@@ -206,7 +207,14 @@ public class Shipment {
         this.parcels.add(pa);
         this.date_update = LocalDateTime.now(); // update date_update
     }
-    
+    public void loadParcel(Parcel pa) {
+        if (pa == null) throw new IllegalArgumentException("Parcel cannot be null");
+        // cek apakah parcel sudah ada di shipment
+        for (Parcel p : this.parcels) {
+            if (p.getId() == pa.getId()) throw new IllegalArgumentException("Parcel with ID " + pa.getId() + " already exists in shipment");
+        }
+        this.parcels.add(pa);
+    }
     public void removeParcel(Parcel pa) {
         if (pa == null) throw new IllegalArgumentException("Parcel cannot be null");
         if (!this.parcels.remove(pa)) throw new IllegalArgumentException("Parcel not found in shipment");

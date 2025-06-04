@@ -224,7 +224,7 @@ public class AdapterToXMLShipment {
             for (Integer parcelId : parcelIds) {
                 Parcel parcel = parcelRepo.get(parcelId);
                 if (parcel != null) {
-                    shipment.addParcel(parcel);
+                    shipment.loadParcel(parcel);
                     System.out.println("Added parcel ID: " + parcelId + " to shipment");
                 } else {
                     System.err.println("Parcel with ID " + parcelId + " not found in repository");

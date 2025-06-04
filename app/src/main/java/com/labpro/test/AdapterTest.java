@@ -167,9 +167,11 @@ public class AdapterTest {
         admin.addCourier(kurir); // Simpan ke repository admin
         // Buat beberapa parcel untuk shipment
         Parcel parc1 = new Parcel(1, 150.0, 75.0, 40.0, 300.0, "Dokumen", ParcelStatus.REGISTERED);
-        Parcel parc2 = new Parcel(2, 120.0, 60.0, 30.0, 250.0, "Aksesoris", ParcelStatus.ASSIGNED);
+        Parcel parc2 = new Parcel(2, 120.0, 60.0, 30.0, 250.0, "Aksesoris", ParcelStatus.REGISTERED);
+        Parcel parc3 = new Parcel(3, 200.0, 100.0, 50.0, 500.0, "Barang Pecah Belah", ParcelStatus.REGISTERED);
         admin.addParcel(parc1); // Simpan ke repository admin
         admin.addParcel(parc2); // Simpan ke repository admin
+        admin.addParcel(parc3); // Simpan ke repository admin
         // Buat objek Shipment
         DomesticShipment s1 = new DomesticShipment(
                 1,
@@ -201,7 +203,7 @@ public class AdapterTest {
         s1.setCourier(kurir);
         s1.markAsDelivered();                // misal langsung “Delivered”
         // Secara otomatis, setiap perpindahan status menambahkan ShipmentLog di dalam s1.getLogs()
-        dummyShipment.addParcel(parc2);
+        dummyShipment.addParcel(parc3);
         shipmentRepo.add(s1);
         shipmentRepo.add(dummyShipment); // Tambahkan dummy untuk memastikan ada lebih dari satu shipment
         System.out.println("=== ORIGINAL PARCELS DEBUG ===");
