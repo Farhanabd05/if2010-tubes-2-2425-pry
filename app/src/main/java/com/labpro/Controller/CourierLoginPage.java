@@ -1,0 +1,74 @@
+package com.labpro.Controller;
+
+import com.labpro.Admin.Admin;
+
+import com.labpro.Courier.Courier;
+import javafx.application.Application;
+import javafx.geometry.Insets;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+
+/**
+ * Halaman Login Kurir (JavaFX).
+ * Mirip dengan AdminLoginPage, tetapi memanggil loginAsCourier(...) pada Admin.java.
+ */
+public class CourierLoginPage extends Application {
+    /**
+     * Validasi login Kurir (dipakai di event handler dan juga untuk testing).
+     * @param courierName nama yang dimasukkan user
+     * @return true jika loginAsCourier(courierName) sukses, false sebaliknya
+     */
+    public static boolean validateCourierLogin(String courierName) {
+        return Admin.getInstance().loginAsCourier(courierName);
+    }
+
+    @Override
+    public void start(Stage primaryStage) {
+        primaryStage.setTitle("Login Kurir");
+
+        Label label = new Label("Nama Kurir:");
+        TextField nameField = new TextField();
+        nameField.setPromptText("Masukkan nama kurir");
+
+        Button loginButton = new Button("Login");
+        loginButton.setDefaultButton(true);
+
+        loginButton.setOnAction(evt -> {
+            String courierName = nameField.getText().trim();
+            if (validateCourierLogin(courierName)) {
+                showAlert(Alert.AlertType.INFORMATION, "Login Sukses", 
+                          "Anda berhasil login sebagai Kurir: " + courierName);
+                // TODO: panggil CourierDashboard.show(courierName);
+            } else {
+                showAlert(Alert.AlertType.ERROR, "Login Gagal", 
+                          "Nama Kurir tidak valid atau tidak terdaftar.");
+            }
+        });
+
+        VBox vbox = new VBox(10, label, nameField, loginButton);
+        vbox.setPadding(new Insets(20));
+
+        Scene scene = new Scene(vbox, 300, 180);
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+
+    private void showAlert(Alert.AlertType type, String title, String content) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(content);
+        alert.showAndWait();
+    }
+
+    public static void show() {
+        Application.launch(CourierLoginPage.class);
+    }
+
+    public static void main(String[] args) {
+        Application.launch(CourierLoginPage.class, args);
+    }
+}
+
