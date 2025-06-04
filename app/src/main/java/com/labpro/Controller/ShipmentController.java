@@ -3,6 +3,8 @@ package com.labpro.Controller;
 import com.labpro.Admin.Admin;
 import com.labpro.DataLoaderSaver.DataLoader;
 import com.labpro.DataLoaderSaver.DataSaver;
+import com.labpro.Logistic.DomesticShipment;
+import com.labpro.Logistic.InternationalShipment;
 import com.labpro.Logistic.Parcel;
 import com.labpro.Logistic.Shipment;
 import com.labpro.Logistic.ShipmentLog;
@@ -212,12 +214,44 @@ public class ShipmentController extends Application {
         grid.add(lblReceiverPhone, 0, 6);
         grid.add(tfReceiverPhone, 1, 6);
 
+        // Declare tax code fields outside the if block using final arrays to allow modification in lambda
+        final TextField[] tfTaxCode = {null};
+        final TextField[] tfFilePath = {null};
+        final Label[] lblTaxCode = {null};
+        final Label[] lblFilePath = {null};
+
+        // Add listener to cbType to dynamically add/remove international fields
+        cbType.setOnAction(e -> {
+            if (cbType.getValue() == ShipmentType.INTERNATIONAL) {
+                if (lblTaxCode[0] == null) {
+                    lblTaxCode[0] = new Label("Tax Code:");
+                    tfTaxCode[0] = new TextField();
+                    grid.add(lblTaxCode[0], 0, 7);
+                    grid.add(tfTaxCode[0], 1, 7);
+
+                    lblFilePath[0] = new Label("File Path for Tax Code:");
+                    tfFilePath[0] = new TextField();
+                    tfFilePath[0].setPromptText("e.g., /path/to/taxcode.txt");
+                    grid.add(lblFilePath[0], 0, 8);
+                    grid.add(tfFilePath[0], 1, 8);
+                }
+            } else {
+                if (lblTaxCode[0] != null) {
+                    grid.getChildren().removeAll(lblTaxCode[0], tfTaxCode[0], lblFilePath[0], tfFilePath[0]);
+                    lblTaxCode[0] = null;
+                    tfTaxCode[0] = null;
+                    lblFilePath[0] = null;
+                    tfFilePath[0] = null;
+                }
+            }
+        });
+
         // Tombol Save & Cancel, di‐bungkus di HBox agar rata kanan
         Button btnSave = new Button("Save");
         Button btnCancel = new Button("Cancel");
         HBox hboxButtons = new HBox(10, btnSave, btnCancel);
         hboxButtons.setAlignment(Pos.CENTER_RIGHT);
-        grid.add(hboxButtons, 1, 7);
+        grid.add(hboxButtons, 1, 9);
 
         // EventHandler untuk Cancel
         btnCancel.setOnAction(evt -> formStage.close());
@@ -231,7 +265,34 @@ public class ShipmentController extends Application {
             String senderPhone = tfSenderPhone.getText().trim();
             String receiverName = tfReceiverName.getText().trim();
             String receiverPhone = tfReceiverPhone.getText().trim();
-
+            
+            if (type == ShipmentType.INTERNATIONAL) {
+                // Use the declared TextField references instead of grid.getChildren().get()
+                if (tfTaxCode[0] != null) {
+                    String taxCode = tfTaxCode[0].getText().trim();
+                    if (taxCode.isEmpty()) {
+                        Alert err = new Alert(Alert.AlertType.ERROR);
+                        err.setTitle("Validation Error");
+                        err.setHeaderText(null);
+                        err.setContentText("Tax code wajib diisi untuk pengiriman internasional!");
+                        err.showAndWait();
+                        return;
+                    }
+                }
+                
+                if (tfFilePath[0] != null) {
+                    String filePath = tfFilePath[0].getText().trim();
+                    if (filePath.isEmpty()) {
+                        Alert err = new Alert(Alert.AlertType.ERROR);
+                        err.setTitle("Validation Error");
+                        err.setHeaderText(null);
+                        err.setContentText("File path untuk tax code wajib diisi untuk pengiriman internasional!");
+                        err.showAndWait();
+                        return;
+                    }
+                }
+            }
+            
             // Validasi sederhana: semuanya wajib diisi
             if (destination.isEmpty() ||
                 senderName.isEmpty() ||
@@ -247,7 +308,9 @@ public class ShipmentController extends Application {
             }
 
             // Use createShipmentInternal instead:
-            createShipmentInternal(destination, type, status, senderName, senderPhone, receiverName, receiverPhone);
+            String taxCode = (tfTaxCode[0] != null) ? tfTaxCode[0].getText().trim() : "";
+            String filePath = (tfFilePath[0] != null) ? tfFilePath[0].getText().trim() : "";
+            createShipmentInternal(destination, type, status, senderName, senderPhone, receiverName, receiverPhone, taxCode, filePath);
 
             // Tutup form, lalu refresh tabel utama
             formStage.close();
@@ -482,11 +545,25 @@ public class ShipmentController extends Application {
         settingsStage.initOwner(owner);
         settingsStage.show();
     }
-    private void createShipmentInternal(String destination, ShipmentType type, ShipmentStatus status, String senderName, String senderPhone, String receiverName, String receiverPhone) {
-        Shipment s = new Shipment(destination, type, status, senderName, senderPhone, receiverName, receiverPhone, new ArrayList<Parcel>(), new ArrayList<ShipmentLog>());
-        Admin.getInstance().addShipment(s);
-        // promt id dari shipment yang baru dibuat
-        System.out.println("Shipment created with ID: " + s.getId());
+    private void createShipmentInternal(String destination, ShipmentType type, ShipmentStatus status, String senderName, String senderPhone, String receiverName, String receiverPhone, String taxCode, String filePath) {
+        // Validasi input
+
+        if (type == ShipmentType.INTERNATIONAL) {
+            InternationalShipment s = new InternationalShipment(
+                destination, status, senderName, senderPhone, receiverName, receiverPhone, null, null, taxCode, filePath
+            );
+            Admin.getInstance().addShipment(s);
+            // promt id dari shipment yang baru dibuat
+            System.out.println("Shipment created with ID: " + s.getId());
+            return;
+        } else if (type == ShipmentType.DOMESTIC) {
+            DomesticShipment s = new DomesticShipment(
+                destination, status, senderName, senderPhone, receiverName, receiverPhone, null, null
+            );
+            Admin.getInstance().addShipment(s);
+            // promt id dari shipment yang baru dibuat
+            System.out.println("Shipment created with ID: " + s.getId());
+        }
     }
 
     private void openShipmentDetail(Shipment s) {
@@ -541,36 +618,52 @@ public class ShipmentController extends Application {
         // Baris10: Receiver Phone
         grid.add(new Label("Receiver Phone:"), 0, 10);
         grid.add(new Label(s.getReceiverPhone()), 1, 10);
-
-        // Label "Parcels:" di kolom 0, baris 11
-        grid.add(new Label("Parcels:"), 0, 11);
-        int rowIdx = 12;
         
+        // Baris11: Tax Code (hanya untuk InternationalShipment)
+        if (s instanceof InternationalShipment) {
+            InternationalShipment intlShipment = (InternationalShipment) s;
+            grid.add(new Label("Tax Code:"), 0, 11);
+            grid.add(new Label(intlShipment.getTaxCode()), 1, 11);
+            // baris 12: File Path
+            grid.add(new Label("File Path:"), 0, 12);
+            grid.add(new Label(intlShipment.getFilepath()), 1, 12);
+        }
+
+        // Label "Parcels:" di kolom 0, baris 12
+        grid.add(new Label("Parcels:"), 0, 14);
+        int rowIdx = 15;
+
         // Create TableView for Parcels
         TableView<Parcel> parcelTable = new TableView<>();
-        parcelTable.setPrefHeight(300);
         parcelTable.setColumnResizePolicy(TableView.UNCONSTRAINED_RESIZE_POLICY);
         
         TableColumn<Parcel, Integer> parcelIdCol = new TableColumn<>("ID");
         parcelIdCol.setCellValueFactory(new PropertyValueFactory<>("id"));
+        parcelIdCol.setPrefWidth(80); // Set minimum width for ID
         
         TableColumn<Parcel, Double> parcelLengthCol = new TableColumn<>("Length (mm)");
         parcelLengthCol.setCellValueFactory(new PropertyValueFactory<>("length"));
+        parcelLengthCol.setPrefWidth(120); // Set minimum width for length
         
         TableColumn<Parcel, Double> parcelWidthCol = new TableColumn<>("Width (mm)");
         parcelWidthCol.setCellValueFactory(new PropertyValueFactory<>("width"));
+        parcelWidthCol.setPrefWidth(120); // Set minimum width for width
         
         TableColumn<Parcel, Double> parcelHeightCol = new TableColumn<>("Height (mm)");
         parcelHeightCol.setCellValueFactory(new PropertyValueFactory<>("height"));
+        parcelHeightCol.setPrefWidth(120); // Set minimum width for height
         
         TableColumn<Parcel, Double> parcelWeightCol = new TableColumn<>("Weight (g)");
         parcelWeightCol.setCellValueFactory(new PropertyValueFactory<>("weight"));
+        parcelWeightCol.setPrefWidth(120); // Set minimum width for weight
         
         TableColumn<Parcel, String> parcelItemTypeCol = new TableColumn<>("Item Type");
         parcelItemTypeCol.setCellValueFactory(new PropertyValueFactory<>("itemType"));
+        parcelItemTypeCol.setPrefWidth(150); // Set minimum width for item type
         
         TableColumn<Parcel, String> parcelStatusCol = new TableColumn<>("Status");
         parcelStatusCol.setCellValueFactory(new PropertyValueFactory<>("parcelStatus"));
+        parcelStatusCol.setPrefWidth(150); // Set minimum width for status
         
         parcelTable.getColumns().addAll(parcelIdCol, parcelLengthCol, parcelWidthCol, 
                            parcelHeightCol, parcelWeightCol, parcelItemTypeCol, parcelStatusCol);
@@ -578,7 +671,20 @@ public class ShipmentController extends Application {
         ObservableList<Parcel> parcelData = FXCollections.observableArrayList(s.getParcels());
         parcelTable.setItems(parcelData);
         
-        grid.add(parcelTable, 1, rowIdx++);
+        // Wrap the parcel table with ScrollPane for both horizontal and vertical scrolling
+        ScrollPane parcelScrollPane = new ScrollPane(parcelTable);
+        parcelScrollPane.setFitToWidth(false);  // Allow horizontal scrolling
+        parcelScrollPane.setFitToHeight(false); // Allow vertical scrolling
+        parcelScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        parcelScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        parcelScrollPane.setPrefHeight(300);    // Increase height
+        parcelScrollPane.setMinHeight(200);     // Set minimum height
+        parcelScrollPane.setPrefWidth(650);     // Slightly increase width
+        parcelScrollPane.setMinWidth(500);      // Set minimum width
+
+        parcelScrollPane.setStyle("-fx-border-color: gray; -fx-border-width: 1;");
+
+        grid.add(parcelScrollPane, 1, rowIdx++);
         
         // Label "Logs:" 
         grid.add(new Label("Logs:"), 0, rowIdx);
@@ -637,7 +743,10 @@ public class ShipmentController extends Application {
         scrollPane.setFitToHeight(true);
         scrollPane.setPadding(new Insets(5));
 
-        Scene scene = new Scene(scrollPane, 1400, 1400);
+        scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
+        scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
+
+        Scene scene = new Scene(scrollPane, 1000, 1000);
         detailStage.setScene(scene);
         detailStage.initOwner(tableView.getScene().getWindow());
         detailStage.show();
