@@ -1,7 +1,8 @@
 package com.labpro.Controller;
 
 import com.labpro.Admin.Admin;
-import com.labpro.DataLoader.DataLoader;
+import com.labpro.DataLoaderSaver.DataLoader;
+import com.labpro.DataLoaderSaver.DataSaver;
 import com.labpro.Logistic.Parcel;
 import com.labpro.Logistic.Shipment;
 import com.labpro.Logistic.ShipmentLog;
@@ -350,6 +351,113 @@ public class ShipmentController extends Application {
             formatStage.setScene(formatScene);
             formatStage.show();
         });
+        Button saveButton = new Button("Save");
+        saveButton.setMaxWidth(Double.MAX_VALUE);
+        saveButton.setOnAction(evt -> {
+            // Create a dialog for save options
+            Stage saveStage = new Stage();
+            saveStage.setTitle("Save Data");
+            saveStage.initOwner(settingsStage);
+            
+            VBox saveVBox = new VBox(10);
+            saveVBox.setPadding(new Insets(15));
+            saveVBox.setAlignment(Pos.CENTER);
+            
+            // Folder name input
+            Label folderLabel = new Label("Enter folder name:");
+            TextField folderNameField = new TextField();
+            folderNameField.setPromptText("e.g., backup_2025");
+            folderNameField.setMaxWidth(Double.MAX_VALUE);
+            
+            // Format selection
+            Label formatLabel = new Label("Select file format:");
+            ComboBox<String> formatDropdown = new ComboBox<>();
+            formatDropdown.getItems().addAll("XML", "JSON");
+            formatDropdown.setValue("XML"); // Default to XML
+            formatDropdown.setMaxWidth(Double.MAX_VALUE);
+            
+            // Buttons
+            Button saveConfirmButton = new Button("Save");
+            saveConfirmButton.setMaxWidth(Double.MAX_VALUE);
+            
+            Button cancelButton = new Button("Cancel");
+            cancelButton.setMaxWidth(Double.MAX_VALUE);
+            
+            saveConfirmButton.setOnAction(saveEvt -> {
+                String folderName = folderNameField.getText().trim();
+                String selectedFormat = formatDropdown.getValue();
+                
+                // Validate folder name
+                if (folderName.isEmpty()) {
+                    Alert err = new Alert(Alert.AlertType.ERROR);
+                    err.setTitle("Validation Error");
+                    err.setHeaderText(null);
+                    err.setContentText("Folder name cannot be empty!");
+                    err.showAndWait();
+                    return;
+                }
+                
+                // Validate folder name characters
+                if (!folderName.matches("[a-zA-Z0-9_-]+")) {
+                    Alert err = new Alert(Alert.AlertType.ERROR);
+                    err.setTitle("Validation Error");
+                    err.setHeaderText(null);
+                    err.setContentText("Folder name can only contain letters, numbers, underscore, and dash!");
+                    err.showAndWait();
+                    return;
+                }
+                
+                // Construct the path dynamically (same as load button)
+                String currentDir = System.getProperty("user.dir");
+                String basePath = currentDir.substring(0, currentDir.lastIndexOf(File.separator))
+                        + File.separator + "app" + File.separator + "src" + File.separator
+                        + "main" + File.separator + "resources" + File.separator + "data";
+                String fullFolderPath = basePath + File.separator + folderName;
+                
+                // Create directory if it doesn't exist
+                File saveDirectory = new File(fullFolderPath);
+                if (!saveDirectory.exists()) {
+                    boolean created = saveDirectory.mkdirs();
+                    if (!created) {
+                        Alert err = new Alert(Alert.AlertType.ERROR);
+                        err.setTitle("Directory Creation Error");
+                        err.setHeaderText(null);
+                        err.setContentText("Failed to create directory:\n" + fullFolderPath);
+                        err.showAndWait();
+                        return;
+                    }
+                }
+                
+                // Save data
+                boolean saved = DataSaver.saveData(fullFolderPath, selectedFormat);
+                saveStage.close();
+                
+                if (saved) {
+                    Alert info = new Alert(Alert.AlertType.INFORMATION);
+                    info.setTitle("Save Data");
+                    info.setHeaderText(null);
+                    info.setContentText("Data berhasil disimpan ke:\n" + fullFolderPath + 
+                                      "\nFormat: " + selectedFormat);
+                    info.showAndWait();
+                } else {
+                    Alert err = new Alert(Alert.AlertType.ERROR);
+                    err.setTitle("Save Data Gagal");
+                    err.setHeaderText(null);
+                    err.setContentText("Gagal menyimpan data ke:\n" + fullFolderPath + 
+                                     "\nFormat: " + selectedFormat);
+                    err.showAndWait();
+                }
+            });
+            
+            cancelButton.setOnAction(cancelEvt -> saveStage.close());
+            
+            saveVBox.getChildren().addAll(folderLabel, folderNameField, formatLabel, formatDropdown, 
+                                        saveConfirmButton, cancelButton);
+            
+            Scene saveScene = new Scene(saveVBox, 300, 250);
+            saveStage.setScene(saveScene);
+            saveStage.show();
+        });
         // Tombol Profile (mirip menu “Akun → Profile”)
         Button btnProfile = new Button("Profile");
         btnProfile.setMaxWidth(Double.MAX_VALUE);
@@ -367,33 +475,15 @@ public class ShipmentController extends Application {
         btnClose.setMaxWidth(Double.MAX_VALUE);
         btnClose.setOnAction(evt -> settingsStage.close());
 
-        v.getChildren().addAll(btnLoad, btnProfile, btnClose);
+        v.getChildren().addAll(btnLoad, saveButton, btnProfile, btnClose);
 
         Scene s = new Scene(v, 300, 200);
         settingsStage.setScene(s);
         settingsStage.initOwner(owner);
         settingsStage.show();
     }
-    private void createShipmentInternal(
-            String destination,
-            ShipmentType type,
-            ShipmentStatus status,
-            String senderName,
-            String senderPhone,
-            String receiverName,
-            String receiverPhone
-    ) {
-        Shipment s = new Shipment(
-                destination,
-                type,
-                status,
-                senderName,
-                senderPhone,
-                receiverName,
-                receiverPhone,
-                new ArrayList<Parcel>(),
-                new ArrayList<ShipmentLog>()
-        );
+    private void createShipmentInternal(String destination, ShipmentType type, ShipmentStatus status, String senderName, String senderPhone, String receiverName, String receiverPhone) {
+        Shipment s = new Shipment(destination, type, status, senderName, senderPhone, receiverName, receiverPhone, new ArrayList<Parcel>(), new ArrayList<ShipmentLog>());
         Admin.getInstance().addShipment(s);
         // promt id dari shipment yang baru dibuat
         System.out.println("Shipment created with ID: " + s.getId());

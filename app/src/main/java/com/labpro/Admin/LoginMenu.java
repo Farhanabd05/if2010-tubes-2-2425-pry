@@ -1,7 +1,7 @@
 package com.labpro.Admin;
 import java.util.Scanner;
 
-import com.labpro.DataLoader.DataLoader;
+import com.labpro.DataLoaderSaver.DataLoader;
 
 /**
  * LoginMenu – men‐load data XML, lalu meminta user memilih:

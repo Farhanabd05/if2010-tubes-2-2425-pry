@@ -4,3 +4,4 @@ javafx-sdk.zip
 *.class
 *.zip
 temp_*.xml
+/data

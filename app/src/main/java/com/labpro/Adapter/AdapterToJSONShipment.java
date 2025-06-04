@@ -4,6 +4,7 @@ import com.labpro.Admin.Admin;
 import com.labpro.Courier.Courier;
 import com.labpro.Logistic.*;
 import com.labpro.Logistic.enums.ShipmentStatus;
+import com.labpro.Logistic.enums.ShipmentType;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -112,15 +113,15 @@ public class AdapterToJSONShipment {
         }
         sb.append("],");
 
-        if (shipment instanceof DomesticShipment) {
+        if (shipment.getShipmentType() == ShipmentType.DOMESTIC) {
             sb.append("\"shipmentType\":\"DOMESTIC\"");
-        } else if (shipment instanceof InternationalShipment) {
+        } else if (shipment.getShipmentType() == ShipmentType.INTERNATIONAL) {
             InternationalShipment is = (InternationalShipment) shipment;
             sb.append("\"shipmentType\":\"INTERNATIONAL\",");
             sb.append("\"taxCode\":\"").append(escapeJsonString(is.getTaxCode())).append("\",");
             sb.append("\"filepath\":\"").append(escapeJsonString(is.getFilepath())).append("\"");
         } else {
-            sb.append("\"shipmentType\":\"UNKNOWN\"");
+            throw new IllegalArgumentException("Unknown shipment type: " + shipment.getShipmentType());
         }
 
         sb.append("}");

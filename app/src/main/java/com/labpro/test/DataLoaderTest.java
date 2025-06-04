@@ -1,5 +1,5 @@
 package com.labpro.test;
-import com.labpro.DataLoader.DataLoader;
+import com.labpro.DataLoaderSaver.DataLoader;
 /**
  * DataLoaderTest menguji metode loadData().
  * Jalankan dengan: mvn compile && mvn exec:java -Dexec.mainClass="com.labpro.test.DataLoaderTest" -Dexec.args="-ea"
