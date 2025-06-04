@@ -101,7 +101,7 @@ public class Admin {
     public void removeShipment(int id) {
         Shipment s = shipmentRepo.get(id);
         if (s == null) throw new IllegalArgumentException("Shipment tidak ditemukan");
-        s.setParcelIfShipmentDeleted(); // kembalikan status parsel ke REGISTERED
+        s.setParcelIfShipmentDeleted(); // kembalikan status parsel ke UNREGISTERED
         shipmentRepo.remove(id);
         System.out.println("Menghapus shipment dengan ID: " + id);
     }

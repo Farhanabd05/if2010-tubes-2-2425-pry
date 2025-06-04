@@ -151,8 +151,8 @@ public class AdminTest {
         // Uji metode di dalam Shipment: update status, addParcel, setCourier, cancelShipment, markAsDelivered, setParcelIfShipmentDeleted
         // Tambahkan 1 parcel ke ds
         Parcel parcel = new Parcel(100, 50, 20, 200, "Barang");
-        ds.addParcel(parcel); // otomatis status parcel → ASSIGNED
-        assert parcel.getParcelStatus() == ParcelStatus.ASSIGNED : "Parcel status harus ASSIGNED setelah addParcel ke shipment";
+        ds.addParcel(parcel); // otomatis status parcel → REGISTERED
+        assert parcel.getParcelStatus() == ParcelStatus.REGISTERED : "Parcel status harus REGISTERED setelah addParcel ke shipment";
         ds.updateShipmentToMenungguKurir(); // dari DIPROSES → MENUNGGU_KURIR
         assert ds.getShipmentStatus() == ShipmentStatus.MENUNGGU_KURIR : "Shipment status harus MENUNGGU_KURIR setelah updateShipmentToMenungguKurir";
 
@@ -171,12 +171,12 @@ public class AdminTest {
         is.cancelShipment(); // DIKIRIM → GAGAL
         assert is.getShipmentStatus() == ShipmentStatus.GAGAL : "Shipment status harus GAGAL setelah cancelShipment()";
 
-        // removeShipment: sebelum remove, kembalikan status parcel ke REGISTERED
+        // removeShipment: sebelum remove, kembalikan status parcel ke UNREGISTERED
         // di sini ds hanya punya 1 parcel, tetapi kita panggil removeShipment
         admin.removeShipment(ds.getId());
         assert !admin.containsShipment(ds.getId()) : "Shipment ds harus terhapus setelah removeShipment";
-        // Parcel awalnya sudah memiliki status REGISTERED, jadi panggilan removeShipment() memanggil setParcelIfShipmentDeleted()
-        assert parcel.getParcelStatus() == ParcelStatus.REGISTERED : "Parcel harus REGISTERED setelah removeShipment menghapus shipment";
+        // Parcel awalnya sudah memiliki status UNREGISTERED, jadi panggilan removeShipment() memanggil setParcelIfShipmentDeleted()
+        assert parcel.getParcelStatus() == ParcelStatus.UNREGISTERED : "Parcel harus UNREGISTERED setelah removeShipment menghapus shipment";
 
         // clearAllShipments
         admin.clearAllShipments();

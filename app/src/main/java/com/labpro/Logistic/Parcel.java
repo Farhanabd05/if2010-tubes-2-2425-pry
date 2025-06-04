@@ -22,7 +22,7 @@ public class Parcel {
         this.setHeight(height);
         this.setWeight(weight);
         this.setItemType(itemType);
-        this.setParcelStatus(ParcelStatus.REGISTERED);
+        this.setParcelStatus(ParcelStatus.UNREGISTERED);
     }
 
     public Parcel(int id, double length, double width, double height, double weight, String itemType, ParcelStatus parcelStatus) {
@@ -117,25 +117,16 @@ public class Parcel {
         }
         switch (shipmentStatus) {
             case DIPROSES:
-                this.parcelStatus = ParcelStatus.ASSIGNED;
-                break;
-            case DIKIRIM:
-                this.parcelStatus = ParcelStatus.IN_TRANSIT;
-                break;
-            case TIBA_DI_TUJUAN:
-                this.parcelStatus = ParcelStatus.DELIVERED;
+                this.parcelStatus = ParcelStatus.REGISTERED;
                 break;
             case GAGAL:
-                this.parcelStatus = ParcelStatus.FAILED;
-                break;
-            case MENUNGGU_KURIR:
-                // No change in parcel status for MENUNGGU_KURIR
+                this.parcelStatus = ParcelStatus.UNREGISTERED;
                 break;
             case MENUNGGU_KONFIRMASI:
-                // No change in parcel status for MENUNGGU_KONFIRMASI
+                this.parcelStatus = ParcelStatus.UNREGISTERED;
                 break;
             default:
-                throw new IllegalArgumentException("Unknown shipment status: " + shipmentStatus);
+                break;
         }
     }
 

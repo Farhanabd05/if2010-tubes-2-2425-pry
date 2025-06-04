@@ -193,7 +193,7 @@ public class Shipment {
     // tambahkan method untuk menambahkan parcel
     public void addParcel(Parcel pa) {
         if (pa == null) throw new IllegalArgumentException("Parcel cannot be null");
-        if (pa.getParcelStatus() != ParcelStatus.REGISTERED) throw new IllegalArgumentException("Parcel must be in REGISTERED status to be added to shipment");
+        if (pa.getParcelStatus() != ParcelStatus.UNREGISTERED) throw new IllegalArgumentException("Parcel must be in UNREGISTERED status to be added to shipment");
         // cek apakah parcel sudah ada di shipment
         for (Parcel p : this.parcels) {
             if (p.getId() == pa.getId()) throw new IllegalArgumentException("Parcel with ID " + pa.getId() + " already exists in shipment");
@@ -203,7 +203,7 @@ public class Shipment {
             this.setShipmentStatus(ShipmentStatus.DIPROSES);
         }
     
-        pa.setParcelStatus(ParcelStatus.ASSIGNED); // set status parcel ke ASSIGNED
+        pa.setParcelStatus(ParcelStatus.REGISTERED); // set status parcel ke REGISTERED
         this.parcels.add(pa);
         this.date_update = LocalDateTime.now(); // update date_update
     }
@@ -218,8 +218,8 @@ public class Shipment {
     public void removeParcel(Parcel pa) {
         if (pa == null) throw new IllegalArgumentException("Parcel cannot be null");
         if (!this.parcels.remove(pa)) throw new IllegalArgumentException("Parcel not found in shipment");
-        // set status parcel ke REGISTERED jika shipment dihapus
-        pa.setParcelStatus(ParcelStatus.REGISTERED); // set status parcel ke REGISTERED
+        // set status parcel ke UNREGISTERED jika shipment dihapus
+        pa.setParcelStatus(ParcelStatus.UNREGISTERED); // set status parcel ke UNREGISTERED
         this.date_update = LocalDateTime.now(); // update date_update
         // tambahkan log untuk penghapusan parcel
         ShipmentLog log = new ShipmentLog(this.shipmentStatus, this.shipmentStatus, "Parcel removed with ID: " + pa.getId());
@@ -232,11 +232,11 @@ public class Shipment {
         this.logs.add(log);
     }
 
-    // jika shipment parsel di hapus, status parsel kembali ke REGISTERED
+    // jika shipment parsel di hapus, status parsel kembali ke UNREGISTERED
     public void setParcelIfShipmentDeleted() {
         if (this.parcels != null) {
             for (Parcel parcel : this.parcels) {
-                parcel.setParcelStatus(ParcelStatus.REGISTERED); // set status parcel ke REGISTERED
+                parcel.setParcelStatus(ParcelStatus.UNREGISTERED); // set status parcel ke UNREGISTERED
             }
         }
     }
@@ -278,7 +278,7 @@ public class Shipment {
 
         return BOLD + CYAN + "Shipment{" + RESET +
                 "\n  " + YELLOW + "id=" + RESET + GREEN + id + RESET +
-                "\n  " + YELLOW + "courier_name='" + RESET + BLUE + (courier == null ? "Unassigned" : courier.getName()) + RESET + "'" +
+                "\n  " + YELLOW + "courier_name='" + RESET + BLUE + (courier == null ? "UnREGISTERED" : courier.getName()) + RESET + "'" +
                 "\n  " + YELLOW + "resi_number='" + RESET + MAGENTA + resi_number + RESET + "'" +
                 "\n  " + YELLOW + "destination='" + RESET + GREEN + destination + RESET + "'" +
                 "\n  " + YELLOW + "shipmentType=" + RESET + BLUE + shipmentType + RESET +

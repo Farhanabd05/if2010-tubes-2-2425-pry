@@ -5,7 +5,7 @@
     <height>25.0</height>
     <weight>200.0</weight>
     <itemType>Elektronik</itemType>
-    <status>REGISTERED</status>
+    <status>UNREGISTERED</status>
 </Parcel>
 <Parcel>
     <id>2</id>
@@ -14,5 +14,5 @@
     <height>50.0</height>
     <weight>500.0</weight>
     <itemType>Pakaian</itemType>
-    <status>ASSIGNED</status>
+    <status>REGISTERED</status>
 </Parcel>
