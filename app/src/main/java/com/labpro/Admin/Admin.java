@@ -336,11 +336,11 @@ public class Admin {
     public boolean loginAsCourier(String courierName) {
         // periksa di courierRepo apakah nama ada dan isDeleted == false
         return courierRepo.getAll().values().stream()
-            .anyMatch(c -> c.getName().equalsIgnoreCase(courierName) && !c.isDeleted());
+            .anyMatch(c -> c.getName().equals(courierName) && !c.isDeleted());
     }
     public boolean loginAsAdmin(String adminName) {
         // misalnya, simpan list<String> adminNames atau panggil AdminRepository
-        return this.adminNames.equalsIgnoreCase(adminName);
+        return this.adminNames.equals(adminName);
     }
 
     public String getAdminName() {
