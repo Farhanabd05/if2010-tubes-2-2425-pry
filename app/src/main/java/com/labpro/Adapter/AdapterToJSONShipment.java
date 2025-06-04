@@ -319,14 +319,17 @@ public class AdapterToJSONShipment {
         }
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
             writer.write("["); // Start of JSON array
+            writer.newLine();
 
             boolean first = true;
             for (Shipment shipment : shipmentRepo.getAll().values()) {
                 if (!first) {
                     writer.write(",");
+                    writer.newLine();
                 }
                 String json = this.shipmentToJSON(shipment);
                 writer.write(json);
+                writer.newLine();
                 first = false;
             }
             writer.write("]"); // End of JSON array
