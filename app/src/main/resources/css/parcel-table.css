@@ -208,3 +208,21 @@
     -fx-background-color: #d1d5db;
     -fx-background-radius: 2;
 }
+
+/* STATUS FILTER: ComboBox styling */
+.status-filter {
+    -fx-background-color: white;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 6;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.status-filter:hover {
+    -fx-border-color: #9ca3af;
+}
+
+.status-filter:focused {
+    -fx-border-color: #3b82f6;
+}

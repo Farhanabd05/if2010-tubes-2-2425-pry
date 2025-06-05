@@ -27,6 +27,7 @@ public class ParcelController implements Initializable {
     @FXML private Button addNewButton;
     @FXML private Button refreshButton;
     @FXML private TextField searchField;
+    @FXML private ComboBox<String> statusFilter;
     @FXML private TableView<ParcelData> parcelTable;
     @FXML private TableColumn<ParcelData, Integer> idColumn;
     @FXML private TableColumn<ParcelData, String> itemTypeColumn;
@@ -273,6 +274,18 @@ public class ParcelController implements Initializable {
                 return String.valueOf(parcel.getId()).contains(lowerCaseFilter) ||
                        parcel.getItemType().toLowerCase().contains(lowerCaseFilter) ||
                        parcel.getStatus().toLowerCase().contains(lowerCaseFilter);
+            });
+            updateCountLabel();
+        });
+        
+        statusFilter.getItems().addAll("All", "REGISTERED", "UNREGISTERED");
+        statusFilter.setValue("All");
+        statusFilter.valueProperty().addListener((observable, oldValue, newValue) -> {
+            filteredList.setPredicate(parcel -> {
+                if (newValue == null || newValue.equals("All")) {
+                    return true;
+                }
+                return parcel.getStatus().equals(newValue);
             });
             updateCountLabel();
         });

@@ -29,8 +29,10 @@
    <HBox alignment="CENTER_LEFT" spacing="15">
       <children>
          <Label text="Search:" styleClass="search-label" />
-         <TextField fx:id="searchField" promptText="Search by ID, item type, or status..." 
-                   styleClass="search-field" prefWidth="400" />
+         <TextField fx:id="searchField" promptText="Search by ID or item type..." 
+                   styleClass="search-field" prefWidth="300" />
+         <Label text="Status:" styleClass="search-label" />
+         <ComboBox fx:id="statusFilter" styleClass="status-filter" prefWidth="150" />
       </children>
    </HBox>
    
