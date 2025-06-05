@@ -45,13 +45,13 @@ public class ParcelController implements Initializable {
     private ObservableList<ParcelData> parcelList;
     private FilteredList<ParcelData> filteredList;
     private Admin admin;
-    private static final String XML_FILE_PATH = "src/main/resources/data/Parcel.xml";
+    private static final String XML_FILE_PATH = "src/main/resources/data/Parcel.xml"; // Hardcoded path for simplicity, can be parameterized later
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         admin = Admin.getInstance();
         setupTable();
-        loadDataFromXML();
+        loadDataFromXML(); // This might be redundant if data is already loaded in Admin, for now leave it here
         setupEventHandlers();
     }
     
