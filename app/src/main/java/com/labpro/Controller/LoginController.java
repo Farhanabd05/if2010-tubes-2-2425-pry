@@ -1,6 +1,5 @@
 package com.labpro.Controller;
 
-import com.labpro.DataLoader.DataLoader;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
@@ -8,9 +7,15 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import java.io.File;
 
+import com.labpro.DataLoaderSaver.DataLoader;
+
+import javafx.stage.DirectoryChooser;
+import javafx.scene.control.ComboBox;
 /**
  * Tahap 1 & 2:
  *  - Tahap 1: Load data XML via DataLoader.loadData(folderPath)
@@ -21,10 +26,36 @@ public class LoginController extends Application {
     public void start(Stage primaryStage) {
         primaryStage.setTitle("Load Data OWCA Logistics");
 
-        // Label + TextField untuk memasukkan path folder XML 
-        Label label = new Label("Masukkan folder XML (misal: data/xml):");
+        // Label + TextField untuk memasukkan path folder XML/JSON
+        Label label = new Label("Masukkan folder XML/JSON (misal: data/xml):");
         TextField folderField = new TextField();
         folderField.setPromptText("contoh: data/xml");
+        //
+        ComboBox<String> formatDropdown = new ComboBox<>();
+        formatDropdown.getItems().addAll("XML", "JSON");
+        formatDropdown.setValue("XML"); // Default ke XML
+        Button browseButton = new Button("Browse");
+
+        browseButton.setOnAction(evt -> {
+            DirectoryChooser directoryChooser = new DirectoryChooser();
+            directoryChooser.setTitle("Pilih Folder XML/JSON");
+
+            String currentDir = System.getProperty("user.dir");
+            String testPath = currentDir.substring(0, currentDir.lastIndexOf(File.separator)) + File.separator + "app" + File.separator + "src" + File.separator + "main" + File.separator + "resources" + File.separator + "data";
+            File initialDirectory = new File(testPath);
+            System.out.println("Initial Directory: " + initialDirectory.getAbsolutePath());
+            if (initialDirectory.exists()) {
+                directoryChooser.setInitialDirectory(initialDirectory);
+            }
+            
+            File selectedDirectory = directoryChooser.showDialog(primaryStage);
+            if (selectedDirectory != null) {
+            folderField.setText(selectedDirectory.getAbsolutePath());
+            }
+        });
+
+        // HBox untuk TextField dan Browse button
+        HBox pathBox = new HBox(10, folderField, formatDropdown, browseButton);
 
         // Tombol Load Data
         Button loadButton = new Button("Load Data");
@@ -32,7 +63,7 @@ public class LoginController extends Application {
 
         loadButton.setOnAction(evt -> {
             String folderPath = folderField.getText().trim();
-            boolean loaded = DataLoader.loadData(folderPath);
+            boolean loaded = DataLoader.loadData(folderPath, formatDropdown.getValue());
             if (!loaded) {
                 // Jika gagal => tampilkan alert error
                 showAlert(Alert.AlertType.ERROR,
@@ -44,7 +75,7 @@ public class LoginController extends Application {
             }
         });
 
-        VBox vbox = new VBox(10, label, folderField, loadButton);
+        VBox vbox = new VBox(10, label, pathBox, loadButton);
         vbox.setPadding(new Insets(20));
 
         Scene scene = new Scene(vbox, 400, 180);

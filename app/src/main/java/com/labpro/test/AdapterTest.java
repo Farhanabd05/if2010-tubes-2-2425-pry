@@ -107,14 +107,12 @@ public class AdapterTest {
 
         // 1. Siapkan repository dan tambahkan objek Parcel contoh
         GenericRepository<Parcel> parcelRepo = new GenericRepository<>(Parcel::getId);
-        Parcel p1 = new Parcel(  // asumsikan konstruktor Parcel: (length, width, height, weight, itemType, status)
-                1, 100.0, 50.0, 25.0, 200.0, "Elektronik", ParcelStatus.UNREGISTERED
-        );
-        Parcel p2 = new Parcel(
-                2, 200.0, 100.0, 50.0, 500.0, "Pakaian", ParcelStatus.REGISTERED
-        );
+        Parcel p1 = new Parcel(1, 150.0, 75.0, 40.0, 300.0, "Dokumen", ParcelStatus.UNREGISTERED);
+        Parcel p2 = new Parcel(2, 120.0, 60.0, 30.0, 250.0, "Aksesoris", ParcelStatus.UNREGISTERED);
+        Parcel p3 = new Parcel(3, 200.0, 100.0, 50.0, 500.0, "Barang Pecah Belah", ParcelStatus.UNREGISTERED);
         parcelRepo.add(p1);
         parcelRepo.add(p2);
+        parcelRepo.add(p3);
 
         // 2. Tulis semua Parcel ke file XML sementara
         String fileParcelXml = "temp_parcel_test.xml";

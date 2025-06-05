@@ -37,8 +37,13 @@ public class AdminLoginPage extends Application {
         loginButton.setOnAction(evt -> {
             String username = usernameField.getText().trim();
             if (validateAdminLogin(username)) {
-                showAlert(Alert.AlertType.INFORMATION, "Login Sukses", "Anda berhasil login sebagai Admin."); 
+                // showAlert(Alert.AlertType.INFORMATION, "Login Sukses", "Anda berhasil login sebagai Admin."); 
                 // TODO: panggil AdminDashboard.show(); (belum diimplementasi)
+                try {
+                    new ShipmentController().start(new Stage());
+                } catch (Exception ex) {
+                    ex.printStackTrace();
+                }
             } else {
                 showAlert(Alert.AlertType.ERROR, "Login Gagal", "Username Admin tidak valid.");
             }

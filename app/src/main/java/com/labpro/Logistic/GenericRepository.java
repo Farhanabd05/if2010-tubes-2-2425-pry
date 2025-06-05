@@ -52,4 +52,23 @@ public class GenericRepository<T>{
             throw new IllegalArgumentException("Item with ID " + id + " does not exist.");
         }
     }
+    // getLatestId() method to get the latest ID used in the repository
+    public int getLatestId() {
+        if (dataStore.isEmpty()) {
+            return 0; // Return 0 if the repository is empty
+        } else {
+            return dataStore.keySet().stream()
+                    .max(Integer::compareTo)
+                    .orElse(0); // Return the maximum ID or 0 if no IDs are present
+        }
+    }
+
+    public T getLastEntity() {
+        if (dataStore.isEmpty()) {
+            return null; // Return null if the repository is empty
+        } else {
+            int latestId = getLatestId();
+            return dataStore.get(latestId); // Return the entity with the latest ID
+        }
+    }
 }

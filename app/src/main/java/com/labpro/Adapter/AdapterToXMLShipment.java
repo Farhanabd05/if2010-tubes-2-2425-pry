@@ -116,9 +116,9 @@ public class AdapterToXMLShipment {
         
         sb.append(indent).append("</logs>").append("\n");
         
-        if (shipment instanceof DomesticShipment) {
+        if (shipment.getShipmentType() == ShipmentType.DOMESTIC) {
             sb.append(indent).append("<shipmentType>DOMESTIC</shipmentType>").append("\n");
-        } else if (shipment instanceof InternationalShipment) {
+        } else if (shipment.getShipmentType() == ShipmentType.INTERNATIONAL) {
             sb.append(indent).append("<shipmentType>INTERNATIONAL</shipmentType>").append("\n")
               .append(indent).append("<taxCode>").append(((InternationalShipment) shipment).getTaxCode()).append("</taxCode>").append("\n")
               .append(indent).append("<filepath>").append(((InternationalShipment) shipment).getFilepath()).append("</filepath>").append("\n");

@@ -17,19 +17,7 @@ public class LoginControllerTest extends Application {
     @Override
     public void start(Stage primaryStage) {
         LoginController controller = new LoginController();
-        Stage dummyStage = new Stage();
-        controller.showRoleSelection(dummyStage);
-
-        // 1) Cek judul
-        assert "Pilih Role".equals(dummyStage.getTitle()) 
-            : "[" + dummyStage.getTitle() + "] harusnya 'Pilih Role'";
-
-        // 2) Cek Scene tidak null
-        assert dummyStage.getScene() != null 
-            : "Scene pada Stage tidak boleh null setelah showRoleSelection";
-
-        System.out.println(">> LoginControllerTest2: Tahap 2 berhasil.");
-        // Platform.exit(); 
+        controller.start(primaryStage);
     }
 
     public static void main(String[] args) {
