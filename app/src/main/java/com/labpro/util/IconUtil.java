@@ -9,14 +9,17 @@ public class IconUtil {
     public static final String DELETE_ICON = "\uf1f8"; // fa-trash
     public static final String PENCIL_ICON = "\uf040"; // fa-pencil
     public static final String TRASH_ICON = "\uf014"; // fa-trash-o
+    public static final String DETAILS_ICON = "\uf06e"; // fa-eye
     
     // Material Design icons
     public static final String MD_EDIT = "\ue3c9"; // edit
     public static final String MD_DELETE = "\ue872"; // delete
+    public static final String MD_VISIBILITY = "\ue8f4"; // visibility
     
     // Simple geometric icons
     public static final String SIMPLE_EDIT = "✎";
     public static final String SIMPLE_DELETE = "✕";
+    public static final String SIMPLE_VIEW = "👁";
     
     public static Button createIconButton(String icon, String... styleClasses) {
         Button button = new Button(icon);

@@ -1,5 +1,6 @@
 package com.labpro.Controller;
 
+import com.labpro.util.IconUtil;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -12,6 +13,7 @@ import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.geometry.Insets;
 
 import com.labpro.Admin.Admin;
@@ -71,7 +73,7 @@ public class ParcelController implements Initializable {
         weightColumn.setCellValueFactory(new PropertyValueFactory<>("weight"));
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
         
-        // Set header alignment
+        // Set header alignment and text
         idColumn.setStyle("-fx-alignment: CENTER;");
         itemTypeColumn.setStyle("-fx-alignment: CENTER;");
         lengthColumn.setStyle("-fx-alignment: CENTER;");
@@ -80,7 +82,10 @@ public class ParcelController implements Initializable {
         weightColumn.setStyle("-fx-alignment: CENTER;");
         statusColumn.setStyle("-fx-alignment: CENTER;");
         actionsColumn.setStyle("-fx-alignment: CENTER;");
-
+        
+        // Update column headers to show proper units
+        weightColumn.setText("Weight (kg)");
+        
         // Add cell factory for item type
         itemTypeColumn.setCellFactory(col -> {
             TableCell<ParcelData, String> cell = new TableCell<ParcelData, String>() {
@@ -114,13 +119,13 @@ public class ParcelController implements Initializable {
             return cell;
         });
         
-        // Simple number column alignment (no units, just numbers)
+        // Display dimensions without conversion
         lengthColumn.setCellFactory(col -> {
             TableCell<ParcelData, Double> cell = new TableCell<ParcelData, Double>() {
                 @Override
                 protected void updateItem(Double item, boolean empty) {
                     super.updateItem(item, empty);
-                    setText(empty || item == null ? null : String.valueOf(item.intValue()));
+                    setText(empty || item == null ? null : String.format("%.1f", item));
                     setAlignment(Pos.CENTER);
                 }
             };
@@ -132,7 +137,7 @@ public class ParcelController implements Initializable {
                 @Override
                 protected void updateItem(Double item, boolean empty) {
                     super.updateItem(item, empty);
-                    setText(empty || item == null ? null : String.valueOf(item.intValue()));
+                    setText(empty || item == null ? null : String.format("%.1f", item));
                     setAlignment(Pos.CENTER);
                 }
             };
@@ -144,7 +149,7 @@ public class ParcelController implements Initializable {
                 @Override
                 protected void updateItem(Double item, boolean empty) {
                     super.updateItem(item, empty);
-                    setText(empty || item == null ? null : String.valueOf(item.intValue()));
+                    setText(empty || item == null ? null : String.format("%.1f", item));
                     setAlignment(Pos.CENTER);
                 }
             };
@@ -156,7 +161,7 @@ public class ParcelController implements Initializable {
                 @Override
                 protected void updateItem(Double item, boolean empty) {
                     super.updateItem(item, empty);
-                    setText(empty || item == null ? null : String.valueOf(item.intValue()));
+                    setText(empty || item == null ? null : String.format("%.1f", item));
                     setAlignment(Pos.CENTER);
                 }
             };
@@ -201,12 +206,14 @@ public class ParcelController implements Initializable {
     private void setupSimpleActionsColumn() {
         actionsColumn.setCellFactory(col -> new TableCell<ParcelData, Void>() {
             private final HBox actionBox = new HBox(8);
-            private final Button editBtn = new Button("✎");
-            private final Button deleteBtn = new Button("✕");
+            private final Button viewBtn = IconUtil.createIconButton("i", "action-btn", "action-btn-view"); // Changed to info icon
+            private final Button editBtn = IconUtil.createIconButton(IconUtil.SIMPLE_EDIT, "action-btn", "action-btn-edit");
+            private final Button deleteBtn = IconUtil.createIconButton(IconUtil.SIMPLE_DELETE, "action-btn", "action-btn-delete");
             
             {
-                editBtn.getStyleClass().addAll("action-btn", "action-btn-edit");
-                deleteBtn.getStyleClass().addAll("action-btn", "action-btn-delete");
+                viewBtn.setMinWidth(30);
+                viewBtn.setPrefWidth(30);
+                viewBtn.setMaxWidth(30);
                 
                 editBtn.setMinWidth(30);
                 editBtn.setPrefWidth(30);
@@ -217,7 +224,12 @@ public class ParcelController implements Initializable {
                 deleteBtn.setMaxWidth(30);
                 
                 actionBox.setAlignment(Pos.CENTER);
-                actionBox.getChildren().addAll(editBtn, deleteBtn);
+                actionBox.getChildren().addAll(viewBtn, editBtn, deleteBtn);
+                
+                viewBtn.setOnAction(e -> {
+                    ParcelData item = getTableRow().getItem();
+                    if (item != null) showParcelDetails(item);
+                });
                 
                 editBtn.setOnAction(e -> {
                     ParcelData item = getTableRow().getItem();
@@ -241,10 +253,13 @@ public class ParcelController implements Initializable {
                     if (parcelData != null) {
                         String status = parcelData.getStatus();
                         
-                        // Disable buttons for REGISTERED parcels
+                        // Disable edit/delete buttons for REGISTERED parcels
                         boolean isRegistered = status.equals("REGISTERED");
                         editBtn.setDisable(isRegistered);
                         deleteBtn.setDisable(isRegistered);
+                        
+                        // View button is always enabled
+                        viewBtn.setDisable(false);
                         
                         // Add visual feedback for disabled state
                         if (isRegistered) {
@@ -596,5 +611,73 @@ public class ParcelController implements Initializable {
         public SimpleDoubleProperty heightProperty() { return height; }
         public SimpleDoubleProperty weightProperty() { return weight; }
         public SimpleStringProperty statusProperty() { return status; }
+    }
+    
+    private void showParcelDetails(ParcelData parcelData) {
+        Dialog<Void> dialog = new Dialog<>();
+        dialog.setTitle("Parcel Details");
+        dialog.setHeaderText("Parcel ID: " + parcelData.getId());
+        
+        VBox contentBox = new VBox(10);
+        contentBox.setPadding(new Insets(20));
+        contentBox.setStyle("-fx-font-size: 14px;");
+        
+        // Create labels with detailed information
+        Label itemTypeLabel = createDetailLabel("Item Type:", parcelData.getItemType());
+        Label dimensionsLabel = createDetailLabel("Dimensions:", 
+            String.format("%.1f × %.1f × %.1f", 
+                parcelData.getLength(),
+                parcelData.getWidth(),
+                parcelData.getHeight()
+            ));
+        Label weightLabel = createDetailLabel("Weight:", String.format("%.1f kg", parcelData.getWeight()));
+        Label statusValueLabel = createDetailLabel("Status:", parcelData.getStatus());
+        
+        // Style the status text based on status
+        String statusStyle;
+        switch (parcelData.getStatus()) {
+            case "REGISTERED":
+                statusStyle = "-fx-text-fill: #166534;"; // Green
+                break;
+            case "UNREGISTERED":
+                statusStyle = "-fx-text-fill: #dc2626;"; // Red
+                break;
+            default:
+                statusStyle = "-fx-text-fill: #374151;"; // Gray
+                break;
+        }
+        
+        // Apply style directly to the value label
+        HBox statusContainer = (HBox) statusValueLabel.getGraphic();
+        Label valueLabel = (Label) statusContainer.getChildren().get(1);
+        valueLabel.setStyle(statusStyle);
+        
+        contentBox.getChildren().addAll(
+            itemTypeLabel,
+            dimensionsLabel,
+            weightLabel,
+            statusValueLabel
+        );
+        
+        dialog.getDialogPane().setContent(contentBox);
+        dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
+        
+        // Style the dialog pane
+        dialog.getDialogPane().setStyle("-fx-background-color: white;");
+        
+        dialog.showAndWait();
+    }
+    
+    private Label createDetailLabel(String label, String value) {
+        HBox container = new HBox(10);
+        Label labelNode = new Label(label);
+        Label valueNode = new Label(value);
+        
+        labelNode.setStyle("-fx-font-weight: bold;");
+        valueNode.getStyleClass().add("value-label");
+        
+        container.getChildren().addAll(labelNode, valueNode);
+        container.setAlignment(Pos.CENTER_LEFT);
+        return new Label("", container);
     }
 }

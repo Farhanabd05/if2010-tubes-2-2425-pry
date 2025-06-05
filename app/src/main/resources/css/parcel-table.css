@@ -170,12 +170,24 @@
     -fx-border-color: #ef4444;
 }
 
+.action-btn-view {
+    -fx-text-fill: #166534;  /* Green color for view button */
+}
+
+.action-btn-view:hover {
+    -fx-background-color: #dcfce7;
+    -fx-border-color: #166534;
+}
+
 /* Status bar */
 .status-bar {
     -fx-background-color: white;
     -fx-border-color: #e5e7eb;
     -fx-border-width: 1 0 0 0;
-    -fx-padding: 15 0 0 0;
+    -fx-padding: 0 20;
+    -fx-min-height: 50px;
+    -fx-pref-height: 50px;
+    -fx-alignment: center;
 }
 
 .count-label {
