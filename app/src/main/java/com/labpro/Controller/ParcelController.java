@@ -45,7 +45,7 @@ public class ParcelController implements Initializable {
     private ObservableList<ParcelData> parcelList;
     private FilteredList<ParcelData> filteredList;
     private Admin admin;
-    private static final String XML_FILE_PATH = "src/data/Parcel.xml";
+    private static final String XML_FILE_PATH = "src/main/resources/data/Parcel.xml";
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
