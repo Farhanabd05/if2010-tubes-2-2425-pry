@@ -13,13 +13,16 @@
       <children>
          <Label text="Parcel Management" styleClass="title" />
          <Region HBox.hgrow="ALWAYS" />
-         <HBox spacing="10" alignment="CENTER_RIGHT">
+         <HBox spacing="10" alignment="CENTER">
             <children>
                <Button fx:id="refreshButton" text="⟲ Refresh" styleClass="action-btn" />
                <Button fx:id="addNewButton" text="+ Add New Parcel" styleClass="add-btn" />
             </children>
          </HBox>
       </children>
+      <padding>
+         <Insets bottom="10" />
+      </padding>
    </HBox>
    
    <!-- Search Bar -->
@@ -46,7 +49,7 @@
    </TableView>
    
    <!-- Status Bar -->
-   <HBox alignment="CENTER_LEFT" styleClass="status-bar" spacing="20">
+   <HBox alignment="CENTER" styleClass="status-bar" spacing="20">
       <children>
          <Label fx:id="countLabel" text="0 parcels" styleClass="count-label" />
          <Region HBox.hgrow="ALWAYS" />

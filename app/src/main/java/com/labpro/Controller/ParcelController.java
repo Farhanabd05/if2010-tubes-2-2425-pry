@@ -59,9 +59,9 @@ public class ParcelController implements Initializable {
         
         // PERFORMANCE: Optimizations for smooth scrolling
         parcelTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
-        parcelTable.setFixedCellSize(35.0);
+        parcelTable.setFixedCellSize(40.0);
         
-        // SIMPLE: Direct PropertyValueFactory binding - no complex cell factories
+        // Setup cell value factories
         idColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
         itemTypeColumn.setCellValueFactory(new PropertyValueFactory<>("itemType"));
         lengthColumn.setCellValueFactory(new PropertyValueFactory<>("length"));
@@ -70,13 +70,32 @@ public class ParcelController implements Initializable {
         weightColumn.setCellValueFactory(new PropertyValueFactory<>("weight"));
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
         
-        // SIMPLE: Only customize alignment for ID and number columns
+        // Set header alignment
+        idColumn.setStyle("-fx-alignment: CENTER;");
+        itemTypeColumn.setStyle("-fx-alignment: CENTER;");
+        lengthColumn.setStyle("-fx-alignment: CENTER;");
+        widthColumn.setStyle("-fx-alignment: CENTER;");
+        heightColumn.setStyle("-fx-alignment: CENTER;");
+        weightColumn.setStyle("-fx-alignment: CENTER;");
+        statusColumn.setStyle("-fx-alignment: CENTER;");
+        actionsColumn.setStyle("-fx-alignment: CENTER;");
+
+        // Add cell factory for item type
+        itemTypeColumn.setCellFactory(col -> {
+            TableCell<ParcelData, String> cell = new TableCell<ParcelData, String>() {
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                    super.updateItem(item, empty);
+                    setText(empty ? null : item);
+                    setAlignment(Pos.CENTER);
+                }
+            };
+            return cell;
+        });
+
+        // Setup other cell factories
         setupSimpleAlignment();
-        
-        // SIMPLE: Only status column needs custom styling
         setupSimpleStatusColumn();
-        
-        // SIMPLE: Only actions column needs custom components
         setupSimpleActionsColumn();
     }
     
@@ -88,9 +107,9 @@ public class ParcelController implements Initializable {
                 protected void updateItem(Integer item, boolean empty) {
                     super.updateItem(item, empty);
                     setText(empty || item == null ? null : item.toString());
+                    setAlignment(Pos.CENTER);
                 }
             };
-            cell.setAlignment(Pos.CENTER);
             return cell;
         });
         
@@ -101,9 +120,9 @@ public class ParcelController implements Initializable {
                 protected void updateItem(Double item, boolean empty) {
                     super.updateItem(item, empty);
                     setText(empty || item == null ? null : String.valueOf(item.intValue()));
+                    setAlignment(Pos.CENTER);
                 }
             };
-            cell.setAlignment(Pos.CENTER);
             return cell;
         });
         
@@ -113,9 +132,9 @@ public class ParcelController implements Initializable {
                 protected void updateItem(Double item, boolean empty) {
                     super.updateItem(item, empty);
                     setText(empty || item == null ? null : String.valueOf(item.intValue()));
+                    setAlignment(Pos.CENTER);
                 }
             };
-            cell.setAlignment(Pos.CENTER);
             return cell;
         });
         
@@ -125,9 +144,9 @@ public class ParcelController implements Initializable {
                 protected void updateItem(Double item, boolean empty) {
                     super.updateItem(item, empty);
                     setText(empty || item == null ? null : String.valueOf(item.intValue()));
+                    setAlignment(Pos.CENTER);
                 }
             };
-            cell.setAlignment(Pos.CENTER);
             return cell;
         });
         
@@ -137,9 +156,9 @@ public class ParcelController implements Initializable {
                 protected void updateItem(Double item, boolean empty) {
                     super.updateItem(item, empty);
                     setText(empty || item == null ? null : String.valueOf(item.intValue()));
+                    setAlignment(Pos.CENTER);
                 }
             };
-            cell.setAlignment(Pos.CENTER);
             return cell;
         });
     }
@@ -160,18 +179,16 @@ public class ParcelController implements Initializable {
                     setGraphic(null);
                 } else {
                     statusLabel.setText(status.replace("_", " "));
-                    statusLabel.getStyleClass().clear();
-                    statusLabel.getStyleClass().add("status-badge");
                     
                     switch (status) {
                         case "REGISTERED":
-                            statusLabel.getStyleClass().add("status-registered");
+                            statusLabel.setStyle("-fx-text-fill: #166534;"); // Green
                             break;
                         case "UNREGISTERED":
-                            statusLabel.getStyleClass().add("status-unregistered");
+                            statusLabel.setStyle("-fx-text-fill: #dc2626;"); // Red
                             break;
                         default:
-                            statusLabel.getStyleClass().add("status-default");
+                            statusLabel.setStyle("-fx-text-fill: #374151;"); // Gray
                     }
                     setGraphic(statusLabel);
                 }
@@ -215,7 +232,30 @@ public class ParcelController implements Initializable {
             @Override
             protected void updateItem(Void item, boolean empty) {
                 super.updateItem(item, empty);
-                setGraphic(empty ? null : actionBox);
+                
+                if (empty) {
+                    setGraphic(null);
+                } else {
+                    ParcelData parcelData = getTableRow().getItem();
+                    if (parcelData != null) {
+                        String status = parcelData.getStatus();
+                        
+                        // Disable buttons for REGISTERED parcels
+                        boolean isRegistered = status.equals("REGISTERED");
+                        editBtn.setDisable(isRegistered);
+                        deleteBtn.setDisable(isRegistered);
+                        
+                        // Add visual feedback for disabled state
+                        if (isRegistered) {
+                            editBtn.setStyle("-fx-opacity: 0.5");
+                            deleteBtn.setStyle("-fx-opacity: 0.5");
+                        } else {
+                            editBtn.setStyle("");
+                            deleteBtn.setStyle("");
+                        }
+                    }
+                    setGraphic(actionBox);
+                }
             }
         });
     }
@@ -252,11 +292,24 @@ public class ParcelController implements Initializable {
     private void refreshTableData() {
         parcelList.clear();
         for (Parcel parcel : admin.getAllParcels().getAll().values()) {
-            parcelList.add(new ParcelData(parcel));
+            // Only show non-deleted parcels
+            if (parcel.getParcelStatus() != ParcelStatus.DELETED) {
+                parcelList.add(new ParcelData(parcel));
+            }
         }
         updateCountLabel();
     }
     
+    private int getNextAvailableId() {
+        int maxId = 0;
+        for (Parcel parcel : admin.getAllParcels().getAll().values()) {
+            if (parcel.getId() > maxId) {
+                maxId = parcel.getId();
+            }
+        }
+        return maxId + 1;
+    }
+
     private void showAddParcelDialog() {
         Dialog<Parcel> dialog = new Dialog<>();
         dialog.setTitle("Add New Parcel");
@@ -278,7 +331,12 @@ public class ParcelController implements Initializable {
         TextField weightField = new TextField();
         weightField.setPromptText("Weight (g)");
         ComboBox<ParcelStatus> statusCombo = new ComboBox<>();
-        statusCombo.getItems().addAll(ParcelStatus.values());
+        
+        // Only show valid initial statuses
+        statusCombo.getItems().addAll(
+            ParcelStatus.REGISTERED,
+            ParcelStatus.UNREGISTERED
+        );
         statusCombo.setValue(ParcelStatus.UNREGISTERED);
         
         grid.add(new Label("Item Type:"), 0, 0);
@@ -300,12 +358,15 @@ public class ParcelController implements Initializable {
         dialog.setResultConverter(dialogButton -> {
             if (dialogButton == ButtonType.OK) {
                 try {
+                    int nextId = getNextAvailableId();
                     return new Parcel(
+                        nextId,
                         Double.parseDouble(lengthField.getText()),
                         Double.parseDouble(widthField.getText()),
                         Double.parseDouble(heightField.getText()),
                         Double.parseDouble(weightField.getText()),
-                        itemTypeField.getText()
+                        itemTypeField.getText(),
+                        ParcelStatus.UNREGISTERED  // Always start as UNREGISTERED
                     );
                 } catch (Exception e) {
                     showAlert("Error", "Please enter valid values for all fields.");
@@ -329,6 +390,12 @@ public class ParcelController implements Initializable {
     private void editParcel(ParcelData parcelData) {
         if (parcelData == null) return;
         
+        // Don't allow editing REGISTERED parcels
+        if (parcelData.getStatus().equals("REGISTERED")) {
+            showAlert("Cannot Edit", "Registered parcels cannot be edited.");
+            return;
+        }
+
         Dialog<Boolean> dialog = new Dialog<>();
         dialog.setTitle("Edit Parcel");
         dialog.setHeaderText("Edit Parcel ID: " + parcelData.getId());
@@ -345,7 +412,12 @@ public class ParcelController implements Initializable {
         TextField heightField = new TextField(String.valueOf(parcelData.getHeight()));
         TextField weightField = new TextField(String.valueOf(parcelData.getWeight()));
         ComboBox<ParcelStatus> statusCombo = new ComboBox<>();
-        statusCombo.getItems().addAll(ParcelStatus.values());
+        
+        // Only allow REGISTERED and UNREGISTERED status options
+        statusCombo.getItems().addAll(
+            ParcelStatus.REGISTERED,
+            ParcelStatus.UNREGISTERED
+        );
         statusCombo.setValue(ParcelStatus.valueOf(parcelData.getStatus()));
         
         grid.add(new Label("Item Type:"), 0, 0);
@@ -377,6 +449,9 @@ public class ParcelController implements Initializable {
                         parcel.setHeight(Double.parseDouble(heightField.getText()));
                         parcel.setWeight(Double.parseDouble(weightField.getText()));
                         parcel.setParcelStatus(statusCombo.getValue());
+
+                        // Call updateParcel to ensure repository is updated
+                        admin.updateParcel(parcel);
                         
                         // Update ParcelData object for immediate table refresh
                         parcelData.setItemType(itemTypeField.getText());
@@ -409,6 +484,12 @@ public class ParcelController implements Initializable {
     private void deleteParcel(ParcelData parcelData) {
         if (parcelData == null) return;
         
+        // Don't allow deleting REGISTERED parcels
+        if (parcelData.getStatus().equals("REGISTERED")) {
+            showAlert("Cannot Delete", "Registered parcels cannot be deleted.");
+            return;
+        }
+
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Delete Parcel");
         alert.setHeaderText("Delete Parcel ID: " + parcelData.getId());
@@ -416,12 +497,15 @@ public class ParcelController implements Initializable {
         
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
-            // Set status to UNREGISTERED instead of actually deleting
-            admin.getAllParcels().get(parcelData.getId()).setParcelStatus(ParcelStatus.UNREGISTERED);
-            parcelList.remove(parcelData);
-            saveDataToXML();
-            updateCountLabel();
-            updateStatusLabel("Parcel deleted successfully");
+            // Get the actual parcel and update its status
+            Parcel parcel = admin.getAllParcels().get(parcelData.getId());
+            if (parcel != null) {
+                parcel.setParcelStatus(ParcelStatus.DELETED);
+                admin.updateParcel(parcel);
+                refreshTableData(); // This will remove it from view since we filter DELETED
+                saveDataToXML();
+                updateStatusLabel("Parcel marked as deleted successfully");
+            }
         }
     }
     

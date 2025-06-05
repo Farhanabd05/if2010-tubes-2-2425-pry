@@ -14,7 +14,7 @@
     <height>30.0</height>
     <weight>40.0</weight>
     <itemType>whoah</itemType>
-    <status>UNREGISTERED</status>
+    <status>REGISTERED</status>
 </Parcel>
 <Parcel>
     <id>3</id>
@@ -23,7 +23,7 @@
     <height>54.0</height>
     <weight>56.0</weight>
     <itemType>Item51</itemType>
-    <status>UNREGISTERED</status>
+    <status>DELETED</status>
 </Parcel>
 <Parcel>
     <id>4</id>
@@ -32,7 +32,7 @@
     <height>25.0</height>
     <weight>8.5</weight>
     <itemType>Clothing</itemType>
-    <status>UNREGISTERED</status>
+    <status>DELETED</status>
 </Parcel>
 <Parcel>
     <id>5</id>
@@ -41,7 +41,7 @@
     <height>8.0</height>
     <weight>1.2</weight>
     <itemType>Fragile Items</itemType>
-    <status>UNREGISTERED</status>
+    <status>DELETED</status>
 </Parcel>
 <Parcel>
     <id>6</id>
@@ -447,4 +447,13 @@
     <weight>2.3</weight>
     <itemType>Cosmetics</itemType>
     <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>51</id>
+    <length>2.0</length>
+    <width>1.0</width>
+    <height>3.0</height>
+    <weight>4.0</weight>
+    <itemType>adada</itemType>
+    <status>UNREGISTERED</status>
 </Parcel>
