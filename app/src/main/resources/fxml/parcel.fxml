@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.labpro.Controller.ParcelController" 
+      styleClass="main-container" spacing="20">
+   
+   <!-- Header -->
+   <HBox alignment="CENTER_LEFT" styleClass="header">
+      <children>
+         <Label text="Parcel Management" styleClass="title" />
+         <Region HBox.hgrow="ALWAYS" />
+         <HBox spacing="10" alignment="CENTER">
+            <children>
+                  <Button fx:id="refreshButton" text="⟲" styleClass="action-btn" style="-fx-font-size: 28px;" />
+               <Button fx:id="addNewButton" text="+ Add New Parcel" styleClass="add-btn" />
+            </children>
+         </HBox>
+      </children>
+      <padding>
+         <Insets bottom="10" />
+      </padding>
+   </HBox>
+   
+   <!-- Search Bar -->
+   <HBox alignment="CENTER_LEFT" spacing="15">
+      <children>
+         <Label text="Search:" styleClass="search-label" />
+         <TextField fx:id="searchField" promptText="Search by ID or item type..." 
+                   styleClass="search-field" prefWidth="300" />
+         <Label text="Status:" styleClass="search-label" />
+         <ComboBox fx:id="statusFilter" styleClass="status-filter" prefWidth="150" />
+      </children>
+   </HBox>
+   
+   <!-- Table -->
+   <TableView fx:id="parcelTable" styleClass="parcel-table" VBox.vgrow="ALWAYS">
+      <columns>
+         <TableColumn fx:id="idColumn" text="ID" prefWidth="70" />
+         <TableColumn fx:id="itemTypeColumn" text="Item Type" prefWidth="180" />
+         <TableColumn fx:id="lengthColumn" text="Length" prefWidth="120" />
+         <TableColumn fx:id="widthColumn" text="Width" prefWidth="120" />
+         <TableColumn fx:id="heightColumn" text="Height" prefWidth="120" />
+         <TableColumn fx:id="weightColumn" text="Weight (kg)" prefWidth="120" />
+         <TableColumn fx:id="statusColumn" text="Status" prefWidth="150" />
+         <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="120" />
+      </columns>
+   </TableView>
+   
+   <!-- Status Bar -->
+   <HBox alignment="CENTER" styleClass="status-bar" spacing="20">
+      <children>
+         <Label fx:id="countLabel" text="0 parcels" styleClass="count-label" />
+         <Region HBox.hgrow="ALWAYS" />
+         <Label fx:id="statusLabel" text="Ready" styleClass="status-label" />
+      </children>
+   </HBox>
+   
+   <padding>
+      <Insets top="30" right="30" bottom="30" left="30" />
+   </padding>
+</VBox>

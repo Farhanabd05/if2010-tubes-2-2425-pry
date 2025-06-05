@@ -1,0 +1,240 @@
+/* PERFORMANCE: Simplified selectors and minimal redraws */
+.main-container {
+    -fx-background-color: #f8fafc;
+    -fx-font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2937;
+}
+
+.add-btn {
+    -fx-background-color: #1f2937;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-padding: 12 24;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.add-btn:hover {
+    -fx-background-color: #374151;
+}
+
+.action-btn {
+    -fx-background-color: #e5e7eb;
+    -fx-text-fill: #374151;
+    -fx-padding: 10 20;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.action-btn:hover {
+    -fx-background-color: #d1d5db;
+}
+
+.search-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #374151;
+}
+
+.search-field {
+    -fx-background-color: white;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 6;
+    -fx-padding: 10 15;
+}
+
+.search-field:focused {
+    -fx-border-color: #3b82f6;
+}
+
+/* PERFORMANCE: Optimized table styles */
+.parcel-table {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    /* PERFORMANCE: Disable shadows during scrolling */
+    -fx-effect: null;
+}
+
+.parcel-table .column-header {
+    -fx-background-color: #f9fafb;
+    -fx-border-color: transparent transparent #e5e7eb transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 12 16;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -fx-text-fill: #6b7280;
+}
+
+.parcel-table .column-header .label {
+    -fx-alignment: CENTER;
+    -fx-text-alignment: CENTER;
+    -fx-content-display: CENTER;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #6b7280;
+    -fx-padding: 0;
+}
+
+.parcel-table .table-row-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #f3f4f6 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.parcel-table .table-row-cell:hover {
+    -fx-background-color: #f9fafb;
+}
+
+/* Table Cell Styling */
+.parcel-table .table-cell {
+    -fx-padding: 0 12;
+    -fx-font-size: 14px;
+    -fx-font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -fx-text-fill: #374151;
+    -fx-border-color: transparent;
+    -fx-alignment: CENTER-LEFT;
+    -fx-font-weight: 500;
+    /* Ensure minimum height for better vertical alignment */
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+}
+
+.parcel-table .table-cell:filled:selected {
+    -fx-text-fill: #1f2937;
+}
+
+/* PERFORMANCE: Pre-defined status badge styles */
+.status-badge {
+    -fx-padding: 6 12;
+    -fx-background-radius: 4;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-alignment: CENTER;
+    -fx-min-height: 28px;
+    -fx-pref-height: 28px;
+    -fx-font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.status-registered {
+    -fx-background-color: #dcfce7;
+    -fx-text-fill: #166534;
+}
+
+.status-unregistered {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #dc2626;
+}
+
+.status-default {
+    -fx-background-color: #f3f4f6;
+    -fx-text-fill: #374151;
+}
+
+/* PERFORMANCE: Optimized action buttons */
+.action-btn {
+    -fx-background-color: transparent;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-padding: 4 6;
+    -fx-cursor: hand;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.action-btn-edit {
+    -fx-text-fill: #3b82f6;
+}
+
+.action-btn-edit:hover {
+    -fx-background-color: #eff6ff;
+    -fx-border-color: #3b82f6;
+}
+
+.action-btn-delete {
+    -fx-text-fill: #ef4444;
+}
+
+.action-btn-delete:hover {
+    -fx-background-color: #fef2f2;
+    -fx-border-color: #ef4444;
+}
+
+.action-btn-view {
+    -fx-text-fill: #166534;  /* Green color for view button */
+}
+
+.action-btn-view:hover {
+    -fx-background-color: #dcfce7;
+    -fx-border-color: #166534;
+}
+
+/* Status bar */
+.status-bar {
+    -fx-background-color: white;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 0 20;
+    -fx-min-height: 50px;
+    -fx-pref-height: 50px;
+    -fx-alignment: center;
+}
+
+.count-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #374151;
+}
+
+.status-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #6b7280;
+}
+
+/* PERFORMANCE: Disable transitions and animations */
+* {
+    -fx-smooth: false;
+}
+
+/* PERFORMANCE: Optimized scrollbar */
+.parcel-table .scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.parcel-table .scroll-bar .track {
+    -fx-background-color: #f3f4f6;
+    -fx-background-radius: 2;
+}
+
+.parcel-table .scroll-bar .thumb {
+    -fx-background-color: #d1d5db;
+    -fx-background-radius: 2;
+}
+
+/* STATUS FILTER: ComboBox styling */
+.status-filter {
+    -fx-background-color: white;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 6;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.status-filter:hover {
+    -fx-border-color: #9ca3af;
+}
+
+.status-filter:focused {
+    -fx-border-color: #3b82f6;
+}

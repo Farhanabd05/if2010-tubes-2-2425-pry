@@ -1,0 +1,459 @@
+<Parcel>
+    <id>1</id>
+    <length>1.0</length>
+    <width>2.0</width>
+    <height>3.0</height>
+    <weight>1000.0</weight>
+    <itemType>balls</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>2</id>
+    <length>10.0</length>
+    <width>20.0</width>
+    <height>30.0</height>
+    <weight>40.0</weight>
+    <itemType>whoah</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>3</id>
+    <length>51.0</length>
+    <width>52.0</width>
+    <height>54.0</height>
+    <weight>56.0</weight>
+    <itemType>Item51</itemType>
+    <status>DELETED</status>
+</Parcel>
+<Parcel>
+    <id>4</id>
+    <length>40.0</length>
+    <width>30.0</width>
+    <height>25.0</height>
+    <weight>8.5</weight>
+    <itemType>Clothing</itemType>
+    <status>DELETED</status>
+</Parcel>
+<Parcel>
+    <id>5</id>
+    <length>18.5</length>
+    <width>12.0</width>
+    <height>8.0</height>
+    <weight>1.2</weight>
+    <itemType>Fragile Items</itemType>
+    <status>DELETED</status>
+</Parcel>
+<Parcel>
+    <id>6</id>
+    <length>22.0</length>
+    <width>14.0</width>
+    <height>9.0</height>
+    <weight>2.0</weight>
+    <itemType>Kitchenware</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>7</id>
+    <length>35.0</length>
+    <width>25.0</width>
+    <height>20.0</height>
+    <weight>6.5</weight>
+    <itemType>Furniture</itemType>
+    <status>DELETED</status>
+</Parcel>
+<Parcel>
+    <id>8</id>
+    <length>10.0</length>
+    <width>7.0</width>
+    <height>4.0</height>
+    <weight>0.5</weight>
+    <itemType>Accessories</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>9</id>
+    <length>50.0</length>
+    <width>40.0</width>
+    <height>35.0</height>
+    <weight>12.0</weight>
+    <itemType>Appliances</itemType>
+    <status>DELETED</status>
+</Parcel>
+<Parcel>
+    <id>10</id>
+    <length>28.0</length>
+    <width>18.0</width>
+    <height>12.0</height>
+    <weight>3.0</weight>
+    <itemType>Sports Equipment</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>11</id>
+    <length>45.0</length>
+    <width>35.0</width>
+    <height>25.0</height>
+    <weight>10.0</weight>
+    <itemType>Home Decor</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>12</id>
+    <length>15.0</length>
+    <width>10.0</width>
+    <height>8.0</height>
+    <weight>1.5</weight>
+    <itemType>Stationery</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>13</id>
+    <length>60.0</length>
+    <width>50.0</width>
+    <height>40.0</height>
+    <weight>15.0</weight>
+    <itemType>Machinery</itemType>
+    <status>UNREGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>14</id>
+    <length>20.0</length>
+    <width>15.0</width>
+    <height>10.0</height>
+    <weight>2.0</weight>
+    <itemType>Cosmetics</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>15</id>
+    <length>25.0</length>
+    <width>20.0</width>
+    <height>15.0</height>
+    <weight>3.5</weight>
+    <itemType>Tools</itemType>
+    <status>UNREGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>16</id>
+    <length>12.0</length>
+    <width>9.0</width>
+    <height>6.0</height>
+    <weight>1.0</weight>
+    <itemType>Jewelry</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>17</id>
+    <length>55.0</length>
+    <width>45.0</width>
+    <height>35.0</height>
+    <weight>13.0</weight>
+    <itemType>Outdoor Gear</itemType>
+    <status>UNREGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>18</id>
+    <length>18.0</length>
+    <width>12.0</width>
+    <height>9.0</height>
+    <weight>2.2</weight>
+    <itemType>Pet Supplies</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>19</id>
+    <length>32.0</length>
+    <width>22.0</width>
+    <height>18.0</height>
+    <weight>4.8</weight>
+    <itemType>Musical Instruments</itemType>
+    <status>UNREGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>20</id>
+    <length>14.0</length>
+    <width>10.0</width>
+    <height>7.0</height>
+    <weight>1.3</weight>
+    <itemType>Art Supplies</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>21</id>
+    <length>24.0</length>
+    <width>18.0</width>
+    <height>12.0</height>
+    <weight>3.2</weight>
+    <itemType>Gardening Tools</itemType>
+    <status>UNREGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>22</id>
+    <length>16.0</length>
+    <width>12.0</width>
+    <height>9.0</height>
+    <weight>2.0</weight>
+    <itemType>Office Supplies</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>23</id>
+    <length>50.0</length>
+    <width>40.0</width>
+    <height>30.0</height>
+    <weight>11.0</weight>
+    <itemType>Electronics</itemType>
+    <status>UNREGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>24</id>
+    <length>28.0</length>
+    <width>20.0</width>
+    <height>15.0</height>
+    <weight>4.5</weight>
+    <itemType>Books</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>25</id>
+    <length>18.0</length>
+    <width>14.0</width>
+    <height>10.0</height>
+    <weight>2.5</weight>
+    <itemType>Clothing</itemType>
+    <status>UNREGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>26</id>
+    <length>35.0</length>
+    <width>25.0</width>
+    <height>20.0</height>
+    <weight>6.8</weight>
+    <itemType>Furniture</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>27</id>
+    <length>12.0</length>
+    <width>9.0</width>
+    <height>6.0</height>
+    <weight>1.1</weight>
+    <itemType>Accessories</itemType>
+    <status>UNREGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>28</id>
+    <length>40.0</length>
+    <width>30.0</width>
+    <height>25.0</height>
+    <weight>8.0</weight>
+    <itemType>Appliances</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>29</id>
+    <length>22.0</length>
+    <width>16.0</width>
+    <height>12.0</height>
+    <weight>3.0</weight>
+    <itemType>Sports Equipment</itemType>
+    <status>UNREGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>30</id>
+    <length>15.0</length>
+    <width>10.0</width>
+    <height>8.0</height>
+    <weight>1.4</weight>
+    <itemType>Stationery</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>31</id>
+    <length>60.0</length>
+    <width>50.0</width>
+    <height>40.0</height>
+    <weight>14.0</weight>
+    <itemType>Machinery</itemType>
+    <status>UNREGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>32</id>
+    <length>20.0</length>
+    <width>15.0</width>
+    <height>10.0</height>
+    <weight>2.2</weight>
+    <itemType>Cosmetics</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>33</id>
+    <length>25.0</length>
+    <width>20.0</width>
+    <height>15.0</height>
+    <weight>3.8</weight>
+    <itemType>Tools</itemType>
+    <status>UNREGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>34</id>
+    <length>12.0</length>
+    <width>9.0</width>
+    <height>6.0</height>
+    <weight>1.2</weight>
+    <itemType>Jewelry</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>35</id>
+    <length>55.0</length>
+    <width>45.0</width>
+    <height>35.0</height>
+    <weight>13.5</weight>
+    <itemType>Outdoor Gear</itemType>
+    <status>UNREGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>36</id>
+    <length>18.0</length>
+    <width>12.0</width>
+    <height>9.0</height>
+    <weight>2.3</weight>
+    <itemType>Pet Supplies</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>37</id>
+    <length>32.0</length>
+    <width>22.0</width>
+    <height>18.0</height>
+    <weight>5.0</weight>
+    <itemType>Musical Instruments</itemType>
+    <status>UNREGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>38</id>
+    <length>14.0</length>
+    <width>10.0</width>
+    <height>7.0</height>
+    <weight>1.5</weight>
+    <itemType>Art Supplies</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>39</id>
+    <length>24.0</length>
+    <width>18.0</width>
+    <height>12.0</height>
+    <weight>3.3</weight>
+    <itemType>Gardening Tools</itemType>
+    <status>UNREGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>40</id>
+    <length>16.0</length>
+    <width>12.0</width>
+    <height>9.0</height>
+    <weight>2.1</weight>
+    <itemType>Office Supplies</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>41</id>
+    <length>50.0</length>
+    <width>40.0</width>
+    <height>30.0</height>
+    <weight>11.5</weight>
+    <itemType>Electronics</itemType>
+    <status>UNREGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>42</id>
+    <length>28.0</length>
+    <width>20.0</width>
+    <height>15.0</height>
+    <weight>4.6</weight>
+    <itemType>Books</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>43</id>
+    <length>18.0</length>
+    <width>14.0</width>
+    <height>10.0</height>
+    <weight>2.6</weight>
+    <itemType>Clothing</itemType>
+    <status>UNREGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>44</id>
+    <length>35.0</length>
+    <width>25.0</width>
+    <height>20.0</height>
+    <weight>6.9</weight>
+    <itemType>Furniture</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>45</id>
+    <length>12.0</length>
+    <width>9.0</width>
+    <height>6.0</height>
+    <weight>1.3</weight>
+    <itemType>Accessories</itemType>
+    <status>UNREGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>46</id>
+    <length>40.0</length>
+    <width>30.0</width>
+    <height>25.0</height>
+    <weight>8.1</weight>
+    <itemType>Appliances</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>47</id>
+    <length>22.0</length>
+    <width>16.0</width>
+    <height>12.0</height>
+    <weight>3.1</weight>
+    <itemType>Sports Equipment</itemType>
+    <status>UNREGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>48</id>
+    <length>15.0</length>
+    <width>10.0</width>
+    <height>8.0</height>
+    <weight>1.5</weight>
+    <itemType>Stationery</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>49</id>
+    <length>60.0</length>
+    <width>50.0</width>
+    <height>40.0</height>
+    <weight>14.5</weight>
+    <itemType>Machinery</itemType>
+    <status>UNREGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>50</id>
+    <length>20.0</length>
+    <width>15.0</width>
+    <height>10.0</height>
+    <weight>2.3</weight>
+    <itemType>Cosmetics</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>51</id>
+    <length>2.0</length>
+    <width>1.0</width>
+    <height>3.0</height>
+    <weight>4.0</weight>
+    <itemType>adada</itemType>
+    <status>UNREGISTERED</status>
+</Parcel>
