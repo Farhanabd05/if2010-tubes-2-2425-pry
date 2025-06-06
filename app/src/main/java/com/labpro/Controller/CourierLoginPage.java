@@ -4,11 +4,15 @@ import com.labpro.Admin.Admin;
 
 import com.labpro.Courier.Courier;
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+
+import java.io.IOException;
 
 /**
  * Halaman Login Kurir (JavaFX).
@@ -38,12 +42,30 @@ public class CourierLoginPage extends Application {
         loginButton.setOnAction(evt -> {
             String courierName = nameField.getText().trim();
             if (validateCourierLogin(courierName)) {
-                showAlert(Alert.AlertType.INFORMATION, "Login Sukses", 
-                          "Anda berhasil login sebagai Kurir: " + courierName);
-                // TODO: panggil CourierDashboard.show(courierName);
+
+                // ambil objek Courier yang baru saja login
+                Courier courier = Admin.getInstance()
+                        .getCourierByName(courierName);
+
+                try {
+                    FXMLLoader loader =
+                            new FXMLLoader(getClass().getResource(
+                                    "/fxml/couriershipment.fxml"));
+                    Parent root = loader.load();
+
+                    // pasarkan kurirnya
+                    CourierShipmentController.showForCourier(courier);
+                    primaryStage.close();          // tutup halaman login
+
+                } catch (IOException ex) {
+                    ex.printStackTrace();
+                    showAlert(Alert.AlertType.ERROR, "Load Error",
+                            "Tidak bisa membuka halaman kurir.");
+                }
+
             } else {
-                showAlert(Alert.AlertType.ERROR, "Login Gagal", 
-                          "Nama Kurir tidak valid atau tidak terdaftar.");
+                showAlert(Alert.AlertType.ERROR, "Login Gagal",
+                        "Nama Kurir tidak valid atau tidak terdaftar.");
             }
         });
 

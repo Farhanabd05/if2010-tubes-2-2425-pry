@@ -113,7 +113,7 @@ public class Admin {
     }
 
     public GenericRepository<Courier> getAllCouriers() {
-        // placeholder: nanti panggil 
+        // placeholder: nanti panggil
         return courierRepo;
     }
     public GenericRepository<Parcel> getAllParcels() {
@@ -376,5 +376,30 @@ public class Admin {
     public String getAdminName() {
         // placeholder: nanti panggil 
         return this.adminNames;
+    }
+
+    public Courier getCourierByName(String name) {
+        if (name == null) return null;
+
+        return courierRepo.getAll()                       // Map<Integer,Courier>
+                .values()                       // Collection<Courier>
+                .stream()
+                .filter(c -> c.getName()
+                        .equalsIgnoreCase(name))
+                .findFirst()
+                .orElse(null);
+    }
+
+    /** Cari semua kurir yang *mengandung* kata kunci `namePart` (case-insensitive). */
+    public List<Courier> searchCouriersByName(String namePart) {
+        if (namePart == null) return Collections.emptyList();
+        String key = namePart.toLowerCase();
+        return courierRepo.getAll()
+                .values()
+                .stream()
+                .filter(c -> c.getName()
+                        .toLowerCase()
+                        .contains(key))
+                .collect(Collectors.toList());
     }
 }

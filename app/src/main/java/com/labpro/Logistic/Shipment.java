@@ -150,6 +150,12 @@ public class Shipment {
         }
     }
 
+    public void unsetCourier() {
+        this.courier = null; // unset courier
+        this.shipmentStatus = ShipmentStatus.MENUNGGU_KONFIRMASI; // set status shipment ke MENUNGGU_KONFIRMASI
+        this.date_update = LocalDateTime.now(); // update date_update
+    }
+
     public void setDestination(String destination) {
         if (destination == null || destination.isEmpty()) throw new IllegalArgumentException("Destination cannot be null or empty");
         this.destination = destination;
