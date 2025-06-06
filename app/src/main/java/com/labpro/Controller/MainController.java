@@ -1,7 +1,16 @@
 package com.labpro.Controller;
 
+import java.io.File;
+import java.io.IOException;
+import java.util.HashMap;
+
+import com.labpro.Plugin.IPlugin;
+import com.labpro.Plugin.PluginManager;
+
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -11,14 +20,6 @@ import javafx.scene.control.MenuItem;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
-import com.labpro.Plugin.PluginManager;
-
-import java.io.File;
-
-
-import java.util.HashMap;
-
-import com.labpro.Plugin.IPlugin;
 
 /**
  * MainController bertanggung jawab sebagai "navbar" untuk navigasi:
@@ -76,8 +77,15 @@ public class MainController extends Application {
 
         // Aksi klik pada tombol "Parcels"
         parcelsButton.setOnAction(e -> {
-            // Di tahap berikutnya, ganti dengan panggilan ke ParcelController
-            root.setCenter(new Label("Tampilan Manajemen Parsel (ParcelController)"));
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/parcel.fxml"));
+                Parent parcelView = loader.load();
+                parcelView.getStylesheets().add(getClass().getResource("/css/parcel-table.css").toExternalForm());
+                root.setCenter(parcelView);
+            } catch (IOException ex) {
+                System.err.println("Error loading parcel.fxml: " + ex.getMessage());
+                ex.printStackTrace();
+            }
         });
 
         // Aksi klik pada tombol "Couriers"

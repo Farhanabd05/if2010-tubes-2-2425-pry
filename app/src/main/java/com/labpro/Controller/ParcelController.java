@@ -30,6 +30,7 @@ public class ParcelController implements Initializable {
     
     @FXML private Button addNewButton;
     @FXML private Button refreshButton;
+    @FXML private Button saveButton;  // Add this line
     @FXML private TextField searchField;
     @FXML private ComboBox<String> statusFilter;
     @FXML private TableView<ParcelData> parcelTable;
@@ -293,6 +294,7 @@ public class ParcelController implements Initializable {
     private void setupEventHandlers() {
         addNewButton.setOnAction(e -> showAddParcelDialog());
         refreshButton.setOnAction(e -> loadDataFromXML());
+        saveButton.setOnAction(e -> saveDataToXML());  // Add this line
         
         searchField.textProperty().addListener((observable, oldValue, newValue) -> {
             filteredList.setPredicate(parcel -> {
@@ -451,14 +453,6 @@ public class ParcelController implements Initializable {
         heightField.setPromptText("Height (mm)");
         TextField weightField = new TextField();
         weightField.setPromptText("Weight (g)");
-        ComboBox<ParcelStatus> statusCombo = new ComboBox<>();
-        
-        // Only show valid initial statuses
-        statusCombo.getItems().addAll(
-            ParcelStatus.REGISTERED,
-            ParcelStatus.UNREGISTERED
-        );
-        statusCombo.setValue(ParcelStatus.UNREGISTERED);
         
         grid.add(new Label("Item Type:"), 0, 0);
         grid.add(itemTypeField, 1, 0);
@@ -470,8 +464,6 @@ public class ParcelController implements Initializable {
         grid.add(heightField, 1, 3);
         grid.add(new Label("Weight (g):"), 0, 4);
         grid.add(weightField, 1, 4);
-        grid.add(new Label("Status:"), 0, 5);
-        grid.add(statusCombo, 1, 5);
         
         dialog.getDialogPane().setContent(grid);
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
@@ -487,7 +479,7 @@ public class ParcelController implements Initializable {
                         Double.parseDouble(heightField.getText()),
                         Double.parseDouble(weightField.getText()),
                         itemTypeField.getText(),
-                        ParcelStatus.UNREGISTERED  // Always start as UNREGISTERED
+                        ParcelStatus.UNREGISTERED  // Always create as UNREGISTERED
                     );
                 } catch (Exception e) {
                     showAlert("Error", "Please enter valid values for all fields.");
@@ -502,13 +494,11 @@ public class ParcelController implements Initializable {
             admin.addParcel(parcel);
             allParcelList.add(new ParcelData(parcel));
             refreshTableData(); // Refresh to show new parcel
-            saveDataToXML();
             updateCountLabel();
             updateStatusLabel("Parcel added successfully");
         });
     }
     
-    // IMPROVED: Full edit functionality implementation
     private void editParcel(ParcelData parcelData) {
         if (parcelData == null) return;
         
@@ -598,7 +588,6 @@ public class ParcelController implements Initializable {
         if (result.isPresent() && result.get()) {
             // Refresh the table to show updated values
             refreshTableData();
-            saveDataToXML();
             updateStatusLabel("Parcel updated successfully");
         }
     }
@@ -625,7 +614,6 @@ public class ParcelController implements Initializable {
                 parcel.setParcelStatus(ParcelStatus.DELETED);
                 admin.updateParcel(parcel);
                 refreshTableData(); // This will remove it from view since we filter DELETED
-                saveDataToXML();
                 updateStatusLabel("Parcel marked as deleted successfully");
             }
         }
