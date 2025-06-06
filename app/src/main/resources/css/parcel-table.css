@@ -188,7 +188,7 @@
 }
 
 .pagination-controls .button {
-    -fx-min-width: 80px;
+    -fx-min-width: 40px;
     -fx-background-color: #f3f4f6;
     -fx-text-fill: #374151;
     -fx-border-color: #e5e7eb;
@@ -199,6 +199,12 @@
 
 .pagination-controls .button:hover {
     -fx-background-color: #e5e7eb;
+}
+
+.pagination-controls .button.current-page {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-border-color: #2563eb;
 }
 
 .pagination-controls .button:disabled {

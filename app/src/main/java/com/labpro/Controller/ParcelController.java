@@ -23,6 +23,8 @@ import com.labpro.Logistic.enums.ParcelStatus;
 import java.net.URL;
 import java.util.ResourceBundle;
 import java.util.Optional;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ParcelController implements Initializable {
     
@@ -44,6 +46,7 @@ public class ParcelController implements Initializable {
     @FXML private Button nextButton;
     @FXML private Button prevButton;
     @FXML private Label pageLabel;
+    @FXML private HBox pageButtonsBox;
     
     private ObservableList<ParcelData> allParcelList; // Store all parcels
     private ObservableList<ParcelData> parcelList;    // Store current page parcels
@@ -53,10 +56,13 @@ public class ParcelController implements Initializable {
     private static final int ITEMS_PER_PAGE = 15;
     private int currentPage = 0;
     private int totalPages = 0;
+    private List<Button> pageButtons;
+    private static final int MAX_PAGE_BUTTONS = 5;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         admin = Admin.getInstance();
+        pageButtons = new ArrayList<>();
         setupTable();
         loadDataFromXML(); // This might be redundant if data is already loaded in Admin, for now leave it here
         setupEventHandlers();
@@ -350,10 +356,46 @@ public class ParcelController implements Initializable {
         int toIndex = Math.min(fromIndex + ITEMS_PER_PAGE, allParcelList.size());
         parcelList.setAll(allParcelList.subList(fromIndex, toIndex));
         
+        updatePageButtons();
         // Update pagination controls
         prevButton.setDisable(currentPage == 0);
         nextButton.setDisable(currentPage == totalPages - 1 || totalPages == 0);
         pageLabel.setText("Page " + (currentPage + 1) + " of " + totalPages);
+    }
+
+    private void updatePageButtons() {
+        pageButtonsBox.getChildren().clear();
+        pageButtons.clear();
+
+        if (totalPages <= 0) return;
+
+        // Calculate the range of page numbers to show
+        int startPage = Math.max(0, currentPage - (MAX_PAGE_BUTTONS / 2));
+        int endPage = Math.min(totalPages - 1, startPage + MAX_PAGE_BUTTONS - 1);
+
+        // Adjust startPage if we're near the end
+        if (endPage - startPage + 1 < MAX_PAGE_BUTTONS) {
+            startPage = Math.max(0, endPage - MAX_PAGE_BUTTONS + 1);
+        }
+
+        // Create and add page buttons
+        for (int i = startPage; i <= endPage; i++) {
+            Button pageButton = new Button(String.valueOf(i + 1));
+            pageButton.getStyleClass().add("page-button");
+            
+            if (i == currentPage) {
+                pageButton.getStyleClass().add("current-page");
+            }
+            
+            final int pageNum = i;
+            pageButton.setOnAction(e -> {
+                currentPage = pageNum;
+                updatePagination();
+            });
+            
+            pageButtons.add(pageButton);
+            pageButtonsBox.getChildren().add(pageButton);
+        }
     }
     
     private void goToNextPage() {

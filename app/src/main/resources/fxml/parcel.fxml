@@ -53,9 +53,10 @@
    <!-- Pagination Controls -->
    <HBox alignment="CENTER" spacing="10" styleClass="pagination-controls">
       <children>
-         <Button fx:id="prevButton" text="Previous" />
-         <Label fx:id="pageLabel" styleClass="page-label" />
-         <Button fx:id="nextButton" text="Next" />
+         <Button fx:id="prevButton" text="&lt;&lt;" />
+         <Label fx:id="pageLabel" text="" styleClass="page-label" />
+         <HBox fx:id="pageButtonsBox" alignment="CENTER" spacing="5" />
+         <Button fx:id="nextButton" text="&gt;&gt;" />
       </children>
    </HBox>
    
