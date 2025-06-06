@@ -12,6 +12,12 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 import com.labpro.Plugin.PluginManager;
+
+import java.io.File;
+
+
+import java.util.HashMap;
+
 import com.labpro.Plugin.IPlugin;
 
 /**
@@ -90,9 +96,10 @@ public class MainController extends Application {
     private void loadPluginDialog() {
         // For demonstration, load the Analytics plugin JAR
         try {
-            String jarPath = "/home/kirisame-ame/if2010-tubes-2-2425-pry/app/target/courier-app-1.0-SNAPSHOT-analytics-plugin.jar";
-            pluginManager.loadPlugin(jarPath);
-            
+            String currentDir = System.getProperty("user.dir");
+            String testPath = currentDir.substring(0, currentDir.lastIndexOf(File.separator)) + File.separator + "app" + File.separator + "target" + File.separator + "courier-app-1.0-SNAPSHOT-analytics-plugin.jar";
+            pluginManager.loadPlugin(testPath);
+
             // Update the plugins menu with loaded plugins
             updatePluginsMenu();
             
@@ -124,7 +131,7 @@ public class MainController extends Application {
     private void showPlugin(IPlugin plugin) {
         if (plugin.hasUI()) {
             // Display the plugin's UI in the center pane
-            root.setCenter(plugin.createUI());
+            root.setCenter(plugin.createUI(new HashMap<>()));
         } else {
             // Just execute the plugin and show a message
             plugin.execute();

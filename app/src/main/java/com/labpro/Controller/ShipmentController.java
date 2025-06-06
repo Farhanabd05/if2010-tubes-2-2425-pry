@@ -727,15 +727,32 @@ public class ShipmentController extends Application {
             info.setContentText("Username: " + username + "\n(role: Admin)");
             info.showAndWait();
         });
+        Button btnLogout = new Button("Logout");
+        btnLogout.setMaxWidth(Double.MAX_VALUE);
+        btnLogout.setOnAction(evt -> {
+            // Tutup jendela Settings
+            settingsStage.close();
+
+            // Tutup jendela utama (owner)
+            Stage mainStage = (Stage) owner;
+            mainStage.close();
+
+            // Kembali ke halaman login
+            try {
+                new LoginController().showRoleSelection(new Stage());
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        });
 
         // Tombol Close
         Button btnClose = new Button("Close");
         btnClose.setMaxWidth(Double.MAX_VALUE);
         btnClose.setOnAction(evt -> settingsStage.close());
 
-        v.getChildren().addAll(btnLoad, saveButton, btnProfile, btnClose);
+        v.getChildren().addAll(btnLoad, saveButton, btnProfile, btnLogout, btnClose);
 
-        Scene s = new Scene(v, 300, 200);
+        Scene s = new Scene(v, 300, 250);
         settingsStage.setScene(s);
         settingsStage.initOwner(owner);
         settingsStage.show();
