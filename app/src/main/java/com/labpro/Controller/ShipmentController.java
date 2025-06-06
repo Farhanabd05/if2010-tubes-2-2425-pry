@@ -118,7 +118,7 @@ public class ShipmentController extends Application {
         cbStatusFilter.setValue("ALL");
         
         Button btnSearch = new Button("Search");
-        
+        btnSearch.setDefaultButton(true);
         searchBox.getChildren().addAll(
             lblSearch, tfSearch,
             lblTypeFilter, cbTypeFilter,
