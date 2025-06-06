@@ -9,6 +9,9 @@ import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.event.ActionEvent;
+import javafx.stage.Stage;
+import javafx.scene.Node;
 import javafx.scene.layout.HBox;
 import javafx.util.Callback;
 
@@ -278,4 +281,20 @@ public class CourierShipmentController {
         shipmentsTable.setMaxHeight(calculatedHeight);
         shipmentsTable.setMinHeight(calculatedHeight);
     }
+
+    @FXML
+    private void handleLogout(ActionEvent event) {
+        // Close the current window using a known Node from the scene
+        Stage stage = (Stage) shipmentsTable.getScene().getWindow();
+        stage.close();
+
+        // Open the login window
+        try {
+            new LoginController().start(new Stage());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+
 }
