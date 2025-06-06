@@ -53,7 +53,7 @@ public class ParcelController implements Initializable {
     private FilteredList<ParcelData> filteredList;
     private Admin admin;
     private static final String XML_FILE_PATH = "src/main/resources/data/Parcel.xml";
-    private static final int ITEMS_PER_PAGE = 15;
+    private static final int ITEMS_PER_PAGE = 20;
     private int currentPage = 0;
     private int totalPages = 0;
     private List<Button> pageButtons;
@@ -71,8 +71,8 @@ public class ParcelController implements Initializable {
     private void setupTable() {
         allParcelList = FXCollections.observableArrayList();
         parcelList = FXCollections.observableArrayList();
-        filteredList = new FilteredList<>(parcelList, p -> true);
-        parcelTable.setItems(filteredList);
+        filteredList = new FilteredList<>(allParcelList, p -> true); // Changed to filter allParcelList instead of parcelList
+        parcelTable.setItems(parcelList); // Table still shows current page data
         
         // PERFORMANCE: Optimizations for smooth scrolling
         parcelTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
@@ -304,6 +304,8 @@ public class ParcelController implements Initializable {
                        parcel.getItemType().toLowerCase().contains(lowerCaseFilter) ||
                        parcel.getStatus().toLowerCase().contains(lowerCaseFilter);
             });
+            currentPage = 0; // Reset to first page when search changes
+            updatePagination();
             updateCountLabel();
         });
         
@@ -316,6 +318,8 @@ public class ParcelController implements Initializable {
                 }
                 return parcel.getStatus().equals(newValue);
             });
+            currentPage = 0; // Reset to first page when filter changes
+            updatePagination();
             updateCountLabel();
         });
         
@@ -343,24 +347,29 @@ public class ParcelController implements Initializable {
                 allParcelList.add(new ParcelData(parcel));
             }
         }
+        currentPage = 0; // Reset to first page when refreshing data
         updatePagination();
         updateCountLabel();
     }
     
     private void updatePagination() {
-        totalPages = (int) Math.ceil((double) allParcelList.size() / ITEMS_PER_PAGE);
-        currentPage = Math.min(currentPage, totalPages - 1); // Ensure current page is within bounds
+        totalPages = (int) Math.ceil((double) filteredList.size() / ITEMS_PER_PAGE);
+        currentPage = Math.min(currentPage, Math.max(totalPages - 1, 0)); // Ensure current page is within bounds
         
         // Update displayed parcels based on current page
         int fromIndex = currentPage * ITEMS_PER_PAGE;
-        int toIndex = Math.min(fromIndex + ITEMS_PER_PAGE, allParcelList.size());
-        parcelList.setAll(allParcelList.subList(fromIndex, toIndex));
+        int toIndex = Math.min(fromIndex + ITEMS_PER_PAGE, filteredList.size());
+        
+        parcelList.clear();
+        if (fromIndex < filteredList.size()) {
+            parcelList.addAll(filteredList.subList(fromIndex, toIndex));
+        }
         
         updatePageButtons();
         // Update pagination controls
         prevButton.setDisable(currentPage == 0);
-        nextButton.setDisable(currentPage == totalPages - 1 || totalPages == 0);
-        pageLabel.setText("Page " + (currentPage + 1) + " of " + totalPages);
+        nextButton.setDisable(currentPage >= totalPages - 1 || totalPages == 0);
+        pageLabel.setText("Page " + (currentPage + 1) + " of " + Math.max(totalPages, 1));
     }
 
     private void updatePageButtons() {
