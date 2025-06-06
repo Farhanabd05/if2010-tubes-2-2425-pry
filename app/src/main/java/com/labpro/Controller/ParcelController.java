@@ -12,6 +12,8 @@ import javafx.fxml.Initializable;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.geometry.Insets;
@@ -64,6 +66,11 @@ public class ParcelController implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         admin = Admin.getInstance();
         pageButtons = new ArrayList<>();
+        
+        // Set save button text and style to match add new button
+        saveButton.setText("Save");
+        saveButton.getStyleClass().add("add-btn");
+        
         setupTable();
         loadDataFromXML(); // This might be redundant if data is already loaded in Admin, for now leave it here
         setupEventHandlers();
