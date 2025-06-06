@@ -739,7 +739,7 @@ public class ShipmentController extends Application {
 
             // Kembali ke halaman login
             try {
-                new LoginController().start(new Stage());
+                new LoginController().showRoleSelection(new Stage());
             } catch (Exception e) {
                 e.printStackTrace();
             }

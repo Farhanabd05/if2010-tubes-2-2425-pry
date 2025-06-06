@@ -290,7 +290,7 @@ public class CourierShipmentController {
 
         // Open the login window
         try {
-            new LoginController().start(new Stage());
+            new LoginController().showRoleSelection(new Stage());
         } catch (Exception e) {
             e.printStackTrace();
         }
