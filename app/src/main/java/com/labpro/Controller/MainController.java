@@ -12,6 +12,9 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 import com.labpro.Plugin.PluginManager;
+
+import java.util.HashMap;
+
 import com.labpro.Plugin.IPlugin;
 
 /**
@@ -124,7 +127,7 @@ public class MainController extends Application {
     private void showPlugin(IPlugin plugin) {
         if (plugin.hasUI()) {
             // Display the plugin's UI in the center pane
-            root.setCenter(plugin.createUI());
+            root.setCenter(plugin.createUI(new HashMap<>()));
         } else {
             // Just execute the plugin and show a message
             plugin.execute();
