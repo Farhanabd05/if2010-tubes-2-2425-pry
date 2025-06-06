@@ -41,6 +41,7 @@ public class AdminLoginPage extends Application {
                 // TODO: panggil AdminDashboard.show(); (belum diimplementasi)
                 try {
                     new ShipmentController().start(new Stage());
+                    primaryStage.close(); // Tutup AdminLoginPage setelah berhasil membuka ShipmentController
                 } catch (Exception ex) {
                     ex.printStackTrace();
                 }

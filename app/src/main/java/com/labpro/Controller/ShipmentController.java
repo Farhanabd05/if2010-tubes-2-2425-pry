@@ -31,10 +31,7 @@ import com.labpro.Logistic.enums.ParcelStatus;
 import java.util.stream.Collectors;
 
 import javafx.util.Callback;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.Button;
-import javafx.scene.layout.HBox;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -238,6 +235,15 @@ public class ShipmentController extends Application {
                         if (empty) {
                             setGraphic(null);
                         } else {
+                            Shipment s = getTableView().getItems().get(getIndex());
+                            // Disable tombol edit jika status shipment adalah TIBA_DI_TUJUAN
+                            if (s.getShipmentStatus() == ShipmentStatus.TIBA_DI_TUJUAN) {
+                                btnEdit.setDisable(true);
+                                btnEdit.setStyle("-fx-background-color: #bdc3c7; -fx-text-fill: #7f8c8d;"); // styling disabled
+                            } else {
+                                btnEdit.setDisable(false);
+                                btnEdit.setStyle("-fx-background-color: #f1c40f; -fx-text-fill: black;"); // styling normal
+                            }
                             setGraphic(btnEdit);
                         }
                     }
