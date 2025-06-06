@@ -15,6 +15,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -41,6 +42,11 @@ import java.util.Map;
 public class ShipmentController extends Application {
 
     private TableView<Shipment> tableView;
+    // Jumlah baris per halaman (bisa di-tweak sesuai kebutuhan, misal 10 baris)
+    private static final int ROWS_PER_PAGE = 10;
+
+    // Pagination control untuk tabel
+    private Pagination pagination;
 
     @Override
     public void start(Stage primaryStage) {
@@ -237,7 +243,7 @@ public class ShipmentController extends Application {
                         } else {
                             Shipment s = getTableView().getItems().get(getIndex());
                             // Disable tombol edit jika status shipment adalah TIBA_DI_TUJUAN
-                            if (s.getShipmentStatus() == ShipmentStatus.TIBA_DI_TUJUAN) {
+                            if (s.getShipmentStatus() != ShipmentStatus.MENUNGGU_KONFIRMASI) {
                                 btnEdit.setDisable(true);
                                 btnEdit.setStyle("-fx-background-color: #bdc3c7; -fx-text-fill: #7f8c8d;"); // styling disabled
                             } else {
@@ -260,7 +266,7 @@ public class ShipmentController extends Application {
             colDelete,
             colEdit   // <— kolom Delete ditambahkan
         );
-
+        
         // Set default sorting berdasarkan kolom ID
         tableView.getSortOrder().add(colId);
         colId.setSortType(TableColumn.SortType.ASCENDING);
@@ -277,6 +283,10 @@ public class ShipmentController extends Application {
             });
             return row;
         });
+        // Inisialisasi Pagination
+        pagination = new Pagination(1, 0);
+        pagination.setPageFactory(this::createPage);
+
         // ===== 4. Susun Layout Utama: MenuBar + Settings sejajar di atas =====
         VBox vbox = new VBox();
 
@@ -287,9 +297,9 @@ public class ShipmentController extends Application {
         topContainer.getChildren().addAll(menuBar, spacer, btnSettings);
         topContainer.setPadding(new Insets(0, 0, 5, 0)); // opsional: jarak bawah sedikit
 
-        // --- Tambahkan ke vbox: topContainer, lalu toolBar dan tableView seperti biasa ---
-         vbox.getChildren().addAll(topContainer, toolBar, searchBox, tableView);
-        VBox.setMargin(tableView, new Insets(10, 10, 10, 10));
+        // Setelah penambahan pagination:
+        vbox.getChildren().addAll(topContainer, toolBar, searchBox, pagination);
+        VBox.setMargin(pagination, new Insets(10, 10, 10, 10));
 
 
         // Muat data awal (jika sudah ada di-memory dari Login)
@@ -612,9 +622,27 @@ public class ShipmentController extends Application {
      * Merefresh isi TableView dari repository Admin (dipanggil setelah loadData atau create).
      */
     private void refreshTable() {
-        Map<Integer, Shipment> allShipments = Admin.getInstance().getAllShipments().getAll();
-        ObservableList<Shipment> dataList = FXCollections.observableArrayList(allShipments.values());
-        tableView.setItems(dataList);
+        // Ambil semua Shipment dari Admin repo
+        List<Shipment> all = new ArrayList<>(Admin.getInstance().getAllShipments().getAll().values());
+        int totalItems = all.size();
+
+        // Hitung jumlah halaman (dibulatkan ke atas)
+        int pageCount = (int) Math.ceil((double) totalItems / ROWS_PER_PAGE);
+        pageCount = pageCount == 0 ? 1 : pageCount; // minimal 1 halaman meski kosong
+
+        // Set jumlah halaman ke pagination
+        pagination.setPageCount(pageCount);
+
+        // Jika halaman yang aktif lebih besar dari total halaman, set index kembali ke 0
+        if (pagination.getCurrentPageIndex() >= pageCount) {
+            pagination.setCurrentPageIndex(0);
+        }else{
+            // Jika masih dalam range, tetap gunakan halaman yang aktif
+            pagination.setCurrentPageIndex(pagination.getCurrentPageIndex());
+        }
+
+        // Panggil ulang pageFactory agar halaman saat ini ter-refresh
+        pagination.setPageFactory(this::createPage);
     }
 
     private void openSettingsForm(Stage owner) {
@@ -1033,7 +1061,10 @@ public class ShipmentController extends Application {
 
         Scene scene = new Scene(scrollPane, 1000, 1000);
         detailStage.setScene(scene);
-        detailStage.initOwner(tableView.getScene().getWindow());
+        // Fix: Gunakan pagination scene sebagai owner, bukan tableView
+        if (pagination.getScene() != null && pagination.getScene().getWindow() != null) {
+            detailStage.initOwner(pagination.getScene().getWindow());
+        }
         detailStage.show();
     }
         /**
@@ -1268,7 +1299,10 @@ public class ShipmentController extends Application {
 
         Scene formScene = new Scene(grid, 400, 350);
         formStage.setScene(formScene);
-        formStage.initOwner(tableView.getScene().getWindow());
+        // Fix: Gunakan pagination scene sebagai owner, bukan tableView
+        if (pagination.getScene() != null && pagination.getScene().getWindow() != null) {
+            formStage.initOwner(pagination.getScene().getWindow());
+        }
         formStage.show();
     }
 
@@ -1322,5 +1356,201 @@ public class ShipmentController extends Application {
         tfSenderPhone.setText(s.getSenderPhone());
         tfReceiverName.setText(s.getReceiverName());
         tfReceiverPhone.setText(s.getReceiverPhone());
+    }
+    /**
+     * Method ini dipanggil oleh Pagination untuk setiap halaman yang diminta.
+     * @param pageIndex indeks halaman (0-based)
+     * @return Node yang akan ditampilkan (TableView yang sudah diisi sesuai sublist)
+     */
+/**
+ * Method ini dipanggil oleh Pagination untuk setiap halaman yang diminta.
+ * Sekarang setiap kali dipanggil, kita buat TableView<Shipment> baru,
+ * lengkap dengan kolom-kolomnya, dan lalu set data untuk halaman ini.
+ */
+private Node createPage(int pageIndex) {
+    // 1. Ambil semua Shipment dari Admin repository & sort by ID
+    List<Shipment> all = new ArrayList<>(Admin.getInstance().getAllShipments().getAll().values());
+    all.sort((s1, s2) -> Integer.compare(s1.getId(), s2.getId()));
+    int totalItems = all.size();
+
+    // 2. Hitung indeks mulai dan akhir untuk subList pada halaman ini
+    int fromIndex = pageIndex * ROWS_PER_PAGE;
+    int toIndex = Math.min(fromIndex + ROWS_PER_PAGE, totalItems);
+
+    // 3. Jika fromIndex di luar jangkauan, kembalikan TableView kosong
+    if (fromIndex >= totalItems) {
+        TableView<Shipment> emptyTable = new TableView<>();
+        setupShipmentColumns(emptyTable);
+        emptyTable.setItems(FXCollections.observableArrayList());
+        return emptyTable;
+    }
+
+    // 4. Buat TableView baru untuk halaman ini
+    TableView<Shipment> pageTable = new TableView<>();
+    pageTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+    setupShipmentColumns(pageTable); // pindahkan definisi kolom ke method terpisah
+
+    // 5. Ambil subList dan assign ke pageTable
+    List<Shipment> subList = all.subList(fromIndex, toIndex);
+    ObservableList<Shipment> pageData = FXCollections.observableArrayList(subList);
+    pageTable.setItems(pageData);
+
+    // 6. Kembalikan pageTable sebagai Node untuk Pagination
+    return pageTable;
+}
+
+    /**
+    /**
+     * Helper untuk men-setup kolom-kolom Shipment (ID, Resi, Destination, Type, dll.).
+     * Pindahkan semua definisi kolom dari kode lama di start() ke sini,
+     * agar bisa dipakai ulang setiap kali kita buat TableView baru.
+     */
+    private void setupShipmentColumns(TableView<Shipment> table) {
+        // Kolom ID
+        TableColumn<Shipment, Integer> colId = new TableColumn<>("ID");
+        colId.setCellValueFactory(new PropertyValueFactory<>("id"));
+
+        // Kolom Resi Number
+        TableColumn<Shipment, String> colResi = new TableColumn<>("No Resi");
+        colResi.setCellValueFactory(new PropertyValueFactory<>("resiNumber"));
+
+        // Kolom Destination
+        TableColumn<Shipment, String> colDestination = new TableColumn<>("Tujuan");
+        colDestination.setCellValueFactory(new PropertyValueFactory<>("destination"));
+
+        // Kolom ShipmentType
+        TableColumn<Shipment, ShipmentType> colType = new TableColumn<>("Tipe");
+        colType.setCellValueFactory(new PropertyValueFactory<>("shipmentType"));
+
+        // Kolom ShipmentStatus
+        TableColumn<Shipment, ShipmentStatus> colStatus = new TableColumn<>("Status");
+        colStatus.setCellValueFactory(new PropertyValueFactory<>("shipmentStatus"));
+
+        // Kolom DateCreation
+        TableColumn<Shipment, LocalDateTime> colDateCreation = new TableColumn<>("Tanggal Buat");
+        colDateCreation.setCellValueFactory(new PropertyValueFactory<>("dateCreation"));
+
+        // Kolom DateUpdate
+        TableColumn<Shipment, LocalDateTime> colDateUpdate = new TableColumn<>("Tanggal Update");
+        colDateUpdate.setCellValueFactory(new PropertyValueFactory<>("dateUpdate"));
+
+        // Kolom Sender Name
+        TableColumn<Shipment, String> colSenderName = new TableColumn<>("Nama Pengirim");
+        colSenderName.setCellValueFactory(new PropertyValueFactory<>("senderName"));
+
+        // Kolom Sender Phone
+        TableColumn<Shipment, String> colSenderPhone = new TableColumn<>("Telp Pengirim");
+        colSenderPhone.setCellValueFactory(new PropertyValueFactory<>("senderPhone"));
+
+        // Kolom Receiver Name
+        TableColumn<Shipment, String> colReceiverName = new TableColumn<>("Nama Penerima");
+        colReceiverName.setCellValueFactory(new PropertyValueFactory<>("receiverName"));
+
+        // Kolom Receiver Phone
+        TableColumn<Shipment, String> colReceiverPhone = new TableColumn<>("Telp Penerima");
+        colReceiverPhone.setCellValueFactory(new PropertyValueFactory<>("receiverPhone"));
+
+        // Kolom Delete
+        TableColumn<Shipment, Void> colDelete = new TableColumn<>("Aksi");
+        colDelete.setCellFactory(new Callback<TableColumn<Shipment, Void>, TableCell<Shipment, Void>>() {
+            @Override
+            public TableCell<Shipment, Void> call(final TableColumn<Shipment, Void> param) {
+                return new TableCell<Shipment, Void>() {
+                    private final Button btnDel = new Button("Delete");
+
+                    {
+                        btnDel.setOnAction(evt -> {
+                            Shipment s = getTableView().getItems().get(getIndex());
+                            Alert conf = new Alert(Alert.AlertType.CONFIRMATION);
+                            conf.setTitle("Konfirmasi Hapus");
+                            conf.setHeaderText(null);
+                            conf.setContentText("Yakin ingin menghapus Shipment ID: " + s.getId() + " ?");
+                            conf.showAndWait().ifPresent(response -> {
+                                if (response == ButtonType.OK) {
+                                    Admin.getInstance().removeShipment(s.getId());
+                                    refreshTable();
+                                }
+                            });
+                        });
+                        btnDel.setStyle("-fx-background-color: #e74c3c; -fx-text-fill: white;");
+                    }
+
+                    @Override
+                    protected void updateItem(Void item, boolean empty) {
+                        super.updateItem(item, empty);
+                        if (empty) {
+                            setGraphic(null);
+                        } else {
+                            setGraphic(btnDel);
+                        }
+                    }
+                };
+            }
+        });
+        colDelete.setPrefWidth(80);
+
+        // Kolom Edit
+        TableColumn<Shipment, Void> colEdit = new TableColumn<>("Edit");
+        colEdit.setCellFactory(new Callback<TableColumn<Shipment, Void>, TableCell<Shipment, Void>>() {
+            @Override
+            public TableCell<Shipment, Void> call(final TableColumn<Shipment, Void> param) {
+                return new TableCell<Shipment, Void>() {
+                    private final Button btnEdit = new Button("Edit");
+
+                    {
+                        btnEdit.setOnAction(evt -> {
+                            Shipment s = getTableView().getItems().get(getIndex());
+                            openEditForm(s);
+                        });
+                        btnEdit.setStyle("-fx-background-color: #f1c40f; -fx-text-fill: black;");
+                    }
+
+                    @Override
+                    protected void updateItem(Void item, boolean empty) {
+                        super.updateItem(item, empty);
+                        if (empty) {
+                            setGraphic(null);
+                        } else {
+                            Shipment s = getTableView().getItems().get(getIndex());
+                            if (s.getShipmentStatus() != ShipmentStatus.MENUNGGU_KONFIRMASI) {
+                                btnEdit.setDisable(true);
+                                btnEdit.setStyle("-fx-background-color: #bdc3c7; -fx-text-fill: #7f8c8d;");
+                            } else {
+                                btnEdit.setDisable(false);
+                                btnEdit.setStyle("-fx-background-color: #f1c40f; -fx-text-fill: black;");
+                            }
+                            setGraphic(btnEdit);
+                        }
+                    }
+                };
+            }
+        });
+        colEdit.setPrefWidth(80);
+
+        // Add double-click row functionality for shipment detail
+        table.setRowFactory(tv -> {
+            TableRow<Shipment> row = new TableRow<>();
+            row.setOnMouseClicked(event -> {
+                if (event.getClickCount() == 2 && (!row.isEmpty())) {
+                    Shipment selected = row.getItem();
+                    openShipmentDetail(selected);
+                }
+            });
+            return row;
+        });
+
+        // Tambahkan semua kolom ke table
+        table.getColumns().clear();
+        table.getColumns().addAll(
+            colId, colResi, colDestination, colType, colStatus,
+            colDateCreation, colDateUpdate,
+            colSenderName, colSenderPhone, colReceiverName, colReceiverPhone,
+            colDelete,
+            colEdit
+        );
+
+        // Set default sorting berdasarkan kolom ID
+        table.getSortOrder().add(colId);
+        colId.setSortType(TableColumn.SortType.ASCENDING);
     }
 }

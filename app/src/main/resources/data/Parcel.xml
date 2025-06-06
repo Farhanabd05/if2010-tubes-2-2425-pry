@@ -131,7 +131,7 @@
     <height>15.0</height>
     <weight>3.5</weight>
     <itemType>Tools</itemType>
-    <status>UNREGISTERED</status>
+    <status>REGISTERED</status>
 </Parcel>
 <Parcel>
     <id>16</id>
@@ -149,7 +149,7 @@
     <height>35.0</height>
     <weight>13.0</weight>
     <itemType>Outdoor Gear</itemType>
-    <status>UNREGISTERED</status>
+    <status>DELETED</status>
 </Parcel>
 <Parcel>
     <id>18</id>
@@ -167,7 +167,7 @@
     <height>18.0</height>
     <weight>4.8</weight>
     <itemType>Musical Instruments</itemType>
-    <status>UNREGISTERED</status>
+    <status>DELETED</status>
 </Parcel>
 <Parcel>
     <id>20</id>
