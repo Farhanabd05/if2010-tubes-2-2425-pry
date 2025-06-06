@@ -50,6 +50,15 @@
       </columns>
    </TableView>
    
+   <!-- Pagination Controls -->
+   <HBox alignment="CENTER" spacing="10" styleClass="pagination-controls">
+      <children>
+         <Button fx:id="prevButton" text="Previous" />
+         <Label fx:id="pageLabel" styleClass="page-label" />
+         <Button fx:id="nextButton" text="Next" />
+      </children>
+   </HBox>
+   
    <!-- Status Bar -->
    <HBox alignment="CENTER" styleClass="status-bar" spacing="20">
       <children>

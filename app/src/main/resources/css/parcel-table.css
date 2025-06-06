@@ -179,6 +179,37 @@
     -fx-border-color: #166534;
 }
 
+/* Pagination controls */
+.pagination-controls {
+    -fx-background-color: white;
+    -fx-padding: 10;
+    -fx-spacing: 10;
+    -fx-alignment: center;
+}
+
+.pagination-controls .button {
+    -fx-min-width: 80px;
+    -fx-background-color: #f3f4f6;
+    -fx-text-fill: #374151;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1px;
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+}
+
+.pagination-controls .button:hover {
+    -fx-background-color: #e5e7eb;
+}
+
+.pagination-controls .button:disabled {
+    -fx-opacity: 0.5;
+}
+
+.pagination-controls .page-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #374151;
+}
+
 /* Status bar */
 .status-bar {
     -fx-background-color: white;

@@ -41,11 +41,18 @@ public class ParcelController implements Initializable {
     @FXML private TableColumn<ParcelData, Void> actionsColumn;
     @FXML private Label statusLabel;
     @FXML private Label countLabel;
+    @FXML private Button nextButton;
+    @FXML private Button prevButton;
+    @FXML private Label pageLabel;
     
-    private ObservableList<ParcelData> parcelList;
+    private ObservableList<ParcelData> allParcelList; // Store all parcels
+    private ObservableList<ParcelData> parcelList;    // Store current page parcels
     private FilteredList<ParcelData> filteredList;
     private Admin admin;
-    private static final String XML_FILE_PATH = "src/main/resources/data/Parcel.xml"; // Hardcoded path for simplicity, can be parameterized later
+    private static final String XML_FILE_PATH = "src/main/resources/data/Parcel.xml";
+    private static final int ITEMS_PER_PAGE = 15;
+    private int currentPage = 0;
+    private int totalPages = 0;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -56,6 +63,7 @@ public class ParcelController implements Initializable {
     }
     
     private void setupTable() {
+        allParcelList = FXCollections.observableArrayList();
         parcelList = FXCollections.observableArrayList();
         filteredList = new FilteredList<>(parcelList, p -> true);
         parcelTable.setItems(filteredList);
@@ -304,6 +312,10 @@ public class ParcelController implements Initializable {
             });
             updateCountLabel();
         });
+        
+        // Pagination buttons
+        nextButton.setOnAction(e -> goToNextPage());
+        prevButton.setOnAction(e -> goToPrevPage());
     }
     
     private void loadDataFromXML() {
@@ -318,14 +330,44 @@ public class ParcelController implements Initializable {
     }
     
     private void refreshTableData() {
-        parcelList.clear();
+        allParcelList.clear();
         for (Parcel parcel : admin.getAllParcels().getAll().values()) {
             // Only show non-deleted parcels
             if (parcel.getParcelStatus() != ParcelStatus.DELETED) {
-                parcelList.add(new ParcelData(parcel));
+                allParcelList.add(new ParcelData(parcel));
             }
         }
+        updatePagination();
         updateCountLabel();
+    }
+    
+    private void updatePagination() {
+        totalPages = (int) Math.ceil((double) allParcelList.size() / ITEMS_PER_PAGE);
+        currentPage = Math.min(currentPage, totalPages - 1); // Ensure current page is within bounds
+        
+        // Update displayed parcels based on current page
+        int fromIndex = currentPage * ITEMS_PER_PAGE;
+        int toIndex = Math.min(fromIndex + ITEMS_PER_PAGE, allParcelList.size());
+        parcelList.setAll(allParcelList.subList(fromIndex, toIndex));
+        
+        // Update pagination controls
+        prevButton.setDisable(currentPage == 0);
+        nextButton.setDisable(currentPage == totalPages - 1 || totalPages == 0);
+        pageLabel.setText("Page " + (currentPage + 1) + " of " + totalPages);
+    }
+    
+    private void goToNextPage() {
+        if (currentPage < totalPages - 1) {
+            currentPage++;
+            updatePagination();
+        }
+    }
+    
+    private void goToPrevPage() {
+        if (currentPage > 0) {
+            currentPage--;
+            updatePagination();
+        }
     }
     
     private int getNextAvailableId() {
@@ -407,7 +449,8 @@ public class ParcelController implements Initializable {
         Optional<Parcel> result = dialog.showAndWait();
         result.ifPresent(parcel -> {
             admin.addParcel(parcel);
-            parcelList.add(new ParcelData(parcel));
+            allParcelList.add(new ParcelData(parcel));
+            refreshTableData(); // Refresh to show new parcel
             saveDataToXML();
             updateCountLabel();
             updateStatusLabel("Parcel added successfully");
@@ -503,7 +546,7 @@ public class ParcelController implements Initializable {
         Optional<Boolean> result = dialog.showAndWait();
         if (result.isPresent() && result.get()) {
             // Refresh the table to show updated values
-            parcelTable.refresh();
+            refreshTableData();
             saveDataToXML();
             updateStatusLabel("Parcel updated successfully");
         }
