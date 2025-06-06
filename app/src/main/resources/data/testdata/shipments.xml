@@ -9,8 +9,8 @@
     <receiverName>Budi</receiverName>
     <receiverPhone>08999887766</receiverPhone>
     <dateCreation>2025-06-04T17:26:02.680427448</dateCreation>
-    <dateUpdate>2025-06-04T17:26:02.694937620</dateUpdate>
-    <courierId>3</courierId>
+    <dateUpdate>2025-06-06T17:30:18.043139227</dateUpdate>
+    <courierId>0</courierId>
     <parcels>
         <Parcel>
             <id>1</id>
@@ -57,7 +57,7 @@
     <receiverName>Budi</receiverName>
     <receiverPhone>08999887766</receiverPhone>
     <dateCreation>2025-06-04T17:26:02.680713633</dateCreation>
-    <dateUpdate>2025-06-04T17:26:02.694963845</dateUpdate>
+    <dateUpdate>2025-06-06T17:30:18.043638306</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -84,7 +84,7 @@
     <receiverName>Budi</receiverName>
     <receiverPhone>08999887766</receiverPhone>
     <dateCreation>2025-06-04T17:26:02.680713633</dateCreation>
-    <dateUpdate>2025-06-04T17:26:02.694963845</dateUpdate>
+    <dateUpdate>2025-06-06T17:30:18.043890688</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -111,7 +111,7 @@
     <receiverName>Andi</receiverName>
     <receiverPhone>08777666555</receiverPhone>
     <dateCreation>2025-06-05T08:15:30.123456789</dateCreation>
-    <dateUpdate>2025-06-05T14:30:45.987654321</dateUpdate>
+    <dateUpdate>2025-06-06T17:30:18.044150703</dateUpdate>
     <courierId>1</courierId>
     <parcels>
         <Parcel>
@@ -150,7 +150,7 @@
     <receiverName>Maya</receiverName>
     <receiverPhone>08666555444</receiverPhone>
     <dateCreation>2025-06-05T10:20:15.456789012</dateCreation>
-    <dateUpdate>2025-06-05T16:45:20.345678901</dateUpdate>
+    <dateUpdate>2025-06-06T17:30:18.044589114</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -178,6 +178,8 @@
         </ShipmentLog>
     </logs>
     <shipmentType>INTERNATIONAL</shipmentType>
+    <taxCode>5555</taxCode>
+    <filepath>5555</filepath>
 </Shipment>
 <Shipment>
     <id>6</id>
@@ -189,8 +191,8 @@
     <receiverName>Fandi</receiverName>
     <receiverPhone>08555444333</receiverPhone>
     <dateCreation>2025-06-05T13:45:00.789012345</dateCreation>
-    <dateUpdate>2025-06-05T13:45:00.789012345</dateUpdate>
-    <courierId>0</courierId>
+    <dateUpdate>2025-06-06T17:30:18.044882223</dateUpdate>
+    <courierId>1</courierId>
     <parcels>
         <Parcel>
             <id>9</id>
@@ -210,7 +212,7 @@
     <receiverName>Lila</receiverName>
     <receiverPhone>08444333222</receiverPhone>
     <dateCreation>2025-06-04T09:30:45.234567890</dateCreation>
-    <dateUpdate>2025-06-05T18:20:30.567890123</dateUpdate>
+    <dateUpdate>2025-06-06T17:30:18.045142923</dateUpdate>
     <courierId>2</courierId>
     <parcels>
         <Parcel>
@@ -258,7 +260,7 @@
     <receiverName>Reza</receiverName>
     <receiverPhone>08333222111</receiverPhone>
     <dateCreation>2025-06-05T15:10:30.678901234</dateCreation>
-    <dateUpdate>2025-06-05T17:25:45.789012345</dateUpdate>
+    <dateUpdate>2025-06-06T17:30:18.045514709</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -274,6 +276,8 @@
         </ShipmentLog>
     </logs>
     <shipmentType>INTERNATIONAL</shipmentType>
+    <taxCode>6666</taxCode>
+    <filepath>6666</filepath>
 </Shipment>
 <Shipment>
     <id>9</id>
@@ -285,8 +289,8 @@
     <receiverName>Doni</receiverName>
     <receiverPhone>08222111000</receiverPhone>
     <dateCreation>2025-06-04T16:45:20.890123456</dateCreation>
-    <dateUpdate>2025-06-05T11:30:15.901234567</dateUpdate>
-    <courierId>4</courierId>
+    <dateUpdate>2025-06-06T17:30:18.045824128</dateUpdate>
+    <courierId>0</courierId>
     <parcels>
         <Parcel>
             <id>13</id>
@@ -333,7 +337,7 @@
     <receiverName>Sinta</receiverName>
     <receiverPhone>08111000999</receiverPhone>
     <dateCreation>2025-06-05T12:20:40.012345678</dateCreation>
-    <dateUpdate>2025-06-05T19:35:25.123456789</dateUpdate>
+    <dateUpdate>2025-06-06T17:30:18.046348751</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -366,8 +370,8 @@
     <receiverName>Nita</receiverName>
     <receiverPhone>08000999888</receiverPhone>
     <dateCreation>2025-06-03T14:30:25.234567890</dateCreation>
-    <dateUpdate>2025-06-05T20:15:40.345678901</dateUpdate>
-    <courierId>5</courierId>
+    <dateUpdate>2025-06-06T17:30:18.046786390</dateUpdate>
+    <courierId>0</courierId>
     <parcels>
         <Parcel>
             <id>18</id>
@@ -403,6 +407,8 @@
         </ShipmentLog>
     </logs>
     <shipmentType>INTERNATIONAL</shipmentType>
+    <taxCode>7777</taxCode>
+    <filepath>7777</filepath>
 </Shipment>
 <Shipment>
     <id>12</id>
@@ -414,7 +420,7 @@
     <receiverName>Vera</receiverName>
     <receiverPhone>07999888777</receiverPhone>
     <dateCreation>2025-06-05T16:50:35.456789012</dateCreation>
-    <dateUpdate>2025-06-05T18:40:20.567890123</dateUpdate>
+    <dateUpdate>2025-06-06T17:30:18.047253524</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -441,7 +447,7 @@
     <receiverName>Agung</receiverName>
     <receiverPhone>07888777666</receiverPhone>
     <dateCreation>2025-06-04T11:25:50.678901234</dateCreation>
-    <dateUpdate>2025-06-05T13:10:35.789012345</dateUpdate>
+    <dateUpdate>2025-06-06T17:30:18.047578567</dateUpdate>
     <courierId>1</courierId>
     <parcels>
         <Parcel>
@@ -486,8 +492,8 @@
     <receiverName>Putri</receiverName>
     <receiverPhone>07777666555</receiverPhone>
     <dateCreation>2025-06-05T20:15:45.890123456</dateCreation>
-    <dateUpdate>2025-06-05T20:15:45.890123456</dateUpdate>
-    <courierId>0</courierId>
+    <dateUpdate>2025-06-06T17:30:18.047967814</dateUpdate>
+    <courierId>1</courierId>
     <parcels>
         <Parcel>
             <id>24</id>
@@ -496,6 +502,8 @@
     <logs>
     </logs>
     <shipmentType>INTERNATIONAL</shipmentType>
+    <taxCode>11111</taxCode>
+    <filepath>11111</filepath>
 </Shipment>
 <Shipment>
     <id>15</id>
@@ -507,8 +515,8 @@
     <receiverName>Dewi</receiverName>
     <receiverPhone>07666555444</receiverPhone>
     <dateCreation>2025-06-03T08:30:20.012345678</dateCreation>
-    <dateUpdate>2025-06-04T19:45:35.123456789</dateUpdate>
-    <courierId>3</courierId>
+    <dateUpdate>2025-06-06T17:30:18.048236011</dateUpdate>
+    <courierId>0</courierId>
     <parcels>
         <Parcel>
             <id>25</id>
@@ -555,7 +563,7 @@
     <receiverName>Indah</receiverName>
     <receiverPhone>07555444333</receiverPhone>
     <dateCreation>2025-06-05T14:40:25.234567890</dateCreation>
-    <dateUpdate>2025-06-05T17:55:40.345678901</dateUpdate>
+    <dateUpdate>2025-06-06T17:30:18.048945141</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -589,6 +597,8 @@
         </ShipmentLog>
     </logs>
     <shipmentType>INTERNATIONAL</shipmentType>
+    <taxCode>111</taxCode>
+    <filepath>111</filepath>
 </Shipment>
 <Shipment>
     <id>17</id>
@@ -600,7 +610,7 @@
     <receiverName>Karin</receiverName>
     <receiverPhone>07444333222</receiverPhone>
     <dateCreation>2025-06-05T17:30:55.456789012</dateCreation>
-    <dateUpdate>2025-06-05T19:20:10.567890123</dateUpdate>
+    <dateUpdate>2025-06-06T17:30:18.049857014</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -627,7 +637,7 @@
     <receiverName>Joko</receiverName>
     <receiverPhone>07333222111</receiverPhone>
     <dateCreation>2025-06-04T13:15:40.678901234</dateCreation>
-    <dateUpdate>2025-06-05T15:50:25.789012345</dateUpdate>
+    <dateUpdate>2025-06-06T17:30:18.050581266</dateUpdate>
     <courierId>2</courierId>
     <parcels>
         <Parcel>
@@ -669,8 +679,8 @@
     <receiverName>Lani</receiverName>
     <receiverPhone>07222111000</receiverPhone>
     <dateCreation>2025-06-02T16:45:30.890123456</dateCreation>
-    <dateUpdate>2025-06-05T21:30:45.901234567</dateUpdate>
-    <courierId>4</courierId>
+    <dateUpdate>2025-06-06T17:30:18.052151109</dateUpdate>
+    <courierId>0</courierId>
     <parcels>
         <Parcel>
             <id>35</id>
@@ -709,6 +719,8 @@
         </ShipmentLog>
     </logs>
     <shipmentType>INTERNATIONAL</shipmentType>
+    <taxCode>22222</taxCode>
+    <filepath>22222</filepath>
 </Shipment>
 <Shipment>
     <id>20</id>
@@ -720,7 +732,7 @@
     <receiverName>Nina</receiverName>
     <receiverPhone>07111000999</receiverPhone>
     <dateCreation>2025-06-05T18:25:15.012345678</dateCreation>
-    <dateUpdate>2025-06-05T20:40:30.123456789</dateUpdate>
+    <dateUpdate>2025-06-06T17:30:18.052979606</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -753,7 +765,7 @@
     <receiverName>Pia</receiverName>
     <receiverPhone>07000999888</receiverPhone>
     <dateCreation>2025-06-05T19:35:50.234567890</dateCreation>
-    <dateUpdate>2025-06-05T21:20:05.345678901</dateUpdate>
+    <dateUpdate>2025-06-06T17:30:18.053505559</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -772,6 +784,8 @@
         </ShipmentLog>
     </logs>
     <shipmentType>INTERNATIONAL</shipmentType>
+    <taxCode>3333</taxCode>
+    <filepath>3333</filepath>
 </Shipment>
 <Shipment>
     <id>22</id>
@@ -783,8 +797,8 @@
     <receiverName>Rian</receiverName>
     <receiverPhone>06999888777</receiverPhone>
     <dateCreation>2025-06-04T12:50:35.456789012</dateCreation>
-    <dateUpdate>2025-06-05T16:15:20.567890123</dateUpdate>
-    <courierId>5</courierId>
+    <dateUpdate>2025-06-06T17:30:18.053943719</dateUpdate>
+    <courierId>0</courierId>
     <parcels>
         <Parcel>
             <id>41</id>
@@ -831,7 +845,7 @@
     <receiverName>Tono</receiverName>
     <receiverPhone>06888777666</receiverPhone>
     <dateCreation>2025-06-03T15:40:20.678901234</dateCreation>
-    <dateUpdate>2025-06-05T22:25:35.789012345</dateUpdate>
+    <dateUpdate>2025-06-06T17:30:18.054458928</dateUpdate>
     <courierId>1</courierId>
     <parcels>
         <Parcel>

@@ -2,6 +2,7 @@ package com.labpro.Adapter;
 import com.labpro.Logistic.*;
 import com.labpro.Courier.*;
 import com.labpro.Logistic.enums.*;
+import com.labpro.Logistic.enums.ShipmentType;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -154,7 +155,7 @@ public class AdapterToXMLShipment {
         String receiverPhone = xml.replaceAll(".*<receiverPhone>(.*?)</receiverPhone>.*", "$1");
         String dateCreation = xml.replaceAll(".*<dateCreation>(.*?)</dateCreation>.*", "$1");
         String dateUpdate = xml.replaceAll(".*<dateUpdate>(.*?)</dateUpdate>.*", "$1");
-
+        String courierId = xml.replaceAll(".*<courierId>(\\d+)</courierId>.*", "$1");
         switch (type) {
             case "DOMESTIC":
                 DomesticShipment shipment = new DomesticShipment(
@@ -165,13 +166,14 @@ public class AdapterToXMLShipment {
                     senderName, senderPhone, receiverName, receiverPhone,
                     null, null, null
                 );
-                
+
                 System.out.println("DEBUG: Shipment ID after creation: " + shipment.getId()); // Tambahkan ini
                 return shipment;
             case "INTERNATIONAL":
                 String taxCode = xml.replaceAll(".*<taxCode>(.*?)</taxCode>.*", "$1");
                 String filepath = xml.replaceAll(".*<filepath>(.*?)</filepath>.*", "$1");
-                return new InternationalShipment(
+
+                InternationalShipment internationalShipment = new InternationalShipment(
                         id, resiNumber, destination,
                         ShipmentStatus.valueOf(status),
                         LocalDateTime.parse(dateCreation),
@@ -179,6 +181,9 @@ public class AdapterToXMLShipment {
                         senderName, senderPhone, receiverName, receiverPhone,
                         null, null, null, taxCode, filepath
                 );
+
+                System.out.println("DEBUG: Shipment ID after creation: " + internationalShipment.getId()); // Tambahkan ini
+                return internationalShipment;
             default:
                 throw new IllegalArgumentException("Unknown shipment type: " + type);
         }
@@ -209,13 +214,22 @@ public class AdapterToXMLShipment {
         // Set courier
         Admin admin = Admin.getInstance();
         GenericRepository<Courier> courierRepo = admin.getAllCouriers();
+        System.out.println("DEBUG: Looking for courier ID: " + courierId + " for shipment ID: " + shipment.getId());
         if (courierRepo != null) {
+            System.out.println("DEBUG: Available courier IDs: " + 
+                courierRepo.getAll().values().stream()
+                    .map(c -> c.getId())
+                    .collect(java.util.stream.Collectors.toList()));
+            
             for (Courier courier : courierRepo.getAll().values()) {
                 if (courier.getId() == courierId) {
                     shipment.setCourier(courier);
+                    System.out.println("Set courier ID: " + courierId + " for shipment");
                     break;
                 }
             }
+        } else {
+            System.out.println("DEBUG: Courier repository is null");
         }
 
         // Add parcels

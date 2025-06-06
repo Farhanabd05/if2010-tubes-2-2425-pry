@@ -1,6 +1,7 @@
 package com.labpro.Controller;
 
 import com.labpro.Admin.Admin;
+import com.labpro.Courier.Courier;
 import com.labpro.DataLoaderSaver.DataLoader;
 import com.labpro.DataLoaderSaver.DataSaver;
 import com.labpro.Logistic.DomesticShipment;
@@ -28,6 +29,8 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+
 import com.labpro.Logistic.enums.ParcelStatus;
 import java.util.stream.Collectors;
 
@@ -48,6 +51,7 @@ public class ShipmentController extends Application {
     // Pagination control untuk tabel
     private Pagination pagination;
     private List<Shipment> searchResults = null;
+    private TableColumn<Shipment, Void> colAssignCourier; // <<< Tambahan
 
     // Add this field to store the main view
     private VBox mainView;
@@ -1319,6 +1323,54 @@ private Node createPage(int pageIndex) {
                 return new javafx.beans.property.SimpleStringProperty("Belum Ditugaskan");
             }
         });
+
+        // Kolom Assign Courier
+        TableColumn<Shipment, Void> colAssignCourier = new TableColumn<>("Assign Courier");
+        
+        Callback<TableColumn<Shipment, Void>, TableCell<Shipment, Void>> cellFactory = 
+            new Callback<>() {
+                @Override
+                public TableCell<Shipment, Void> call(final TableColumn<Shipment, Void> param) {
+                    return new TableCell<>() {
+                        private final Button btnAssign = new Button("Assign Courier");
+
+                        {
+                            // style (opsional) agar tombol terlihat konsisten:
+                            btnAssign.getStyleClass().add("btn-assign"); 
+                            btnAssign.setOnAction(event -> {
+                                Shipment data = getTableView().getItems().get(getIndex());
+                                // Panggil method assignCourierToShipment dari controller
+                                try {
+                                    assignCourierToShipment(data);
+                                } catch (IllegalArgumentException ex) {
+                                    // Contoh: show alert sederhana kalau status bukan MENUNGGU_KONFIRMASI
+                                    System.err.println(ex.getMessage());
+                                }
+                            });
+                        }
+
+                        @Override
+                        protected void updateItem(Void item, boolean empty) {
+                            super.updateItem(item, empty);
+                            if (empty) {
+                                setGraphic(null);
+                            } else {
+                                Shipment current = getTableView().getItems().get(getIndex());
+                                // Tampilkan tombol HANYA jika status = MENUNGGU_KONFIRMASI
+                                if (current.getShipmentStatus() == ShipmentStatus.MENUNGGU_KONFIRMASI) {
+                                    setGraphic(btnAssign);
+                                } else {
+                                    setGraphic(null);
+                                }
+                            }
+                        }
+                    };
+                }
+        };
+
+        // Pasang factory ke kolom colAssignCourier
+        colAssignCourier.setCellFactory(cellFactory);
+        colAssignCourier.setPrefWidth(120);
         // Kolom DateCreation
         TableColumn<Shipment, LocalDateTime> colDateCreation = new TableColumn<>("Tanggal Buat");
         colDateCreation.setCellValueFactory(new PropertyValueFactory<>("dateCreation"));
@@ -1436,6 +1488,7 @@ private Node createPage(int pageIndex) {
         table.getColumns().clear();
         table.getColumns().addAll(
             colId, colResi, colDestination, colType, colStatus, colCourierName,
+            colAssignCourier,
             colDateCreation, colDateUpdate,
             colSenderName, colSenderPhone, colReceiverName, colReceiverPhone,
             colDelete,
@@ -1464,4 +1517,62 @@ private Node createPage(int pageIndex) {
         // Panggil ulang pageFactory agar halaman saat ini ter-refresh
         pagination.setPageFactory(this::createPage);
     }
+        /**
+     *  Meng-assign courier ke shipment tertentu, hanya jika status-nya MENUNGGU_KONFIRMASI.
+     *  Sesuai spesifikasi: status awal MENUNGGU_KONFIRMASI (waiting for courier) :contentReference[oaicite:1]{index=1}.
+     */
+    public void assignCourierToShipment(Shipment shipment) {
+        assert shipment != null : "Shipment tidak boleh null";
+
+        // 1. Pastikan status memang MENUNGGU_KONFIRMASI
+        if (shipment.getShipmentStatus() != ShipmentStatus.MENUNGGU_KONFIRMASI) {
+            throw new IllegalArgumentException(
+                "Hanya shipment dengan status MENUNGGU_KONFIRMASI yang boleh di-assign courier."
+            );
+        }
+
+        // 2. Ambil daftar semua courier yang tersedia dari Admin singleton
+        List<Courier> allCouriers = new ArrayList<>(Admin.getInstance().getAllCouriers().getAll().values());
+        if (allCouriers.isEmpty()) {
+            // Kalau tidak ada courier tersimpan, batalkan
+            System.err.println("Tidak ada data courier yang bisa di-assign.");
+            return;
+        }
+
+        // 3. Buat list nama courier dan map untuk memetakan nama ke object courier
+        List<String> courierNames = new ArrayList<>();
+        Map<String, Courier> nameToCourierMap = new HashMap<>();
+        
+        for (Courier courier : allCouriers) {
+            String name = courier.getName();
+            courierNames.add(name);
+            nameToCourierMap.put(name, courier);
+        }
+
+        // 4. Tampilkan ChoiceDialog dengan nama courier
+        ChoiceDialog<String> dialog = new ChoiceDialog<>(courierNames.get(0), courierNames);
+        dialog.setTitle("Assign Courier");
+        dialog.setHeaderText("Pilih Courier untuk Shipment: " + shipment.getId());
+        dialog.setContentText("Courier:");
+
+        Optional<String> result = dialog.showAndWait();
+        if (result.isPresent()) {
+            String selectedCourierName = result.get();
+            Courier selectedCourier = nameToCourierMap.get(selectedCourierName);
+
+            // 5. Set courier ke shipment
+            shipment.setCourier(selectedCourier);
+
+            // (Opsional) Tidak mengubah status di sini, karena spesifikasi menyatakan:
+            // "status MENUNGGU_KONFIRMASI – menunggu konfirmasi dari kurir (default)"
+            // Courier akan mengonfirmasi dari sisi Kurir (boleh ditangani di KurirController).
+            // Jika ingin langsung ubah status ke DIPROSES, uncomment baris berikut:
+            // shipment.setStatus(ShipmentStatus.DIPROSES);
+
+            // 6. Refresh tampilan tabel agar perubahan courier muncul
+            refreshTable();
+        }
+        // Jika pengguna membatalkan dialog, tidak terjadi apa-apa
+    }
+
 }
