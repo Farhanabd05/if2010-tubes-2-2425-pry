@@ -40,7 +40,7 @@ public class AdminLoginPage extends Application {
                 // showAlert(Alert.AlertType.INFORMATION, "Login Sukses", "Anda berhasil login sebagai Admin."); 
                 // TODO: panggil AdminDashboard.show(); (belum diimplementasi)
                 try {
-                    new ShipmentController().start(new Stage());
+                    new MainController().start(new Stage());
                     primaryStage.close(); // Tutup AdminLoginPage setelah berhasil membuka ShipmentController
                 } catch (Exception ex) {
                     ex.printStackTrace();

@@ -49,24 +49,49 @@ public class ShipmentController extends Application {
     private Pagination pagination;
     private List<Shipment> searchResults = null;
 
+    // Add this field to store the main view
+    private VBox mainView;
+
+    // Add this method to get the view for MainController
+    public VBox getView() {
+        if (mainView == null) {
+            createView();
+        }
+        return mainView;
+    }
+
+    // Refactor the existing start method to use createView
     @Override
     public void start(Stage primaryStage) {
         primaryStage.setTitle("Daftar Pengiriman (Shipment) - Tahap 3");
+        
+        if (mainView == null) {
+            createView();
+        }
 
-        // ===== 1. Buat MenuBar =====
-        MenuBar menuBar = new MenuBar();
+        Scene scene = new Scene(mainView, 1000, 600);
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
 
+    // Extract view creation logic to separate method
+    private void createView() {
         // dapetin shipment terakhir dari shipmentRepo untuk mengatur counter menjadi ID yang terakhir
         Shipment latestShipment = Admin.getInstance().getAllShipments().getLastEntity();
         if (latestShipment != null) latestShipment.setCounter(Admin.getInstance().getAllShipments().getLatestId());
+        
         Button btnSettings = new Button("Settings");
-        btnSettings.setOnAction(evt -> openSettingsForm(primaryStage));
-        // =====<— INSERT SELESAI DI SINI —>=====
+        btnSettings.setOnAction(evt -> {
+            // Get the current stage from the button
+            Stage currentStage = (Stage) btnSettings.getScene().getWindow();
+            openSettingsForm(currentStage);
+        });
 
         // ===== Buat TableView (sama seperti tahap sebelumnya) =====
         tableView = new TableView<>();
         tableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         setupShipmentColumns(tableView);
+        
         // Container untuk Search
         HBox searchBox = new HBox(10);
         searchBox.setPadding(new Insets(5, 10, 5, 10));
@@ -95,7 +120,7 @@ public class ShipmentController extends Application {
             lblTypeFilter, cbTypeFilter,
             lblStatusFilter, cbStatusFilter,
             btnSearch
-            );
+        );
 
         // Jika tfSearch dikosongkan, otomatis tampilkan semua Shipment
         tfSearch.textProperty().addListener((obs, oldVal, newVal) -> {
@@ -125,19 +150,26 @@ public class ShipmentController extends Application {
             updatePaginationWithSearchResults(result);
         });
                 
-        // ===== 2. Buat Toolbar dengan tombol “Create Shipment” =====
+        // ===== 2. Buat Toolbar dengan tombol "Create Shipment" =====
         ToolBar toolBar = new ToolBar();
         Button btnCreate = new Button("Create Shipment");
         toolBar.getItems().add(btnCreate);
 
-        btnCreate.setOnAction(evt -> openCreateForm(primaryStage));
+        btnCreate.setOnAction(evt -> {
+            // Get the current stage from the button
+            Stage currentStage = (Stage) btnCreate.getScene().getWindow();
+            openCreateForm(currentStage);
+        });
         
         // Inisialisasi Pagination
         pagination = new Pagination(1, 0);
         pagination.setPageFactory(this::createPage);
 
         // ===== 4. Susun Layout Utama: MenuBar + Settings sejajar di atas =====
-        VBox vbox = new VBox();
+        mainView = new VBox();
+
+        // ===== 1. Buat MenuBar =====
+        MenuBar menuBar = new MenuBar();
 
         // --- Buat HBox untuk menampung menuBar di kiri dan btnSettings di kanan ---
         HBox topContainer = new HBox();
@@ -147,16 +179,11 @@ public class ShipmentController extends Application {
         topContainer.setPadding(new Insets(0, 0, 5, 0)); // opsional: jarak bawah sedikit
 
         // Setelah penambahan pagination:
-        vbox.getChildren().addAll(topContainer, toolBar, searchBox, pagination);
+        mainView.getChildren().addAll(topContainer, toolBar, searchBox, pagination);
         VBox.setMargin(pagination, new Insets(10, 10, 10, 10));
-
 
         // Muat data awal (jika sudah ada di-memory dari Login)
         refreshTable();
-
-        Scene scene = new Scene(vbox, 1000, 600);
-        primaryStage.setScene(scene);
-        primaryStage.show();
     }
 
     private Shipment getSelectedEntity() {
