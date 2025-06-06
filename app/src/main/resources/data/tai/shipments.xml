@@ -1,7 +1,7 @@
 <Shipments>
 <Shipment>
     <id>1</id>
-    <resiNumber>SPX0001</resiNumber>
+    <resiNumber>SPX00001</resiNumber>
     <destination>111</destination>
     <shipmentStatus>TIBA_DI_TUJUAN</shipmentStatus>
     <senderName>Ani</senderName>
@@ -49,7 +49,7 @@
 </Shipment>
 <Shipment>
     <id>2</id>
-    <resiNumber>SPX0002</resiNumber>
+    <resiNumber>SPX00002</resiNumber>
     <destination>Jalan Melati No.1, Jakarta</destination>
     <shipmentStatus>DIPROSES</shipmentStatus>
     <senderName>Ani</senderName>
@@ -73,7 +73,7 @@
 </Shipment>
 <Shipment>
     <id>3</id>
-    <resiNumber>SPX0004</resiNumber>
+    <resiNumber>SPX00003</resiNumber>
     <destination>Jalan Melati No.1, Jakarta1</destination>
     <shipmentStatus>DIPROSES</shipmentStatus>
     <senderName>Ani</senderName>

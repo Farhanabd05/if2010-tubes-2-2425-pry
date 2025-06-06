@@ -1,2 +1,0 @@
-{"id":1,"name":"Agus","gender":"MALE","phoneNumber":"08123456789","photoPath":"/path/to/photo1.jpg","dateOfBirth":"1990-05-17","isDeleted":false}
-{"id":2,"name":"Budi","gender":"FEMALE","phoneNumber":"08987654321","photoPath":"/path/to/photo2.png","dateOfBirth":"1985-12-24","isDeleted":true}

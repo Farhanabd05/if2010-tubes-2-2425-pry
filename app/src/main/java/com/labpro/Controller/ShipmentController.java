@@ -31,6 +31,12 @@ import com.labpro.Logistic.enums.ParcelStatus;
 import java.util.stream.Collectors;
 
 import javafx.util.Callback;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.Button;
+import javafx.scene.layout.HBox;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Tahap 3: Menambahkan fitur Create Shipment dengan form input.
@@ -53,17 +59,79 @@ public class ShipmentController extends Application {
         btnSettings.setOnAction(evt -> openSettingsForm(primaryStage));
         // =====<— INSERT SELESAI DI SINI —>=====
 
+        // ===== Buat TableView (sama seperti tahap sebelumnya) =====
+        tableView = new TableView<>();
+        tableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+
+        // Container untuk Search
+        HBox searchBox = new HBox(10);
+        searchBox.setPadding(new Insets(5, 10, 5, 10));
+
+        Label lblSearch = new Label("Search:");
+        TextField tfSearch = new TextField();
+        tfSearch.setPromptText("ID / Resi / Tujuan");
+
+        Label lblTypeFilter = new Label("Type:");
+        ComboBox<String> cbTypeFilter = new ComboBox<>();
+        cbTypeFilter.getItems().addAll("ALL", "DOMESTIC", "INTERNATIONAL");
+        cbTypeFilter.setValue("ALL");
+        
+        Label lblStatusFilter = new Label("Status:");
+        ComboBox<String> cbStatusFilter = new ComboBox<>();
+        cbStatusFilter.getItems().add("ALL");
+        for (ShipmentStatus st : ShipmentStatus.values()) {
+            cbStatusFilter.getItems().add(st.toString());
+        }
+        cbStatusFilter.setValue("ALL");
+        
+        Button btnSearch = new Button("Search");
+        
+        searchBox.getChildren().addAll(
+            lblSearch, tfSearch,
+            lblTypeFilter, cbTypeFilter,
+            lblStatusFilter, cbStatusFilter,
+            btnSearch
+            );
+
+        // Jika tfSearch dikosongkan, otomatis tampilkan semua Shipment
+        tfSearch.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal.isEmpty()) {
+                ObservableList<Shipment> all = FXCollections.observableArrayList(
+                    Admin.getInstance().getAllShipments().getAll().values()
+                    );
+                tableView.setItems(all);
+            }
+        });
+
+        btnSearch.setOnAction(evt -> {
+            // Ambil nilai filter
+            String query = tfSearch.getText().trim();
+            String typeFilter = cbTypeFilter.getValue();
+            String statusFilter = cbStatusFilter.getValue();
+            
+            // Siapkan criteria Map
+            Map<String, String> criteria = new HashMap<>();
+            criteria.put("query", query.isEmpty() ? "" : query);
+            criteria.put("type", typeFilter);
+            criteria.put("status", statusFilter);
+
+            // Panggil search di repository
+            List<Shipment> result = Admin.getInstance()
+                                        .getAllShipments()
+                                        .search(criteria);
+
+            // Tampilkan hasil ke TableView
+            ObservableList<Shipment> dataList = FXCollections.observableArrayList(result);
+            tableView.setItems(dataList);
+        });
+        
         // ===== 2. Buat Toolbar dengan tombol “Create Shipment” =====
         ToolBar toolBar = new ToolBar();
         Button btnCreate = new Button("Create Shipment");
         toolBar.getItems().add(btnCreate);
 
         btnCreate.setOnAction(evt -> openCreateForm(primaryStage));
-
-        // ===== 3. Buat TableView (sama seperti tahap sebelumnya) =====
-        tableView = new TableView<>();
-        tableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
-
+        
         // Kolom ID
         TableColumn<Shipment, Integer> colId = new TableColumn<>("ID");
         colId.setCellValueFactory(new PropertyValueFactory<>("id"));
@@ -214,7 +282,7 @@ public class ShipmentController extends Application {
         topContainer.setPadding(new Insets(0, 0, 5, 0)); // opsional: jarak bawah sedikit
 
         // --- Tambahkan ke vbox: topContainer, lalu toolBar dan tableView seperti biasa ---
-        vbox.getChildren().addAll(topContainer, toolBar, tableView);
+         vbox.getChildren().addAll(topContainer, toolBar, searchBox, tableView);
         VBox.setMargin(tableView, new Insets(10, 10, 10, 10));
 
 
