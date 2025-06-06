@@ -58,6 +58,20 @@ public class InternationalShipment extends Shipment{
                 "\n" + BOLD + CYAN + '}' + RESET;
     } 
 
+    public void updateShipment(InternationalShipment shipment) {
+        this.setDestination(shipment.getDestination());
+        this.setShipmentStatus(shipment.getShipmentStatus());
+        this.setSenderName(shipment.getSenderName());
+        this.setSenderPhone(shipment.getSenderPhone());
+        this.setReceiverName(shipment.getReceiverName());
+        this.setReceiverPhone(shipment.getReceiverPhone());
+        this.setParcels(shipment.getParcels());
+        this.setLogs(shipment.getLogs());
+        this.setDateUpdate(LocalDateTime.now());
+        this.setTaxCode(shipment.getTaxCode());
+        this.setFilepath(shipment.getFilepath());
+    }
+
     // main
     public static void main(String[] args) {
         Courier kurir = new Courier("FastCourier", Gender.MALE, "1234567890", "path/to/photo", LocalDate.of(2023, 10, 25));

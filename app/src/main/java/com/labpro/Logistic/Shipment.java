@@ -122,7 +122,10 @@ public class Shipment {
     public void setShipmentStatus(ShipmentStatus s) {
         if (s == null) throw new IllegalArgumentException("Shipment status cannot be null");
         ShipmentStatus old = this.shipmentStatus;
-        if (old == s) throw new IllegalArgumentException("Shipment status is already " + shipmentStatus);
+        if (old == s) {
+            System.out.println("Shipment status is already " + shipmentStatus);
+            return; // jika status sudah sama, tidak perlu diupdate
+        }
         this.shipmentStatus = s;
         if (old != null) { // jika shipment status belum di set
             this.date_update = LocalDateTime.now(); 
@@ -296,6 +299,14 @@ public class Shipment {
                 "\n  " + YELLOW + "parcels=" + RESET + MAGENTA + parcels.size() + " items" + RESET +
                 "\n  " + YELLOW + "logs=" + RESET + MAGENTA + logs.size() + " entries" + RESET +
                 "\n" + BOLD + CYAN + '}' + RESET;
+    }
+    public void setLogs(List<ShipmentLog> logs) {
+        if (logs == null) throw new IllegalArgumentException("Logs cannot be null");
+        this.logs = logs;
+    }
+    public void setParcels(List<Parcel> parcels) {
+        if (parcels == null) throw new IllegalArgumentException("Parcels cannot be null");
+        this.parcels = parcels;
     }
 
     // buat testing

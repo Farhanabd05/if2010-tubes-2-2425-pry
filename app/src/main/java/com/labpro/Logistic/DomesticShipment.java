@@ -48,4 +48,16 @@ public class DomesticShipment extends Shipment {
         shipment.markAsDelivered();
         System.out.println(shipment);
     }
+
+    public void updateShipment(DomesticShipment shipment) {
+        this.setDestination(shipment.getDestination());
+        this.setShipmentStatus(shipment.getShipmentStatus());
+        this.setSenderName(shipment.getSenderName());
+        this.setSenderPhone(shipment.getSenderPhone());
+        this.setReceiverName(shipment.getReceiverName());
+        this.setReceiverPhone(shipment.getReceiverPhone());
+        this.setParcels(shipment.getParcels());
+        this.setLogs(shipment.getLogs());
+        this.setDateUpdate(LocalDateTime.now());
+    }
 }

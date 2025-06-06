@@ -27,6 +27,10 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import com.labpro.Logistic.enums.ParcelStatus;
+import java.util.stream.Collectors;
+
+import javafx.util.Callback;
 
 /**
  * Tahap 3: Menambahkan fitur Create Shipment dengan form input.
@@ -104,16 +108,89 @@ public class ShipmentController extends Application {
         TableColumn<Shipment, String> colReceiverPhone = new TableColumn<>("Telp Penerima");
         colReceiverPhone.setCellValueFactory(new PropertyValueFactory<>("receiverPhone"));
 
-        // Tambahkan semua kolom
+        // =====<— INSERT MULAI DI SINI: Kolom Delete —>=====
+        // Definisikan kolom aksi “Delete”
+        TableColumn<Shipment, Void> colDelete = new TableColumn<>("Aksi");
+        colDelete.setCellFactory(new Callback<TableColumn<Shipment, Void>, TableCell<Shipment, Void>>() {
+            @Override
+            public TableCell<Shipment, Void> call(final TableColumn<Shipment, Void> param) {
+                return new TableCell<Shipment, Void>() {
+                    private final Button btnDel = new Button("Delete");
+
+                    {
+                        btnDel.setOnAction(evt -> {
+                            Shipment s = getTableView().getItems().get(getIndex());
+                            // Konfirmasi sebelum menghapus
+                            Alert conf = new Alert(Alert.AlertType.CONFIRMATION);
+                            conf.setTitle("Konfirmasi Hapus");
+                            conf.setHeaderText(null);
+                            conf.setContentText("Yakin ingin menghapus Shipment ID: " + s.getId() + " ?");
+                            conf.showAndWait().ifPresent(response -> {
+                                if (response == ButtonType.OK) {
+                                    Admin.getInstance().removeShipment(s.getId());
+                                    refreshTable();
+                                }
+                            });
+                        });
+                        btnDel.setStyle("-fx-background-color: #e74c3c; -fx-text-fill: white;"); // opsional styling merah
+                    }
+
+                    @Override
+                    protected void updateItem(Void item, boolean empty) {
+                        super.updateItem(item, empty);
+                        if (empty) {
+                            setGraphic(null);
+                        } else {
+                            setGraphic(btnDel);
+                        }
+                    }
+                };
+            }
+        });
+        colDelete.setPrefWidth(80);
+        // =====<— INSERT SELESAI DI SINI —>=====
+        TableColumn<Shipment, Void> colEdit = new TableColumn<>("Edit");
+        colEdit.setCellFactory(new Callback<TableColumn<Shipment, Void>, TableCell<Shipment, Void>>() {
+            @Override
+            public TableCell<Shipment, Void> call(final TableColumn<Shipment, Void> param) {
+                return new TableCell<Shipment, Void>() {
+                    private final Button btnEdit = new Button("Edit");
+
+                    {
+                        btnEdit.setOnAction(evt -> {
+                            Shipment s = getTableView().getItems().get(getIndex());
+                            openEditForm(s);
+                        });
+                        btnEdit.setStyle("-fx-background-color: #f1c40f; -fx-text-fill: black;"); // styling opsional
+                    }
+
+                    @Override
+                    protected void updateItem(Void item, boolean empty) {
+                        super.updateItem(item, empty);
+                        if (empty) {
+                            setGraphic(null);
+                        } else {
+                            setGraphic(btnEdit);
+                        }
+                    }
+                };
+            }
+        });
+        colEdit.setPrefWidth(80);
+
+        // Tambahkan semua kolom termasuk “Delete” di akhir
         tableView.getColumns().addAll(
-                colId, colResi, colDestination, colType, colStatus,
-                colDateCreation, colDateUpdate,
-                colSenderName, colSenderPhone, colReceiverName, colReceiverPhone
+            colId, colResi, colDestination, colType, colStatus,
+            colDateCreation, colDateUpdate,
+            colSenderName, colSenderPhone, colReceiverName, colReceiverPhone,
+            colDelete,
+            colEdit   // <— kolom Delete ditambahkan
         );
 
         // Set default sorting berdasarkan kolom ID
         tableView.getSortOrder().add(colId);
         colId.setSortType(TableColumn.SortType.ASCENDING);
+
 
         // row double-click event untuk membuka detail Shipment
         tableView.setRowFactory(tv -> {
@@ -149,7 +226,46 @@ public class ShipmentController extends Application {
         primaryStage.show();
     }
 
+    private Shipment getSelectedEntity() {
+        return tableView.getSelectionModel().getSelectedItem();
+    }
+
+    private void populateInputFromEntity(
+            Shipment s,
+            TextField tfDestination,
+            ComboBox<ShipmentType> cbType,
+            ComboBox<ShipmentStatus> cbStatus,
+            TextField tfSenderName,
+            TextField tfSenderPhone,
+            TextField tfReceiverName,
+            TextField tfReceiverPhone,
+            TextField tfTaxCode,
+            TextField tfFilePath,
+            ListView<Parcel> lvParcels
+    ) {
+        if (s == null) return;
+        tfDestination.setText(s.getDestination());
+        cbType.setValue(s.getShipmentType());
+        cbStatus.setValue(s.getShipmentStatus());
+        tfSenderName.setText(s.getSenderName());
+        tfSenderPhone.setText(s.getSenderPhone());
+        tfReceiverName.setText(s.getReceiverName());
+        tfReceiverPhone.setText(s.getReceiverPhone());
+        lvParcels.getItems().setAll(s.getParcels());
+        if (s instanceof InternationalShipment) {
+            InternationalShipment is = (InternationalShipment) s;
+            tfTaxCode.setText(is.getTaxCode());
+            tfFilePath.setText(is.getFilepath());
+        } else {
+            tfTaxCode.clear();
+            tfFilePath.clear();
+        }
+    }
+
     /**
+     * Membuka jendela form untuk membuat Shipment baru.
+     */
+        /**
      * Membuka jendela form untuk membuat Shipment baru.
      */
     private void openCreateForm(Stage owner) {
@@ -175,44 +291,29 @@ public class ShipmentController extends Application {
         grid.add(lblType, 0, 1);
         grid.add(cbType, 1, 1);
 
-        // Label & ComboBox ShipmentStatus
-        Label lblStatus = new Label("Shipment Status:");
-        ComboBox<ShipmentStatus> cbStatus = new ComboBox<>();
-        cbStatus.getItems().addAll(
-                ShipmentStatus.MENUNGGU_KONFIRMASI,
-                ShipmentStatus.DIPROSES,
-                ShipmentStatus.MENUNGGU_KURIR,
-                ShipmentStatus.DIKIRIM,
-                ShipmentStatus.TIBA_DI_TUJUAN,
-                ShipmentStatus.GAGAL
-        );
-        cbStatus.setValue(ShipmentStatus.MENUNGGU_KONFIRMASI);
-        grid.add(lblStatus, 0, 2);
-        grid.add(cbStatus, 1, 2);
-
         // Label & TextField Sender Name
         Label lblSenderName = new Label("Sender Name:");
         TextField tfSenderName = new TextField();
-        grid.add(lblSenderName, 0, 3);
-        grid.add(tfSenderName, 1, 3);
+        grid.add(lblSenderName, 0, 2);
+        grid.add(tfSenderName, 1, 2);
 
         // Label & TextField Sender Phone
         Label lblSenderPhone = new Label("Sender Phone:");
         TextField tfSenderPhone = new TextField();
-        grid.add(lblSenderPhone, 0, 4);
-        grid.add(tfSenderPhone, 1, 4);
+        grid.add(lblSenderPhone, 0, 3);
+        grid.add(tfSenderPhone, 1, 3);
 
         // Label & TextField Receiver Name
         Label lblReceiverName = new Label("Receiver Name:");
         TextField tfReceiverName = new TextField();
-        grid.add(lblReceiverName, 0, 5);
-        grid.add(tfReceiverName, 1, 5);
+        grid.add(lblReceiverName, 0, 4);
+        grid.add(tfReceiverName, 1, 4);
 
         // Label & TextField Receiver Phone
         Label lblReceiverPhone = new Label("Receiver Phone:");
         TextField tfReceiverPhone = new TextField();
-        grid.add(lblReceiverPhone, 0, 6);
-        grid.add(tfReceiverPhone, 1, 6);
+        grid.add(lblReceiverPhone, 0, 5);
+        grid.add(tfReceiverPhone, 1, 5);
 
         // Declare tax code fields outside the if block using final arrays to allow modification in lambda
         final TextField[] tfTaxCode = {null};
@@ -226,14 +327,14 @@ public class ShipmentController extends Application {
                 if (lblTaxCode[0] == null) {
                     lblTaxCode[0] = new Label("Tax Code:");
                     tfTaxCode[0] = new TextField();
-                    grid.add(lblTaxCode[0], 0, 7);
-                    grid.add(tfTaxCode[0], 1, 7);
+                    grid.add(lblTaxCode[0], 0, 6);
+                    grid.add(tfTaxCode[0], 1, 6);
 
                     lblFilePath[0] = new Label("File Path for Tax Code:");
                     tfFilePath[0] = new TextField();
                     tfFilePath[0].setPromptText("e.g., /path/to/taxcode.txt");
-                    grid.add(lblFilePath[0], 0, 8);
-                    grid.add(tfFilePath[0], 1, 8);
+                    grid.add(lblFilePath[0], 0, 7);
+                    grid.add(tfFilePath[0], 1, 7);
                 }
             } else {
                 if (lblTaxCode[0] != null) {
@@ -245,8 +346,62 @@ public class ShipmentController extends Application {
                 }
             }
         });
+        // =====<— INSERT DI SINI: Two‐ListView untuk Parcels —>=====
+        Label lblAvailable = new Label("Available Parcels:");
+        ListView<Parcel> lvAvailable = new ListView<>();
+        lvAvailable.setPrefSize(200, 150);
+        // Muat semua parcel dari repo ke ListView available
+        lvAvailable.getItems().setAll(
+        Admin.getInstance().getAllParcels()
+            .getAll()
+            .values()
+            .stream()
+            .filter(p -> p.getParcelStatus() == ParcelStatus.UNREGISTERED)
+            .collect(Collectors.toList())
+        );
 
-        // Tombol Save & Cancel, di‐bungkus di HBox agar rata kanan
+
+        Label lblSelected = new Label("Selected Parcels:");
+        ListView<Parcel> lvSelected = new ListView<>();
+        lvSelected.setPrefSize(200, 150);
+
+        // Tombol untuk memindah dari available → selected
+        Button btnAdd = new Button("»");
+        btnAdd.setOnAction(evt -> {
+            Parcel p = lvAvailable.getSelectionModel().getSelectedItem();
+            if (p != null && !lvSelected.getItems().contains(p)) {
+                lvSelected.getItems().add(p);
+                lvAvailable.getItems().remove(p);
+            }
+        });
+
+        // Tombol untuk memindah dari selected → available
+        Button btnRemove = new Button("«");
+        btnRemove.setOnAction(evt -> {
+            Parcel p = lvSelected.getSelectionModel().getSelectedItem();
+            if (p != null) {
+                lvSelected.getItems().remove(p);
+                lvAvailable.getItems().add(p);
+            }
+        });
+
+        // HBox di antara dua ListView untuk tombol Add/Remove
+        VBox vboxButtons = new VBox(5, btnAdd, btnRemove);
+        vboxButtons.setAlignment(Pos.CENTER);
+
+        // Gunakan SplitPane agar tata letak lebih rapi
+        HBox parcelContainer = new HBox(10,
+            new VBox(lblAvailable, lvAvailable),
+            vboxButtons,
+            new VBox(lblSelected, lvSelected)
+        );
+        grid.add(parcelContainer, 0, 8, 2, 1); // letakkan di row 8, spanning 2 kolom
+
+        // Simpan referensi lvSelected ke variabel final agar bisa diakses di btnSave
+        final ListView<Parcel> finalLvSelected = lvSelected;
+        // =====<— INSERT SELESAI DI SINI —>=====
+
+            // Tombol Save & Cancel, di‐bungkus di HBox agar rata kanan
         Button btnSave = new Button("Save");
         Button btnCancel = new Button("Cancel");
         HBox hboxButtons = new HBox(10, btnSave, btnCancel);
@@ -260,12 +415,49 @@ public class ShipmentController extends Application {
         btnSave.setOnAction(evt -> {
             String destination = tfDestination.getText().trim();
             ShipmentType type = cbType.getValue();
-            ShipmentStatus status = cbStatus.getValue();
+            ShipmentStatus status = ShipmentStatus.MENUNGGU_KONFIRMASI; // Set default status
             String senderName = tfSenderName.getText().trim();
             String senderPhone = tfSenderPhone.getText().trim();
             String receiverName = tfReceiverName.getText().trim();
             String receiverPhone = tfReceiverPhone.getText().trim();
+            // Validasi nomor telepon sebelum membuat shipment
+            if (!senderPhone.matches("\\d{10,15}")) {
+                Alert err = new Alert(Alert.AlertType.ERROR);
+                err.setTitle("Validation Error");
+                err.setHeaderText(null);
+                err.setContentText("Nomor telepon pengirim harus berupa angka dengan panjang 10-15 karakter!");
+                err.showAndWait();
+                return;
+            }
             
+            if (!receiverPhone.matches("\\d{10,15}")) {
+                Alert err = new Alert(Alert.AlertType.ERROR);
+                err.setTitle("Validation Error");
+                err.setHeaderText(null);
+                err.setContentText("Nomor telepon penerima harus berupa angka dengan panjang 10-15 karakter!");
+                err.showAndWait();
+                return;
+            }
+            
+            // Validasi nama
+            if (senderName.length() < 3) {
+                Alert err = new Alert(Alert.AlertType.ERROR);
+                err.setTitle("Validation Error");
+                err.setHeaderText(null);
+                err.setContentText("Nama pengirim harus memiliki minimal 3 karakter!");
+                err.showAndWait();
+                return;
+            }
+            
+            if (receiverName.length() < 3) {
+                Alert err = new Alert(Alert.AlertType.ERROR);
+                err.setTitle("Validation Error");
+                err.setHeaderText(null);
+                err.setContentText("Nama penerima harus memiliki minimal 3 karakter!");
+                err.showAndWait();
+                return;
+            }
+    
             if (type == ShipmentType.INTERNATIONAL) {
                 // Use the declared TextField references instead of grid.getChildren().get()
                 if (tfTaxCode[0] != null) {
@@ -308,13 +500,32 @@ public class ShipmentController extends Application {
             }
 
             // Use createShipmentInternal instead:
+               // Buat shipment baru (tanpa parcel terlebih dahulu)
             String taxCode = (tfTaxCode[0] != null) ? tfTaxCode[0].getText().trim() : "";
             String filePath = (tfFilePath[0] != null) ? tfFilePath[0].getText().trim() : "";
-            createShipmentInternal(destination, type, status, senderName, senderPhone, receiverName, receiverPhone, taxCode, filePath);
+            Shipment newShipment;
+            if (type == ShipmentType.INTERNATIONAL) {
+                newShipment = new InternationalShipment(
+                    destination, status, senderName, senderPhone, receiverName, receiverPhone,
+                    new ArrayList<>(), new ArrayList<>(), taxCode, filePath
+                );
+            } else {
+                newShipment = new DomesticShipment(
+                    destination, status, senderName, senderPhone, receiverName, receiverPhone,
+                    new ArrayList<>(), new ArrayList<>()
+                );
+            }
+            Admin.getInstance().addShipment(newShipment);
+
+            // Tambahkan semua parcel yang ada di lvSelected ke newShipment
+            for (Parcel p : finalLvSelected.getItems()) {
+                newShipment.addParcel(p);  // method addParcel akan set status parcel ke REGISTERED :contentReference[oaicite:1]{index=1}
+            }
 
             // Tutup form, lalu refresh tabel utama
             formStage.close();
             refreshTable();
+
         });
 
         Scene formScene = new Scene(grid, 400, 350);
@@ -750,5 +961,292 @@ public class ShipmentController extends Application {
         detailStage.setScene(scene);
         detailStage.initOwner(tableView.getScene().getWindow());
         detailStage.show();
+    }
+        /**
+     * Membuka form Edit untuk Shipment s.
+     * Mirip dengan openCreateForm, tetapi field‐field diisi dulu dari entitas s,
+     * lalu saat Save, cukup update objek s (tanpa menambah baru).
+     */
+    private void openEditForm(Shipment s) {
+        if (s == null) return;
+
+        Stage formStage = new Stage();
+        formStage.setTitle("Edit Shipment - ID: " + s.getId());
+
+        GridPane grid = new GridPane();
+        grid.setPadding(new Insets(15));
+        grid.setHgap(10);
+        grid.setVgap(10);
+
+        // Label & TextField Destination
+        Label lblDestination = new Label("Destination:");
+        TextField tfDestination = new TextField();
+        grid.add(lblDestination, 0, 0);
+        grid.add(tfDestination, 1, 0);
+
+        // Label & ComboBox ShipmentStatus (pindah ke row 1)
+        Label lblStatus = new Label("Shipment Status:");
+        ComboBox<ShipmentStatus> cbStatus = new ComboBox<>();
+        cbStatus.getItems().addAll(
+            ShipmentStatus.MENUNGGU_KONFIRMASI,
+            ShipmentStatus.DIPROSES,
+            ShipmentStatus.MENUNGGU_KURIR,
+            ShipmentStatus.DIKIRIM,
+            ShipmentStatus.TIBA_DI_TUJUAN,
+            ShipmentStatus.GAGAL
+        );
+        grid.add(lblStatus, 0, 1);
+        grid.add(cbStatus, 1, 1);
+
+        // Label & TextField Sender Name (row 2)
+        Label lblSenderName = new Label("Sender Name:");
+        TextField tfSenderName = new TextField();
+        grid.add(lblSenderName, 0, 2);
+        grid.add(tfSenderName, 1, 2);
+
+        // Label & TextField Sender Phone (row 3)
+        Label lblSenderPhone = new Label("Sender Phone:");
+        TextField tfSenderPhone = new TextField();
+        grid.add(lblSenderPhone, 0, 3);
+        grid.add(tfSenderPhone, 1, 3);
+
+        // Label & TextField Receiver Name (row 4)
+        Label lblReceiverName = new Label("Receiver Name:");
+        TextField tfReceiverName = new TextField();
+        grid.add(lblReceiverName, 0, 4);
+        grid.add(tfReceiverName, 1, 4);
+
+        // Label & TextField Receiver Phone (row 5)
+        Label lblReceiverPhone = new Label("Receiver Phone:");
+        TextField tfReceiverPhone = new TextField();
+        grid.add(lblReceiverPhone, 0, 5);
+        grid.add(tfReceiverPhone, 1, 5);
+        Label lblTaxCode = new Label("Tax Code:");
+        TextField tfTaxCode = new TextField();
+
+        Label lblFilePath = new Label("File Path:");
+        TextField tfFilePath = new TextField();
+        tfFilePath.setPromptText("e.g., /path/to/taxcode.txt");
+        
+        // =====<— INSERT SELESAI DI SINI —>=====
+        // Tampilkan field Tax Code dan File Path hanya jika shipment adalah International
+        if (s instanceof InternationalShipment) {
+            grid.add(lblTaxCode, 0, 6);
+            grid.add(tfTaxCode, 1, 6);
+            grid.add(lblFilePath, 0, 7);
+            grid.add(tfFilePath, 1, 7);
+        }
+        // ListView untuk menampilkan daftar Parcel yang terkait dengan Shipment ini
+        // =====<— INSERT DI SINI: Two‐ListView untuk edit parcel —>=====
+        Label lblAvail = new Label("Available Parcels:");
+        ListView<Parcel> lvAvail = new ListView<>();
+        lvAvail.setPrefSize(200, 150);
+        // ambil semua parcel repo, lalu hapus yang sudah ada di shipment
+        lvAvail.getItems().setAll(
+        Admin.getInstance().getAllParcels()
+            .getAll()
+            .values()
+            .stream()
+            .filter(p -> p.getParcelStatus() == ParcelStatus.UNREGISTERED)
+            .collect(Collectors.toList())
+        );
+
+        // lvAvail.getItems().removeAll(s.getParcels());
+
+        Label lblSel = new Label("Selected Parcels:");
+        ListView<Parcel> lvSel = new ListView<>();
+        lvSel.setPrefSize(200, 150);
+        lvSel.getItems().setAll(s.getParcels()); // parcel yang sudah terkait
+
+        Button btnAddP = new Button("»");
+        btnAddP.setOnAction(evt -> {
+            Parcel p = lvAvail.getSelectionModel().getSelectedItem();
+            if (p != null && !lvSel.getItems().contains(p)) {
+                lvSel.getItems().add(p);
+                lvAvail.getItems().remove(p);
+            }
+        });
+
+        Button btnRemoveP = new Button("«");
+        btnRemoveP.setOnAction(evt -> {
+            Parcel p = lvSel.getSelectionModel().getSelectedItem();
+            if (p != null) {
+                lvSel.getItems().remove(p);
+                lvAvail.getItems().add(p);
+            }
+        });
+
+        VBox vboxBtns = new VBox(5, btnAddP, btnRemoveP);
+        vboxBtns.setAlignment(Pos.CENTER);
+
+        HBox parcelBox = new HBox(10,
+            new VBox(lblAvail, lvAvail),
+            vboxBtns,
+            new VBox(lblSel, lvSel)
+        );
+        grid.add(parcelBox, 0, 8, 2, 1); // Ubah dari row 9 ke row 8
+
+        final ListView<Parcel> finalLvSelEdit = lvSel;
+
+
+        // Isi field‐field dari entitas s
+        populateInputFromEntity(s, tfDestination, cbStatus, tfSenderName, tfSenderPhone, tfReceiverName, tfReceiverPhone);
+
+        if (s instanceof InternationalShipment) {
+            InternationalShipment is = (InternationalShipment) s;
+            // Pertama, pastikan field terkait sudah muncul (paksa tampil jika cbType belum men-trigger listener)
+            if (!grid.getChildren().contains(lblTaxCode)) {
+                grid.add(lblTaxCode, 0, 7);
+                grid.add(tfTaxCode, 1, 7);
+                grid.add(lblFilePath, 0, 8);
+                grid.add(tfFilePath, 1, 8);
+            }
+            tfTaxCode.setText(is.getTaxCode());
+            tfFilePath.setText(is.getFilepath());
+        }
+        // Tombol Save & Cancel
+        Button btnSave = new Button("Save");
+        Button btnCancel = new Button("Cancel");
+        HBox hboxButtons = new HBox(10, btnSave, btnCancel);
+        hboxButtons.setAlignment(Pos.CENTER_RIGHT);
+        grid.add(hboxButtons, 1, 9); // Ubah dari row 10 ke row 9
+
+        // EventHandler Cancel
+        btnCancel.setOnAction(evt -> formStage.close());
+    
+        // EventHandler Save: update entitas s dan refreshTable()
+        btnSave.setOnAction(evt -> {
+            s.setDestination(tfDestination.getText().trim());
+            s.setShipmentStatus(cbStatus.getValue());
+            String senderName = tfSenderName.getText().trim();
+            String senderPhone = tfSenderPhone.getText().trim();
+            String receiverName = tfReceiverName.getText().trim();
+            String receiverPhone = tfReceiverPhone.getText().trim();
+            
+            // Validasi nomor telepon
+            if (!senderPhone.matches("\\d{10,15}")) {
+                Alert err = new Alert(Alert.AlertType.ERROR);
+                err.setTitle("Validation Error");
+                err.setHeaderText(null);
+                err.setContentText("Nomor telepon pengirim harus berupa angka dengan panjang 10-15 karakter!");
+                err.showAndWait();
+                return;
+            }
+            
+            if (!receiverPhone.matches("\\d{10,15}")) {
+                Alert err = new Alert(Alert.AlertType.ERROR);
+                err.setTitle("Validation Error");
+                err.setHeaderText(null);
+                err.setContentText("Nomor telepon penerima harus berupa angka dengan panjang 10-15 karakter!");
+                err.showAndWait();
+                return;
+            }
+            
+            // Validasi nama
+            if (senderName.length() < 3) {
+                Alert err = new Alert(Alert.AlertType.ERROR);
+                err.setTitle("Validation Error");
+                err.setHeaderText(null);
+                err.setContentText("Nama pengirim harus memiliki minimal 3 karakter!");
+                err.showAndWait();
+                return;
+            }
+            
+            if (receiverName.length() < 3) {
+                Alert err = new Alert(Alert.AlertType.ERROR);
+                err.setTitle("Validation Error");
+                err.setHeaderText(null);
+                err.setContentText("Nama penerima harus memiliki minimal 3 karakter!");
+                err.showAndWait();
+                return;
+            }
+            
+            s.setSenderName(senderName);
+            s.setSenderPhone(senderPhone);
+            s.setReceiverName(receiverName);
+            s.setReceiverPhone(receiverPhone);
+            // =====<— INSERT MULAI DI SINI: Simpan taxCode & filePath —>=====
+            if (s instanceof InternationalShipment) {
+                InternationalShipment is = (InternationalShipment) s;
+                // Update taxCode & filePath
+                is.setTaxCode(tfTaxCode.getText().trim());
+                is.setFilepath(tfFilePath.getText().trim());
+            }
+            // =====<— INSERT SELESAI DI SINI —>=====
+
+            // Hapus semua parcel lama dari shipment
+            List<Parcel> toRemove = new ArrayList<>(s.getParcels());
+            for (Parcel p : toRemove) {
+                s.removeParcel(p);  // method removeParcel juga akan set status Parcel kembali ke UNREGISTERED :contentReference[oaicite:4]{index=4}
+            }
+
+            // Tambahkan ulang parcel yang dipilih di edit form
+            for (Parcel p : finalLvSelEdit.getItems()) {
+                s.addParcel(p);    // method addParcel akan set ParcelStatus ke REGISTERED :contentReference[oaicite:5]{index=5}
+            }
+
+            // Jika ada adapter XML, panggil simpan semula: AdapterToXMLShipment.saveAll(...)
+            Admin.getInstance().updateShipment(s);
+            tableView.refresh();
+            formStage.close();
+            refreshTable();
+        });
+
+        Scene formScene = new Scene(grid, 400, 350);
+        formStage.setScene(formScene);
+        formStage.initOwner(tableView.getScene().getWindow());
+        formStage.show();
+    }
+
+        /**
+     * Mengisi (populate) field‐field input di GridPane form edit/create
+     * menggunakan nilai dari Shipment s.
+     *
+     * @param s              Shipment yang akan diedit
+     * @param tfDestination  TextField untuk Destination
+     * @param cbType         ComboBox<ShipmentType> untuk ShipmentType
+     * @param cbStatus       ComboBox<ShipmentStatus> untuk ShipmentStatus
+     * @param tfSenderName   TextField untuk Sender Name
+     * @param tfSenderPhone  TextField untuk Sender Phone
+     * @param tfReceiverName TextField untuk Receiver Name
+     * @param tfReceiverPhone TextField untuk Receiver Phone
+     */
+    private void populateInputFromEntity(
+            Shipment s,
+            TextField tfDestination,
+            ComboBox<ShipmentType> cbType,
+            ComboBox<ShipmentStatus> cbStatus,
+            TextField tfSenderName,
+            TextField tfSenderPhone,
+            TextField tfReceiverName,
+            TextField tfReceiverPhone
+    ) {
+        if (s == null) return;
+        tfDestination.setText(s.getDestination());
+        cbType.setValue(s.getShipmentType());
+        cbStatus.setValue(s.getShipmentStatus());
+        tfSenderName.setText(s.getSenderName());
+        tfSenderPhone.setText(s.getSenderPhone());
+        tfReceiverName.setText(s.getReceiverName());
+        tfReceiverPhone.setText(s.getReceiverPhone());
+    }
+
+
+    private void populateInputFromEntity(
+        Shipment s,
+        TextField tfDestination,
+        ComboBox<ShipmentStatus> cbStatus,
+        TextField tfSenderName,
+        TextField tfSenderPhone,
+        TextField tfReceiverName,
+        TextField tfReceiverPhone
+    ) {
+        if (s == null) return;
+        tfDestination.setText(s.getDestination());
+        cbStatus.setValue(s.getShipmentStatus());
+        tfSenderName.setText(s.getSenderName());
+        tfSenderPhone.setText(s.getSenderPhone());
+        tfReceiverName.setText(s.getReceiverName());
+        tfReceiverPhone.setText(s.getReceiverPhone());
     }
 }
