@@ -7,7 +7,7 @@ javafx-sdk:
 	rm javafx-sdk.zip
 
 # Build with JavaFX
-build: javafx-sdk
+build:
 	export PATH_TO_FX="$(PWD)/javafx-sdk-17.0.1/lib" && \
 	mvn clean package
 
@@ -36,6 +36,12 @@ test-parcel-table: javafx-sdk build
 	export PATH_TO_FX="$(PWD)/javafx-sdk-17.0.1/lib" && \
 	java --module-path "$$PATH_TO_FX" --add-modules javafx.controls,javafx.fxml \
 	-cp target/classes com.labpro.test.ParcelTableTest
+
+# Test Analytics Plugin
+test-analytics-plugin: build
+	export PATH_TO_FX="$(PWD)/javafx-sdk-17.0.1/lib" && \
+	java --module-path "$$PATH_TO_FX" --add-modules javafx.controls,javafx.fxml \
+	-cp target/classes com.labpro.test.AnalyticsPluginTest
 
 # Clean the build artifacts
 clean:

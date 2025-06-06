@@ -5,24 +5,44 @@ import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.Menu;
+import javafx.scene.control.MenuBar;
+import javafx.scene.control.MenuItem;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
+import com.labpro.Plugin.PluginManager;
+import com.labpro.Plugin.IPlugin;
 
 /**
  * MainController bertanggung jawab sebagai "navbar" untuk navigasi:
  * - Manajemen Pengiriman (Shipment)
  * - Manajemen Parsel (Parcel)
  * - Manajemen Kurir (Courier)
+ * - Runtime Plugin Support
  * 
  * Sesuai Spesifikasi (hal. 5): semua fitur harus dapat diakses melalui GUI.
  */
 public class MainController extends Application {
 
+    private BorderPane root;
+    private PluginManager pluginManager;
+
     @Override
     public void start(Stage primaryStage) {
+        // Initialize plugin manager
+        pluginManager = new PluginManager();
+        
         // Root layout
-        BorderPane root = new BorderPane();
+        root = new BorderPane();
+
+        // Create menu bar for plugins
+        MenuBar menuBar = new MenuBar();
+        Menu pluginMenu = new Menu("Plugins");
+        MenuItem loadPluginItem = new MenuItem("Load Plugin...");
+        loadPluginItem.setOnAction(e -> loadPluginDialog());
+        pluginMenu.getItems().add(loadPluginItem);
+        menuBar.getMenus().add(pluginMenu);
 
         // HBox sebagai navbar di atas
         HBox navBar = new HBox(10); // spasi horizontal = 10px
@@ -31,7 +51,12 @@ public class MainController extends Application {
         Button parcelsButton   = new Button("Parcels");
         Button couriersButton  = new Button("Couriers");
         navBar.getChildren().addAll(shipmentsButton, parcelsButton, couriersButton);
-        root.setTop(navBar);
+        
+        // Combine menu bar and nav bar
+        BorderPane topPane = new BorderPane();
+        topPane.setTop(menuBar);
+        topPane.setCenter(navBar);
+        root.setTop(topPane);
 
         // Placeholder awal: tampilkan halaman Shipments
         ShipmentController shipmentController = new ShipmentController();
@@ -60,6 +85,51 @@ public class MainController extends Application {
         primaryStage.setTitle("OWCA Logistics - Dashboard");
         primaryStage.setScene(scene);
         primaryStage.show();
+    }
+    
+    private void loadPluginDialog() {
+        // For demonstration, load the Analytics plugin JAR
+        try {
+            String jarPath = "/home/kirisame-ame/if2010-tubes-2-2425-pry/app/target/courier-app-1.0-SNAPSHOT-analytics-plugin.jar";
+            pluginManager.loadPlugin(jarPath);
+            
+            // Update the plugins menu with loaded plugins
+            updatePluginsMenu();
+            
+            System.out.println("Successfully loaded Analytics plugin!");
+            
+        } catch (Exception e) {
+            System.err.println("Failed to load plugin: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+    
+    private void updatePluginsMenu() {
+        MenuBar menuBar = (MenuBar) ((BorderPane) root.getTop()).getTop();
+        Menu pluginMenu = menuBar.getMenus().get(0);
+        
+        // Clear existing plugin items (keep "Load Plugin..." item)
+        if (pluginMenu.getItems().size() > 1) {
+            pluginMenu.getItems().subList(1, pluginMenu.getItems().size()).clear();
+        }
+        
+        // Add menu items for each loaded plugin
+        for (IPlugin plugin : pluginManager.getAllPlugins()) {
+            MenuItem pluginItem = new MenuItem(plugin.getName());
+            pluginItem.setOnAction(e -> showPlugin(plugin));
+            pluginMenu.getItems().add(pluginItem);
+        }
+    }
+    
+    private void showPlugin(IPlugin plugin) {
+        if (plugin.hasUI()) {
+            // Display the plugin's UI in the center pane
+            root.setCenter(plugin.createUI());
+        } else {
+            // Just execute the plugin and show a message
+            plugin.execute();
+            root.setCenter(new Label("Plugin '" + plugin.getName() + "' executed. Check console for output."));
+        }
     }
 
     public static void main(String[] args) {
