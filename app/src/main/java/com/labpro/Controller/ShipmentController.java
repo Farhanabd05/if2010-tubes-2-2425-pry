@@ -47,6 +47,7 @@ public class ShipmentController extends Application {
 
     // Pagination control untuk tabel
     private Pagination pagination;
+    private List<Shipment> searchResults = null;
 
     @Override
     public void start(Stage primaryStage) {
@@ -65,7 +66,7 @@ public class ShipmentController extends Application {
         // ===== Buat TableView (sama seperti tahap sebelumnya) =====
         tableView = new TableView<>();
         tableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
-
+        setupShipmentColumns(tableView);
         // Container untuk Search
         HBox searchBox = new HBox(10);
         searchBox.setPadding(new Insets(5, 10, 5, 10));
@@ -99,10 +100,7 @@ public class ShipmentController extends Application {
         // Jika tfSearch dikosongkan, otomatis tampilkan semua Shipment
         tfSearch.textProperty().addListener((obs, oldVal, newVal) -> {
             if (newVal.isEmpty()) {
-                ObservableList<Shipment> all = FXCollections.observableArrayList(
-                    Admin.getInstance().getAllShipments().getAll().values()
-                    );
-                tableView.setItems(all);
+                refreshTable(); // Kembali ke mode normal pagination
             }
         });
 
@@ -123,11 +121,10 @@ public class ShipmentController extends Application {
                                         .getAllShipments()
                                         .search(criteria);
 
-            // Tampilkan hasil ke TableView
-            ObservableList<Shipment> dataList = FXCollections.observableArrayList(result);
-            tableView.setItems(dataList);
+            // Update pagination dengan hasil search
+            updatePaginationWithSearchResults(result);
         });
-        
+                
         // ===== 2. Buat Toolbar dengan tombol “Create Shipment” =====
         ToolBar toolBar = new ToolBar();
         Button btnCreate = new Button("Create Shipment");
@@ -135,154 +132,6 @@ public class ShipmentController extends Application {
 
         btnCreate.setOnAction(evt -> openCreateForm(primaryStage));
         
-        // Kolom ID
-        TableColumn<Shipment, Integer> colId = new TableColumn<>("ID");
-        colId.setCellValueFactory(new PropertyValueFactory<>("id"));
-
-        // Kolom Resi Number
-        TableColumn<Shipment, String> colResi = new TableColumn<>("No Resi");
-        colResi.setCellValueFactory(new PropertyValueFactory<>("resiNumber"));
-
-        // Kolom Destination
-        TableColumn<Shipment, String> colDestination = new TableColumn<>("Tujuan");
-        colDestination.setCellValueFactory(new PropertyValueFactory<>("destination"));
-
-        // Kolom ShipmentType
-        TableColumn<Shipment, ShipmentType> colType = new TableColumn<>("Tipe");
-        colType.setCellValueFactory(new PropertyValueFactory<>("shipmentType"));
-
-        // Kolom ShipmentStatus
-        TableColumn<Shipment, ShipmentStatus> colStatus = new TableColumn<>("Status");
-        colStatus.setCellValueFactory(new PropertyValueFactory<>("shipmentStatus"));
-
-        // Kolom DateCreation
-        TableColumn<Shipment, LocalDateTime> colDateCreation = new TableColumn<>("Tanggal Buat");
-        colDateCreation.setCellValueFactory(new PropertyValueFactory<>("dateCreation"));
-
-        // Kolom DateUpdate
-        TableColumn<Shipment, LocalDateTime> colDateUpdate = new TableColumn<>("Tanggal Update");
-        colDateUpdate.setCellValueFactory(new PropertyValueFactory<>("dateUpdate"));
-
-        // Kolom Sender Name
-        TableColumn<Shipment, String> colSenderName = new TableColumn<>("Nama Pengirim");
-        colSenderName.setCellValueFactory(new PropertyValueFactory<>("senderName"));
-
-        // Kolom Sender Phone
-        TableColumn<Shipment, String> colSenderPhone = new TableColumn<>("Telp Pengirim");
-        colSenderPhone.setCellValueFactory(new PropertyValueFactory<>("senderPhone"));
-
-        // Kolom Receiver Name
-        TableColumn<Shipment, String> colReceiverName = new TableColumn<>("Nama Penerima");
-        colReceiverName.setCellValueFactory(new PropertyValueFactory<>("receiverName"));
-
-        // Kolom Receiver Phone
-        TableColumn<Shipment, String> colReceiverPhone = new TableColumn<>("Telp Penerima");
-        colReceiverPhone.setCellValueFactory(new PropertyValueFactory<>("receiverPhone"));
-
-        // =====<— INSERT MULAI DI SINI: Kolom Delete —>=====
-        // Definisikan kolom aksi “Delete”
-        TableColumn<Shipment, Void> colDelete = new TableColumn<>("Aksi");
-        colDelete.setCellFactory(new Callback<TableColumn<Shipment, Void>, TableCell<Shipment, Void>>() {
-            @Override
-            public TableCell<Shipment, Void> call(final TableColumn<Shipment, Void> param) {
-                return new TableCell<Shipment, Void>() {
-                    private final Button btnDel = new Button("Delete");
-
-                    {
-                        btnDel.setOnAction(evt -> {
-                            Shipment s = getTableView().getItems().get(getIndex());
-                            // Konfirmasi sebelum menghapus
-                            Alert conf = new Alert(Alert.AlertType.CONFIRMATION);
-                            conf.setTitle("Konfirmasi Hapus");
-                            conf.setHeaderText(null);
-                            conf.setContentText("Yakin ingin menghapus Shipment ID: " + s.getId() + " ?");
-                            conf.showAndWait().ifPresent(response -> {
-                                if (response == ButtonType.OK) {
-                                    Admin.getInstance().removeShipment(s.getId());
-                                    refreshTable();
-                                }
-                            });
-                        });
-                        btnDel.setStyle("-fx-background-color: #e74c3c; -fx-text-fill: white;"); // opsional styling merah
-                    }
-
-                    @Override
-                    protected void updateItem(Void item, boolean empty) {
-                        super.updateItem(item, empty);
-                        if (empty) {
-                            setGraphic(null);
-                        } else {
-                            setGraphic(btnDel);
-                        }
-                    }
-                };
-            }
-        });
-        colDelete.setPrefWidth(80);
-        // =====<— INSERT SELESAI DI SINI —>=====
-        TableColumn<Shipment, Void> colEdit = new TableColumn<>("Edit");
-        colEdit.setCellFactory(new Callback<TableColumn<Shipment, Void>, TableCell<Shipment, Void>>() {
-            @Override
-            public TableCell<Shipment, Void> call(final TableColumn<Shipment, Void> param) {
-                return new TableCell<Shipment, Void>() {
-                    private final Button btnEdit = new Button("Edit");
-
-                    {
-                        btnEdit.setOnAction(evt -> {
-                            Shipment s = getTableView().getItems().get(getIndex());
-                            openEditForm(s);
-                        });
-                        btnEdit.setStyle("-fx-background-color: #f1c40f; -fx-text-fill: black;"); // styling opsional
-                    }
-
-                    @Override
-                    protected void updateItem(Void item, boolean empty) {
-                        super.updateItem(item, empty);
-                        if (empty) {
-                            setGraphic(null);
-                        } else {
-                            Shipment s = getTableView().getItems().get(getIndex());
-                            // Disable tombol edit jika status shipment adalah TIBA_DI_TUJUAN
-                            if (s.getShipmentStatus() != ShipmentStatus.MENUNGGU_KONFIRMASI) {
-                                btnEdit.setDisable(true);
-                                btnEdit.setStyle("-fx-background-color: #bdc3c7; -fx-text-fill: #7f8c8d;"); // styling disabled
-                            } else {
-                                btnEdit.setDisable(false);
-                                btnEdit.setStyle("-fx-background-color: #f1c40f; -fx-text-fill: black;"); // styling normal
-                            }
-                            setGraphic(btnEdit);
-                        }
-                    }
-                };
-            }
-        });
-        colEdit.setPrefWidth(80);
-
-        // Tambahkan semua kolom termasuk “Delete” di akhir
-        tableView.getColumns().addAll(
-            colId, colResi, colDestination, colType, colStatus,
-            colDateCreation, colDateUpdate,
-            colSenderName, colSenderPhone, colReceiverName, colReceiverPhone,
-            colDelete,
-            colEdit   // <— kolom Delete ditambahkan
-        );
-        
-        // Set default sorting berdasarkan kolom ID
-        tableView.getSortOrder().add(colId);
-        colId.setSortType(TableColumn.SortType.ASCENDING);
-
-
-        // row double-click event untuk membuka detail Shipment
-        tableView.setRowFactory(tv -> {
-            TableRow<Shipment> row = new TableRow<>();
-            row.setOnMouseClicked(event -> {
-                if (event.getClickCount() == 2 && (!row.isEmpty())) {
-                    Shipment selected = row.getItem();
-                    openShipmentDetail(selected);
-                }
-            });
-            return row;
-        });
         // Inisialisasi Pagination
         pagination = new Pagination(1, 0);
         pagination.setPageFactory(this::createPage);
@@ -622,6 +471,8 @@ public class ShipmentController extends Application {
      * Merefresh isi TableView dari repository Admin (dipanggil setelah loadData atau create).
      */
     private void refreshTable() {
+        // Reset search results agar kembali ke mode normal
+        searchResults = null;
         // Ambil semua Shipment dari Admin repo
         List<Shipment> all = new ArrayList<>(Admin.getInstance().getAllShipments().getAll().values());
         int totalItems = all.size();
@@ -1369,8 +1220,13 @@ public class ShipmentController extends Application {
  */
 private Node createPage(int pageIndex) {
     // 1. Ambil semua Shipment dari Admin repository & sort by ID
-    List<Shipment> all = new ArrayList<>(Admin.getInstance().getAllShipments().getAll().values());
-    all.sort((s1, s2) -> Integer.compare(s1.getId(), s2.getId()));
+    List<Shipment> all;
+    if (searchResults != null) {
+        all = new ArrayList<>(searchResults);
+    } else {
+        all = new ArrayList<>(Admin.getInstance().getAllShipments().getAll().values());
+        all.sort((s1, s2) -> Integer.compare(s1.getId(), s2.getId()));
+    }
     int totalItems = all.size();
 
     // 2. Hitung indeks mulai dan akhir untuk subList pada halaman ini
@@ -1426,6 +1282,16 @@ private Node createPage(int pageIndex) {
         TableColumn<Shipment, ShipmentStatus> colStatus = new TableColumn<>("Status");
         colStatus.setCellValueFactory(new PropertyValueFactory<>("shipmentStatus"));
 
+        // Kolom Courier Name
+        TableColumn<Shipment, String> colCourierName = new TableColumn<>("Kurir");
+        colCourierName.setCellValueFactory(cellData -> {
+            Shipment shipment = cellData.getValue();
+            if (shipment.getCourier() != null) {
+                return new javafx.beans.property.SimpleStringProperty(shipment.getCourier().getName());
+            } else {
+                return new javafx.beans.property.SimpleStringProperty("Belum Ditugaskan");
+            }
+        });
         // Kolom DateCreation
         TableColumn<Shipment, LocalDateTime> colDateCreation = new TableColumn<>("Tanggal Buat");
         colDateCreation.setCellValueFactory(new PropertyValueFactory<>("dateCreation"));
@@ -1542,7 +1408,7 @@ private Node createPage(int pageIndex) {
         // Tambahkan semua kolom ke table
         table.getColumns().clear();
         table.getColumns().addAll(
-            colId, colResi, colDestination, colType, colStatus,
+            colId, colResi, colDestination, colType, colStatus, colCourierName,
             colDateCreation, colDateUpdate,
             colSenderName, colSenderPhone, colReceiverName, colReceiverPhone,
             colDelete,
@@ -1552,5 +1418,23 @@ private Node createPage(int pageIndex) {
         // Set default sorting berdasarkan kolom ID
         table.getSortOrder().add(colId);
         colId.setSortType(TableColumn.SortType.ASCENDING);
+    }
+    /**
+     * Update pagination dengan hasil search
+     */
+    private void updatePaginationWithSearchResults(List<Shipment> results) {
+        searchResults = new ArrayList<>(results);
+        int totalItems = searchResults.size();
+        
+        // Hitung jumlah halaman (dibulatkan ke atas)
+        int pageCount = (int) Math.ceil((double) totalItems / ROWS_PER_PAGE);
+        pageCount = pageCount == 0 ? 1 : pageCount; // minimal 1 halaman meski kosong
+        
+        // Set jumlah halaman ke pagination
+        pagination.setPageCount(pageCount);
+        pagination.setCurrentPageIndex(0); // Kembali ke halaman pertama
+        
+        // Panggil ulang pageFactory agar halaman saat ini ter-refresh
+        pagination.setPageFactory(this::createPage);
     }
 }
