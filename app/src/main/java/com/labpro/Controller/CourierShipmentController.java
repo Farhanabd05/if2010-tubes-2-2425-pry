@@ -208,7 +208,7 @@ public class CourierShipmentController {
     }
 
     private void loadSampleData() {
-        shipmentList.addAll(
+        shipmentList.addAll( // admin.getShipmentRepository().getAllShipments());
                 new Shipment("Jl. menuju hokage", ShipmentType.DOMESTIC, ShipmentStatus.MENUNGGU_KURIR, "John Doe", "08123456789", "Jane Smith", "08234567890", null, null),
                 new Shipment("Jl. menuju hokage", ShipmentType.INTERNATIONAL, ShipmentStatus.MENUNGGU_KURIR, "Alice Johnson", "08345678901", "Bob Brown", "08456789012", null, null),
                 new Shipment("Jl. menuju hokage", ShipmentType.DOMESTIC, ShipmentStatus.MENUNGGU_KURIR, "Charlie White", "08567890123", "Diana Green", "08678901234", null, null),
