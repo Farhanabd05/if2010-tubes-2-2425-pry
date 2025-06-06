@@ -116,14 +116,15 @@ public class CourierShipmentController {
         });
     }
     private String badgeStyle(ShipmentStatus st) {
-        return switch (st) {
-            case MENUNGGU_KONFIRMASI -> css("#6C757D");
-            case DIPROSES -> css("#007BFF");
-            case MENUNGGU_KURIR -> css("#FFC107");
-            case DIKIRIM -> css("#17A2B8");
-            case TIBA_DI_TUJUAN -> css("#28A745");
-            case GAGAL -> css("#DC3545");
-        };
+        switch (st) {
+            case MENUNGGU_KONFIRMASI: return css("#6C757D");
+            case DIPROSES: return css("#007BFF");
+            case MENUNGGU_KURIR: return css("#FFC107");
+            case DIKIRIM: return css("#17A2B8");
+            case TIBA_DI_TUJUAN: return css("#28A745");
+            case GAGAL: return css("#DC3545");
+            default: return css("#6C757D"); // fallback color
+        }
     }
     private String css(String bg) {
         return "-fx-background-color:" + bg + ";-fx-text-fill:white;-fx-padding:3 6 3 6;-fx-background-radius:4;";
