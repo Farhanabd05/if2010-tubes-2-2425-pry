@@ -39,6 +39,16 @@ public class DataLoader {
         } else {
             throw new IllegalArgumentException("Unsupported file extension: " + extension);
         }
+        // jika courier reponya kosong, coba throw error
+        if (admin.getAllCouriers().isEmpty()) {
+            throw new IllegalStateException("Tidak ada kurir yang dimuat dari file: " + courierFile);
+        }
+        if (admin.getAllParcels().isEmpty()) {
+            throw new IllegalStateException("Tidak ada paket yang dimuat dari file: " + parcelFile);
+        }
+        if (admin.getAllShipments().isEmpty()) {
+            throw new IllegalStateException("Tidak ada pengiriman yang dimuat dari file: " + shipmentFile);
+        }
         System.out.println("semua data berhasil dimuat dari " + folderPath);
         // Kembalikan true jika semua file berhasil dimuat, false jika ada error
         return true;

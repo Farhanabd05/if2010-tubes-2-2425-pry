@@ -59,8 +59,17 @@ public class LoginController extends Application {
 
         // Tombol Load Data
         Button loadButton = new Button("Load Data");
+        loadButton.setDisable(true);
         loadButton.setDefaultButton(true);
 
+        // validasi jika folderfieldnya kosong
+        folderField.textProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue.trim().isEmpty()) {
+                loadButton.setDisable(true);
+            } else {
+                loadButton.setDisable(false);
+            }
+        });
         loadButton.setOnAction(evt -> {
             String folderPath = folderField.getText().trim();
             boolean loaded = DataLoader.loadData(folderPath, formatDropdown.getValue());
