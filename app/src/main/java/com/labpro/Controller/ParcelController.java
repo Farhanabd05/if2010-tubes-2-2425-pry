@@ -496,6 +496,8 @@ public class ParcelController implements Initializable {
         result.ifPresent(parcel -> {
             admin.addParcel(parcel);
             allParcelList.add(new ParcelData(parcel));
+            Admin admin = Admin.getInstance();
+            admin.saveAllParcelsToXML(FILE_PATH); // Save changes to XML
             refreshTableData(); // Refresh to show new parcel
             updateCountLabel();
             updateStatusLabel("Parcel added successfully");
@@ -590,6 +592,8 @@ public class ParcelController implements Initializable {
         Optional<Boolean> result = dialog.showAndWait();
         if (result.isPresent() && result.get()) {
             // Refresh the table to show updated values
+            Admin admin = Admin.getInstance();
+            admin.saveAllParcelsToXML(FILE_PATH); // Save changes to XMLx
             refreshTableData();
             updateStatusLabel("Parcel updated successfully");
         }
@@ -616,6 +620,8 @@ public class ParcelController implements Initializable {
             if (parcel != null) {
                 parcel.setParcelStatus(ParcelStatus.DELETED);
                 admin.updateParcel(parcel);
+                Admin admin = Admin.getInstance();
+                admin.saveAllParcelsToXML(FILE_PATH); // Save changes to XML
                 refreshTableData(); // This will remove it from view since we filter DELETED
                 updateStatusLabel("Parcel marked as deleted successfully");
             }
@@ -624,6 +630,7 @@ public class ParcelController implements Initializable {
     
     private void saveDataToXML() {
         try {
+            Admin admin = Admin.getInstance();
             admin.saveAllParcelsToXML(FILE_PATH);
             updateStatusLabel("Data saved successfully to XML");
         } catch (Exception e) {
