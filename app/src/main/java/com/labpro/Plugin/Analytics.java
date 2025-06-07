@@ -2,6 +2,7 @@ package com.labpro.Plugin;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.Map;
 
 import com.labpro.Admin.Admin;
@@ -51,6 +52,7 @@ public class Analytics implements IPlugin {
     }
     
     String category = "Shipments";
+    String field = "status"; // Default field to filter by
     LocalDateTime endDate = null; // Default to no filter
     @Override
     public Node createUI(Map<String, Object> props) {
@@ -71,6 +73,22 @@ public class Analytics implements IPlugin {
             this.category = category.getValue();
             System.out.println("Category changed to: " + this.category);
             // Refresh the chart based on the new category
+            PieChart pieChart = refreshChart();
+            if (container.getChildren().size() > 2) {
+                container.getChildren().set(2, pieChart);
+            } else {
+                container.getChildren().add(pieChart);
+            }
+        });
+        ComboBox<String> fieldSelector = new ComboBox<>();
+        fieldSelector.getItems().addAll("status", "type");
+        fieldSelector.setValue("status");
+        optionsBox.getChildren().add(fieldSelector);
+
+        fieldSelector.setOnAction(e -> {
+            this.field = fieldSelector.getValue();
+            System.out.println("Field changed to: " + this.field);
+            // Refresh the chart based on the new field
             PieChart pieChart = refreshChart();
             if (container.getChildren().size() > 2) {
                 container.getChildren().set(2, pieChart);
@@ -116,19 +134,32 @@ public class Analytics implements IPlugin {
         };
         timeRange.setOnAction(timeRangeListener);
         
-        // Add initial chart
+        // Add initial chart (Shipments by default)
         container.getChildren().add(title);
-        PieChart initialChart = shippingStatusChart(null); // Show all data initially
+        PieChart initialChart = shippingStatusChart(null);
         container.getChildren().add(initialChart);
         
         return container;
     }
     private PieChart refreshChart(){
         if(category.equals("Shipments")) {
-            return shippingStatusChart(endDate);
+            if(field.equals("status")) {
+                System.out.println("Creating shipment status chart...");
+                return shippingStatusChart(endDate);
+
+            } else if(field.equals("type")) {
+                System.out.println("Creating shipment type chart...");
+                return shipmentTypeChart(endDate);
+            }
         } else if (category.equals("Parcels")) {
             System.out.println("Creating parcel chart...");
-            return parcelStatusChart(endDate);
+            if (field.equals("status")) {
+                System.out.println("Creating parcel status chart...");
+                return parcelStatusChart(endDate);
+
+            } else if(field.equals("type")){
+                return parcelTypeChart(endDate);
+            }
         }
         return null; 
     }
@@ -161,6 +192,57 @@ public class Analytics implements IPlugin {
         pieChartData.add(new PieChart.Data("Deleted", statusCounts[2]));
         PieChart pieChart = new PieChart(pieChartData);
         pieChart.setTitle("Parcel Status Distribution" + (endDate != null ? " (Until " + endDate.toLocalDate() + ")" : ""));
+        pieChart.setLegendVisible(true);
+        return pieChart;
+    }
+
+    private PieChart parcelTypeChart(LocalDateTime endDate) {
+        System.out.println("Creating parcel type chart...");
+        Collection<Shipment> shipments = Admin.getInstance().getAllShipments().getAll().values();
+        Collection<Shipment> filteredShipments = shipments.stream()
+            .filter(shipment -> endDate == null || !shipment.getDateCreation().isBefore(endDate))
+            .toList();
+        Collection<Parcel> parcels = filteredShipments.stream()
+            .flatMap(shipment -> shipment.getParcels().stream())
+            .toList();
+        HashMap<String, Integer> typeCounts = new HashMap<>();
+        for (Parcel parcel : parcels) {
+            typeCounts.put(parcel.getItemType(), typeCounts.getOrDefault(parcel.getItemType(), 0) + 1);
+        }
+        ObservableList<PieChart.Data> pieChartData = FXCollections.observableArrayList();
+        for (Map.Entry<String, Integer> entry : typeCounts.entrySet()) {
+            pieChartData.add(new PieChart.Data(entry.getKey(), entry.getValue()));
+        }
+        
+        PieChart pieChart = new PieChart(pieChartData);
+        pieChart.setTitle("Parcel Type Distribution" + (endDate != null ? " (Until " + endDate.toLocalDate() + ")" : ""));
+        pieChart.setLegendVisible(true);
+        return pieChart;
+    }
+
+    private PieChart shipmentTypeChart(LocalDateTime endDate) {
+        System.out.println("Creating shipment type chart...");
+        ShipmentRepository shipRepo = Admin.getInstance().getAllShipments();
+        Collection<Shipment> shipments = shipRepo.getAll().values();
+        int[] typeCounts = new int[2]; // Assuming 3 types: REGULAR, EXPRESS, INTERNATIONAL
+        for (Shipment shipment : shipments) {
+            if (endDate != null && shipment.getDateCreation().isBefore(endDate)) {
+                continue; 
+            }
+            switch (shipment.getShipmentType()) {
+                case DOMESTIC:
+                    typeCounts[0]++;
+                    break;
+                case INTERNATIONAL:
+                    typeCounts[1]++;
+                    break;
+            }
+        }
+        ObservableList<PieChart.Data> pieChartData = FXCollections.observableArrayList();
+        pieChartData.add(new PieChart.Data("Regular", typeCounts[0]));
+        pieChartData.add(new PieChart.Data("International", typeCounts[1]));
+        PieChart pieChart = new PieChart(pieChartData);
+        pieChart.setTitle("Shipment Type Distribution" + (endDate != null ? " (Until " + endDate.toLocalDate() + ")" : ""));
         pieChart.setLegendVisible(true);
         return pieChart;
     }
