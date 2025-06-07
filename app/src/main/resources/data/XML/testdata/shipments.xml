@@ -926,17 +926,41 @@
     <id>24</id>
     <resiNumber>SPX00024</resiNumber>
     <destination>11111111111111</destination>
-    <shipmentStatus>MENUNGGU_KONFIRMASI</shipmentStatus>
+    <shipmentStatus>TIBA_DI_TUJUAN</shipmentStatus>
     <senderName>11111111111111</senderName>
     <senderPhone>11111111111111</senderPhone>
     <receiverName>11111111111111</receiverName>
     <receiverPhone>11111111111111</receiverPhone>
     <dateCreation>2025-06-07T09:19:29.175444954</dateCreation>
-    <dateUpdate>2025-06-07T10:25:04.329329990</dateUpdate>
-    <courierId>0</courierId>
+    <dateUpdate>2025-06-07T14:34:18.251558900</dateUpdate>
+    <courierId>1</courierId>
     <parcels>
     </parcels>
     <logs>
+        <ShipmentLog>
+            <oldShipmentStatus>MENUNGGU_KONFIRMASI</oldShipmentStatus>
+            <newShipmentStatus>DIPROSES</newShipmentStatus>
+            <timestamp>2025-06-07T14:33:18.519317500</timestamp>
+            <msg>Shipment status updated from MENUNGGU_KONFIRMASI to DIPROSES</msg>
+        </ShipmentLog>
+        <ShipmentLog>
+            <oldShipmentStatus>DIPROSES</oldShipmentStatus>
+            <newShipmentStatus>MENUNGGU_KURIR</newShipmentStatus>
+            <timestamp>2025-06-07T14:34:13.852582400</timestamp>
+            <msg>Shipment status updated from DIPROSES to MENUNGGU_KURIR</msg>
+        </ShipmentLog>
+        <ShipmentLog>
+            <oldShipmentStatus>MENUNGGU_KURIR</oldShipmentStatus>
+            <newShipmentStatus>DIKIRIM</newShipmentStatus>
+            <timestamp>2025-06-07T14:34:16.771961800</timestamp>
+            <msg>Shipment status updated from MENUNGGU_KURIR to DIKIRIM</msg>
+        </ShipmentLog>
+        <ShipmentLog>
+            <oldShipmentStatus>DIKIRIM</oldShipmentStatus>
+            <newShipmentStatus>TIBA_DI_TUJUAN</newShipmentStatus>
+            <timestamp>2025-06-07T14:34:18.251558900</timestamp>
+            <msg>Shipment status updated from DIKIRIM to TIBA_DI_TUJUAN</msg>
+        </ShipmentLog>
     </logs>
     <shipmentType>DOMESTIC</shipmentType>
 </Shipment>

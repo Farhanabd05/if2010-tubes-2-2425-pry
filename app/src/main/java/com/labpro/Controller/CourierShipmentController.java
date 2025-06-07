@@ -41,8 +41,8 @@ public class CourierShipmentController {
     private static final Map<ShipmentStatus,List<ShipmentStatus>> ALLOWED_TRANSITIONS =
             Map.of(
                     ShipmentStatus.MENUNGGU_KONFIRMASI, List.of(ShipmentStatus.DIPROSES, ShipmentStatus.GAGAL),
-                    ShipmentStatus.DIPROSES, List.of(ShipmentStatus.MENUNGGU_KURIR),
-                    ShipmentStatus.MENUNGGU_KURIR, List.of(ShipmentStatus.DIKIRIM),
+                    ShipmentStatus.DIPROSES, List.of(ShipmentStatus.MENUNGGU_KURIR, ShipmentStatus.GAGAL),
+                    ShipmentStatus.MENUNGGU_KURIR, List.of(ShipmentStatus.DIKIRIM, ShipmentStatus.GAGAL),
                     ShipmentStatus.DIKIRIM, List.of(ShipmentStatus.TIBA_DI_TUJUAN, ShipmentStatus.GAGAL)
             );
 
@@ -185,19 +185,35 @@ public class CourierShipmentController {
 
     private void setupActionColumn() {
         actionColumn.setCellFactory(col -> new TableCell<>() {
-            private final ComboBox<ShipmentStatus> cb = new ComboBox<>();
+
+            private final ComboBox<String> cb = new ComboBox<>();
             { cb.setPrefWidth(160); cb.setPromptText("Pilih…"); }
+
             @Override protected void updateItem(Void u, boolean empty) {
                 super.updateItem(u, empty);
                 if (empty || rowEmpty()) { setGraphic(null); return; }
+
                 Shipment s = getRowShipment();
-                List<ShipmentStatus> opts = ALLOWED_TRANSITIONS.getOrDefault(s.getShipmentStatus(), Collections.emptyList());
-                cb.getItems().setAll(opts);
-                cb.setDisable(opts.isEmpty());
+                List<ShipmentStatus> opts = ALLOWED_TRANSITIONS
+                        .getOrDefault(s.getShipmentStatus(), Collections.emptyList());
+
+                /* ubah label jika asal status MENUNGGU_KONFIRMASI */
+                List<String> labels = new ArrayList<>();
+                for (ShipmentStatus st : opts) {
+                    if (s.getShipmentStatus() == ShipmentStatus.MENUNGGU_KONFIRMASI
+                            && st == ShipmentStatus.DIPROSES) {
+                        labels.add("ACCEPT");                 // tampil “ACCEPT”
+                    } else {
+                        labels.add(st.toString());
+                    }
+                }
+                cb.getItems().setAll(labels);
+                cb.setDisable(labels.isEmpty());
                 cb.setValue(null);
                 getTableRow().getProperties().put("statusComboBox", cb);
                 setGraphic(cb);
             }
+
             private boolean rowEmpty() { return getTableRow() == null || getTableRow().getItem() == null; }
             private Shipment getRowShipment() { return (Shipment) getTableRow().getItem(); }
         });
@@ -219,12 +235,23 @@ public class CourierShipmentController {
             }
             private void onSave() {
                 if (rowEmpty()) return;
-                Shipment s = getRowShipment();
+
+                Shipment s  = getRowShipment();
                 ComboBox<?> cb = (ComboBox<?>) getTableRow().getProperties().get("statusComboBox");
                 if (cb == null || cb.getValue() == null) return;
-                ShipmentStatus chosen = (ShipmentStatus) cb.getValue();
+
+                String sel = cb.getValue().toString();
+                ShipmentStatus chosen;
+
+                if ("ACCEPT".equals(sel)) {
+                    chosen = ShipmentStatus.DIPROSES;        // map label → status
+                } else {
+                    chosen = ShipmentStatus.valueOf(sel);
+                }
+
                 if (chosen == ShipmentStatus.GAGAL) s.unsetCourier();
                 s.setShipmentStatus(chosen);
+
                 Admin.getInstance().updateShipment(s);
                 refreshRowAndPage();
                 DataSaver.saveData(Admin.getInstance().getCurrentPath(), Admin.getInstance().getCurrentExt());
