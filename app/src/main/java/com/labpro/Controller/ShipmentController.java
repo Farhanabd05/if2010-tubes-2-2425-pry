@@ -584,7 +584,7 @@ public class ShipmentController extends Application {
             infoSection.getChildren().addAll(statusRow, courierRow, senderRow, receiverRow);
         }
 
-        // Parcels section
+        // Parcels section with ScrollPane
         VBox parcelSection = new VBox(10);
         Label parcelLabel = new Label("List Parsel");
         parcelLabel.getStyleClass().add("section-title");
@@ -592,10 +592,19 @@ public class ShipmentController extends Application {
         TableView<Parcel> parcelTable = createParcelTable(s.getParcels());
         parcelTable.setPrefHeight(200);
         parcelTable.setMaxHeight(200);
+        parcelTable.setStyle("-fx-font-size: 18px;");  
+        // Wrap parcel table in ScrollPane
+        ScrollPane parcelScrollPane = new ScrollPane(parcelTable);
+        parcelScrollPane.setFitToWidth(true);
+        parcelScrollPane.setFitToHeight(true);
+        parcelScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        parcelScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        parcelScrollPane.setPrefHeight(200);
+        parcelScrollPane.setMaxHeight(200);
         
-        parcelSection.getChildren().addAll(parcelLabel, parcelTable);
+        parcelSection.getChildren().addAll(parcelLabel, parcelScrollPane);
 
-        // Logs section
+        // Logs section with ScrollPane
         VBox logSection = new VBox(10);
         Label logLabel = new Label("Log Status");
         logLabel.getStyleClass().add("section-title");
@@ -603,8 +612,17 @@ public class ShipmentController extends Application {
         TableView<ShipmentLog> logTable = createLogTable(s.getLogs());
         logTable.setPrefHeight(200);
         logTable.setMaxHeight(200);
+        logTable.setStyle("-fx-font-size: 18px;");     
+        // Wrap log table in ScrollPane
+        ScrollPane logScrollPane = new ScrollPane(logTable);
+        logScrollPane.setFitToWidth(true);
+        logScrollPane.setFitToHeight(true);
+        logScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        logScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        logScrollPane.setPrefHeight(200);
+        logScrollPane.setMaxHeight(200);
         
-        logSection.getChildren().addAll(logLabel, logTable);
+        logSection.getChildren().addAll(logLabel, logScrollPane);
 
         // Close button
         HBox buttonContainer = new HBox();

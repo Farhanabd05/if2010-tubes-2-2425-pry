@@ -20,12 +20,12 @@
 .info-label {
     -fx-font-weight: bold;
     -fx-text-fill: #34495e;
-    -fx-font-size: 14px;
+    -fx-font-size: 18px;
 }
 
 .info-value {
     -fx-text-fill: #2c3e50;
-    -fx-font-size: 14px;
+    -fx-font-size: 18px;
 }
 
 .section-title {
@@ -35,9 +35,9 @@
 }
 
 .detail-table {
-    -fx-background-color: white;
-    -fx-table-cell-border-color: #e0e0e0;
-    -fx-background-radius: 4;
+    -fx-background-color: #34495e;  
+    -fx-text-fill: white;  
+    -fx-font-size: 20px;    /* ← Perbesar font header kolom */  
 }
 
 .detail-table .column-header {
@@ -46,6 +46,9 @@
     -fx-font-weight: bold;
 }
 
+.detail-table .table-row-cell {  
+    -fx-font-size: 18px;    /* ← Perbesar font tiap baris */  
+}  
 .detail-table .table-row-cell:selected {
     -fx-background-color: #3498db;
     -fx-text-fill: white;
@@ -64,8 +67,9 @@
 }
 
 .detail-table .column-header-background .label {
-    -fx-text-fill: white; /* White text */
-    -fx-font-weight: bold;
+    -fx-text-fill: white; /* White text */  
+    -fx-font-weight: bold;  
+    -fx-font-size: 20px;  /* ← Perbesar font header kolom */  
 }
 
 .close-btn {
