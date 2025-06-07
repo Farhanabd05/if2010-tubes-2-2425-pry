@@ -1,0 +1,103 @@
+/*  ===== profile dialog – root "kartu" ==================================================== */
+.profile-dialog {
+    -fx-background-color: #f9fafb;    /* Light gray background */
+    -fx-background-radius: 10;
+    -fx-padding: 40 60 40 50;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,.12), 15, 0, 0, 5);
+    -fx-font-family: "Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+    -fx-font-size: 14px;
+}
+
+/*  ===== panel kiri (avatar + nama) ====================================================== */
+.profile-left {
+    -fx-alignment: CENTER;
+    -fx-spacing: 18;
+    -fx-padding: 20 40 20 40; /* Increased right padding to match left padding */
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,.06), 8, 0, 0, 2);
+    -fx-min-width: 180px; /* Set a fixed minimum width for the left panel */
+    -fx-max-width: 200px; /* Set a fixed maximum width for the left panel */
+}
+
+/* bulatan avatar (ImageView sudah di-clip di controller) */
+.avatar-img {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,.35), 12, 0, 0, 2);
+    -fx-border-color: white;
+    -fx-border-width: 3;
+    -fx-border-radius: 50;
+}
+
+/* nama besar & ID kecil */
+.profile-name {
+    -fx-font-size: 20px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #111827;
+    -fx-padding: 8 0 0 0;
+}
+
+.profile-id {
+    -fx-font-size: 12px;
+    -fx-text-fill: #6b7280;
+}
+
+/*  ===== grid detail di kanan ============================================================ */
+.profile-grid {
+    -fx-vgap: 22;
+    -fx-hgap: 22;
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,.06), 8, 0, 0, 2);
+}
+
+/* label di kolom kiri (FIELD NAME) */
+.profile-grid .field-name {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6b7280;
+    -fx-label-padding: 0;
+    -fx-text-transform: uppercase;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 0 2 0;
+}
+
+/* label di kolom kanan (VALUE) */
+.profile-grid .field-value {
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-text-fill: #1f2937;
+    -fx-padding: 0 0 12 0;
+}
+
+/* status badge */
+.profile-status {
+    -fx-background-color: #dcfce7;
+    -fx-text-fill: #166534;
+    -fx-padding: 3 10;
+    -fx-background-radius: 4;
+    -fx-font-weight: 600;
+}
+
+.profile-status.deleted {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #b91c1c;
+}
+
+/*  ===== tombol (kalau suatu saat Anda tambahkan "Change" / "Save") ====================== */
+.btn-flat {
+    -fx-background-color: transparent;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 4;
+    -fx-padding: 8 20;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.btn-flat:hover {
+    -fx-background-color: #f3f4f6;
+}
+
+/*  ===== global ========================================================================== */
+.label {
+    -fx-smooth: false;
+}

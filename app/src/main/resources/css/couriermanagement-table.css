@@ -1,0 +1,339 @@
+/* Main container styling */
+.main-container {
+    -fx-background-color: #f8fafc;
+    -fx-font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* Title styling */
+.title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2937;
+}
+
+/* Add button styling */
+.add-btn {
+    -fx-background-color: #1f2937;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-padding: 12 24;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.add-btn:hover {
+    -fx-background-color: #374151;
+}
+
+/* Table styling */
+.parcel-table {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-effect: null;
+}
+
+.parcel-table .column-header {
+    -fx-background-color: #f9fafb;
+    -fx-border-color: transparent transparent #e5e7eb transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 12 16;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -fx-text-fill: #6b7280;
+}
+
+.parcel-table .column-header .label {
+    -fx-alignment: CENTER;
+    -fx-text-alignment: CENTER;
+    -fx-content-display: CENTER;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #6b7280;
+    -fx-padding: 0;
+}
+
+.parcel-table .table-row-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #f3f4f6 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.parcel-table .table-row-cell:hover {
+    -fx-background-color: #f9fafb;
+}
+
+/* Table cell styling */
+.parcel-table .table-cell {
+    -fx-padding: 0 12;
+    -fx-font-size: 14px;
+    -fx-font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -fx-text-fill: #374151;
+    -fx-border-color: transparent;
+    -fx-alignment: CENTER-LEFT;
+    -fx-font-weight: 500;
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+}
+
+.parcel-table .table-cell:filled:selected {
+    -fx-text-fill: #1f2937;
+}
+
+/* Action buttons styling */
+.edit-button {
+    -fx-background-color: transparent;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-padding: 4 6;
+    -fx-cursor: hand;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3b82f6;
+}
+
+.edit-button:hover {
+    -fx-background-color: #eff6ff;
+    -fx-border-color: #3b82f6;
+}
+
+.delete-button {
+    -fx-background-color: transparent;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-padding: 4 6;
+    -fx-cursor: hand;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ef4444;
+}
+
+.delete-button:hover {
+    -fx-background-color: #fef2f2;
+    -fx-border-color: #ef4444;
+}
+
+/* Pagination controls */
+.pagination-controls {
+    -fx-background-color: white;
+    -fx-padding: 10;
+    -fx-spacing: 10;
+    -fx-alignment: center;
+}
+
+.pagination {
+    -fx-background-color: transparent;
+    -fx-page-information-visible: false;
+    -fx-alignment: CENTER;
+    -fx-padding: 0;
+}
+
+.pagination .pagination-control {
+    -fx-background-color: transparent;
+    -fx-alignment: CENTER;
+}
+
+.pagination > .pagination-control > .control-box {
+    -fx-alignment: CENTER;
+    -fx-spacing: 5;
+}
+
+.pagination .toggle-button {
+    -fx-min-width: 30px;
+    -fx-background-color: #f3f4f6;
+    -fx-text-fill: #374151;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1px;
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+    -fx-padding: 6 8;
+    -fx-cursor: hand;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+}
+
+.pagination .toggle-button:hover {
+    -fx-background-color: #e5e7eb;
+}
+
+.pagination .toggle-button:selected {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-border-color: #2563eb;
+}
+
+/* Make sure arrows are visible on pagination */
+.pagination > .pagination-control > .control-box > .left-arrow-button,
+.pagination > .pagination-control > .control-box > .right-arrow-button {
+    -fx-background-color: #f3f4f6;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1px;
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+    -fx-padding: 8 12;
+    -fx-min-width: 40px;
+    -fx-background-insets: 0;
+    -fx-opacity: 1;
+}
+
+/* Fix arrow visibility */
+.pagination > .pagination-control > .control-box > .left-arrow-button > .left-arrow,
+.pagination > .pagination-control > .control-box > .right-arrow-button > .right-arrow {
+    -fx-background-color: #374151;
+    -fx-padding: 4;
+    -fx-opacity: 1;
+}
+
+/* Show current page number clearly */
+.pagination > .pagination-control > .control-box > .number-button:selected {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+    -fx-border-color: #2563eb;
+    -fx-font-weight: bold;
+}
+
+/* Ensure pagination components are visible */
+.pagination-control {
+    -fx-opacity: 1;
+}
+
+/* Make sure pagination shows properly */
+.pagination > .pagination-control > .control-box {
+    -fx-spacing: 4;
+    -fx-alignment: CENTER;
+    -fx-fill-height: true;
+    -fx-max-height: 40px;
+}
+
+/* Status bar */
+.status-bar {
+    -fx-background-color: white;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 0 20;
+    -fx-min-height: 50px;
+    -fx-pref-height: 50px;
+}
+
+.count-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #374151;
+}
+
+/* For performance */
+* {
+    -fx-smooth: false;
+}
+
+/* Properly styled scrollbar */
+.parcel-table .scroll-bar {
+    -fx-opacity: 1;
+}
+
+.parcel-table .scroll-bar .track {
+    -fx-background-color: #0c0c0c;
+    -fx-background-radius: 2;
+}
+
+.parcel-table .scroll-bar .thumb {
+    -fx-background-color: #d1d5db;
+    -fx-background-radius: 2;
+}
+
+.parcel-table .scroll-bar:vertical {
+    -fx-pref-width: 12;
+    -fx-min-width: 12;
+    -fx-max-width: 12;
+}
+
+/* Active status styling */
+.active-yes {
+    -fx-text-fill: #16a34a;
+    -fx-font-weight: bold;
+}
+
+.active-no {
+    -fx-text-fill: #dc2626;
+    -fx-font-weight: bold;
+}
+
+/* Button styling for pagination */
+.pagination-controls .button {
+    -fx-min-width: 30px;
+    -fx-background-color: #f3f4f6;
+    -fx-text-fill: #374151;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1px;
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+    -fx-padding: 8 12;
+    -fx-cursor: hand;
+    -fx-font-size: 15px;
+    -fx-font-weight: 500;
+}
+
+.pagination-controls .button:hover {
+    -fx-background-color: #e5e7eb;
+}
+
+.pagination-controls .button.current-page {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-border-color: #2563eb;
+}
+
+.page-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #374151;
+    -fx-padding: 5 0 0 0;
+}
+
+/* Add specific styling for the header title */
+.header-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111827;
+    -fx-alignment: CENTER-RIGHT;
+}
+
+/* Style the top HBox to position title on right */
+.top-header {
+    -fx-alignment: CENTER-RIGHT;
+    -fx-padding: 10 30 20 30;
+    -fx-background-color: white;
+}
+
+/* Status counters styling with improved margins */
+.status-counters {
+    -fx-spacing: 15;
+    -fx-padding: 15 30;
+    -fx-alignment: CENTER-LEFT;
+    -fx-background-color: #f9fafb;
+    -fx-background-radius: 12;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 2);
+    -fx-margin-bottom: 15px;
+}
+
+/* Enhance status counter appearance */
+.status-counter {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-padding: 8 12;
+    -fx-alignment: CENTER;
+    -fx-spacing: 5;
+}

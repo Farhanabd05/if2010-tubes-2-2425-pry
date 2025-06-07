@@ -34,7 +34,7 @@ public class CourierShipmentTestApp extends Application {
         );
         Admin.getInstance().addCourier(courier);
 
-        for (int i = 1; i <= 35; i++) {
+        for (int i = 1; i <= 100; i++) {
             Shipment s = new Shipment(
                     "Alamat " + i,
                     ShipmentType.DOMESTIC,
@@ -53,7 +53,7 @@ public class CourierShipmentTestApp extends Application {
         ctrl.initForCourier(courier);
 
         primaryStage.setTitle("Courier Shipment Management");
-        primaryStage.setScene(new Scene(root, 900, 600));
+        primaryStage.setScene(new Scene(root,900 , 600));
         primaryStage.show();
     }
 
