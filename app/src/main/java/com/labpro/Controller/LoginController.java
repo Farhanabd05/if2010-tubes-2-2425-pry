@@ -27,6 +27,14 @@ public class LoginController extends Application {
     public void start(Stage primaryStage) {
         primaryStage.setTitle("Load Data OWCA Logistics");
 
+        // Add logo at the top
+        javafx.scene.image.ImageView logoView = new javafx.scene.image.ImageView(
+                new javafx.scene.image.Image(getClass().getResourceAsStream("/logo/logo.png"))
+        );
+        logoView.setFitHeight(80);
+        logoView.setPreserveRatio(true);
+        logoView.getStyleClass().add("app-logo");
+
         // Label + TextField untuk memasukkan path folder XML/JSON
         Label label = new Label("Masukkan folder XML/JSON (misal: data/xml):");
         TextField folderField = new TextField();
@@ -86,7 +94,7 @@ public class LoginController extends Application {
             }
         });
 
-        VBox vbox = new VBox(10, label, pathBox, loadButton);
+        VBox vbox = new VBox(10, logoView, label, pathBox, loadButton);
         vbox.setAlignment(Pos.CENTER); // Tambahkan ini
         vbox.setPadding(new Insets(20));
         vbox.getStyleClass().add("login-container");
@@ -96,7 +104,7 @@ public class LoginController extends Application {
         browseButton.getStyleClass().add("primary-button");
         loadButton.getStyleClass().add("primary-button");
 
-        Scene scene = new Scene(vbox, 600, 200);
+        Scene scene = new Scene(vbox, 600, 300);
         scene.getStylesheets().add(getClass().getResource("/css/login.css").toExternalForm());
         primaryStage.setScene(scene);
         primaryStage.show();
@@ -108,6 +116,14 @@ public class LoginController extends Application {
      */
     public void showRoleSelection(Stage stage) {
         stage.setTitle("Pilih Role");
+
+        // Add logo at the top
+        javafx.scene.image.ImageView logoView = new javafx.scene.image.ImageView(
+                new javafx.scene.image.Image(getClass().getResourceAsStream("/logo/logo.png"))
+        );
+        logoView.setFitHeight(80);
+        logoView.setPreserveRatio(true);
+        logoView.getStyleClass().add("app-logo");
 
         Label prompt = new Label("Anda login sebagai:");
         Button btnAdmin = new Button("Admin");
@@ -135,7 +151,7 @@ public class LoginController extends Application {
             stage.close();
         });
 
-        VBox vbox = new VBox(15, prompt, btnAdmin, btnCourier);
+        VBox vbox = new VBox(15,logoView, prompt, btnAdmin, btnCourier);
         vbox.setAlignment(Pos.CENTER); // Tambahkan ini
         vbox.setPadding(new Insets(20));
         vbox.getStyleClass().add("role-container");
@@ -144,7 +160,7 @@ public class LoginController extends Application {
         btnAdmin.getStyleClass().add("role-button");
         btnCourier.getStyleClass().add("role-button");
 
-        Scene scene = new Scene(vbox, 600, 200);
+        Scene scene = new Scene(vbox, 600, 300);
         scene.getStylesheets().add(getClass().getResource("/css/login.css").toExternalForm());
         stage.setScene(scene);
         stage.show();
