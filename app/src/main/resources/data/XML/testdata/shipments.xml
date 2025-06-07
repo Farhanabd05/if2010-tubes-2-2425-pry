@@ -8,8 +8,8 @@
     <senderPhone>0811223344</senderPhone>
     <receiverName>Budi</receiverName>
     <receiverPhone>08999887766</receiverPhone>
-    <dateCreation>2025-06-04T17:26:02.680427448</dateCreation>
-    <dateUpdate>2025-06-07T10:25:04.280910219</dateUpdate>
+    <dateCreation>2025-01-04T17:26:02.680427448</dateCreation>
+    <dateUpdate>2025-01-07T10:25:04.280910219</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -23,25 +23,25 @@
         <ShipmentLog>
             <oldShipmentStatus>MENUNGGU_KONFIRMASI</oldShipmentStatus>
             <newShipmentStatus>DIPROSES</newShipmentStatus>
-            <timestamp>2025-06-04T17:26:02.694436333</timestamp>
+            <timestamp>2025-01-04T17:26:02.694436333</timestamp>
             <msg>Shipment status updated from MENUNGGU_KONFIRMASI to DIPROSES</msg>
         </ShipmentLog>
         <ShipmentLog>
             <oldShipmentStatus>DIPROSES</oldShipmentStatus>
             <newShipmentStatus>MENUNGGU_KURIR</newShipmentStatus>
-            <timestamp>2025-06-04T17:26:02.694496247</timestamp>
+            <timestamp>2025-01-04T17:26:02.694496247</timestamp>
             <msg>Shipment status updated from DIPROSES to MENUNGGU_KURIR</msg>
         </ShipmentLog>
         <ShipmentLog>
             <oldShipmentStatus>MENUNGGU_KURIR</oldShipmentStatus>
             <newShipmentStatus>DIKIRIM</newShipmentStatus>
-            <timestamp>2025-06-04T17:26:02.694835493</timestamp>
+            <timestamp>2025-01-04T17:26:02.694835493</timestamp>
             <msg>Shipment status updated from MENUNGGU_KURIR to DIKIRIM</msg>
         </ShipmentLog>
         <ShipmentLog>
             <oldShipmentStatus>DIKIRIM</oldShipmentStatus>
             <newShipmentStatus>TIBA_DI_TUJUAN</newShipmentStatus>
-            <timestamp>2025-06-04T17:26:02.694925657</timestamp>
+            <timestamp>2025-01-04T17:26:02.694925657</timestamp>
             <msg>Shipment status updated from DIKIRIM to TIBA_DI_TUJUAN</msg>
         </ShipmentLog>
     </logs>
@@ -56,8 +56,8 @@
     <senderPhone>0811223344</senderPhone>
     <receiverName>Budi</receiverName>
     <receiverPhone>08999887766</receiverPhone>
-    <dateCreation>2025-06-04T17:26:02.680713633</dateCreation>
-    <dateUpdate>2025-06-07T10:25:04.286275370</dateUpdate>
+    <dateCreation>2025-01-04T17:26:02.680713633</dateCreation>
+    <dateUpdate>2025-01-07T10:25:04.286275370</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -68,7 +68,7 @@
         <ShipmentLog>
             <oldShipmentStatus>MENUNGGU_KONFIRMASI</oldShipmentStatus>
             <newShipmentStatus>DIPROSES</newShipmentStatus>
-            <timestamp>2025-06-04T17:26:02.694956802</timestamp>
+            <timestamp>2025-01-04T17:26:02.694956802</timestamp>
             <msg>Shipment status updated from MENUNGGU_KONFIRMASI to DIPROSES</msg>
         </ShipmentLog>
     </logs>
@@ -83,8 +83,8 @@
     <senderPhone>0811223344</senderPhone>
     <receiverName>Budi</receiverName>
     <receiverPhone>08999887766</receiverPhone>
-    <dateCreation>2025-06-04T17:26:02.680713633</dateCreation>
-    <dateUpdate>2025-06-07T10:25:04.288052089</dateUpdate>
+    <dateCreation>2025-03-04T17:26:02.680713633</dateCreation>
+    <dateUpdate>2025-03-07T10:25:04.288052089</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -110,8 +110,8 @@
     <senderPhone>0812334455</senderPhone>
     <receiverName>Andi</receiverName>
     <receiverPhone>08777666555</receiverPhone>
-    <dateCreation>2025-06-05T08:15:30.123456789</dateCreation>
-    <dateUpdate>2025-06-07T10:25:04.289100093</dateUpdate>
+    <dateCreation>2025-02-05T08:15:30.123456789</dateCreation>
+    <dateUpdate>2025-02-07T10:25:04.289100093</dateUpdate>
     <courierId>1</courierId>
     <parcels>
         <Parcel>
@@ -122,19 +122,19 @@
         <ShipmentLog>
             <oldShipmentStatus>MENUNGGU_KONFIRMASI</oldShipmentStatus>
             <newShipmentStatus>DIPROSES</newShipmentStatus>
-            <timestamp>2025-06-05T09:30:15.123456789</timestamp>
+            <timestamp>2025-02-05T09:30:15.123456789</timestamp>
             <msg>Shipment status updated from MENUNGGU_KONFIRMASI to DIPROSES</msg>
         </ShipmentLog>
         <ShipmentLog>
             <oldShipmentStatus>DIPROSES</oldShipmentStatus>
             <newShipmentStatus>MENUNGGU_KURIR</newShipmentStatus>
-            <timestamp>2025-06-05T12:45:30.234567890</timestamp>
+            <timestamp>2025-02-05T12:45:30.234567890</timestamp>
             <msg>Shipment status updated from DIPROSES to MENUNGGU_KURIR</msg>
         </ShipmentLog>
         <ShipmentLog>
             <oldShipmentStatus>MENUNGGU_KURIR</oldShipmentStatus>
             <newShipmentStatus>DIKIRIM</newShipmentStatus>
-            <timestamp>2025-06-05T14:30:45.987654321</timestamp>
+            <timestamp>2025-02-05T14:30:45.987654321</timestamp>
             <msg>Shipment status updated from MENUNGGU_KURIR to DIKIRIM</msg>
         </ShipmentLog>
     </logs>
@@ -149,8 +149,8 @@
     <senderPhone>0813445566</senderPhone>
     <receiverName>Maya</receiverName>
     <receiverPhone>08666555444</receiverPhone>
-    <dateCreation>2025-06-05T10:20:15.456789012</dateCreation>
-    <dateUpdate>2025-06-07T10:25:04.290585399</dateUpdate>
+    <dateCreation>2025-05-05T10:20:15.456789012</dateCreation>
+    <dateUpdate>2025-05-07T10:25:04.290585399</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -167,13 +167,13 @@
         <ShipmentLog>
             <oldShipmentStatus>MENUNGGU_KONFIRMASI</oldShipmentStatus>
             <newShipmentStatus>DIPROSES</newShipmentStatus>
-            <timestamp>2025-06-05T11:15:30.456789012</timestamp>
+            <timestamp>2025-05-05T11:15:30.456789012</timestamp>
             <msg>Shipment status updated from MENUNGGU_KONFIRMASI to DIPROSES</msg>
         </ShipmentLog>
         <ShipmentLog>
             <oldShipmentStatus>DIPROSES</oldShipmentStatus>
             <newShipmentStatus>MENUNGGU_KURIR</newShipmentStatus>
-            <timestamp>2025-06-05T16:45:20.345678901</timestamp>
+            <timestamp>2025-05-05T16:45:20.345678901</timestamp>
             <msg>Shipment status updated from DIPROSES to MENUNGGU_KURIR</msg>
         </ShipmentLog>
     </logs>
@@ -190,8 +190,8 @@
     <senderPhone>1111111111</senderPhone>
     <receiverName>1111111111</receiverName>
     <receiverPhone>1111111111</receiverPhone>
-    <dateCreation>2025-06-05T13:45:00.789012345</dateCreation>
-    <dateUpdate>2025-06-07T10:25:04.292137647</dateUpdate>
+    <dateCreation>2025-05-05T13:45:00.789012345</dateCreation>
+    <dateUpdate>2025-05-07T10:25:04.292137647</dateUpdate>
     <courierId>1</courierId>
     <parcels>
         <Parcel>
@@ -202,13 +202,13 @@
         <ShipmentLog>
             <oldShipmentStatus>MENUNGGU_KONFIRMASI</oldShipmentStatus>
             <newShipmentStatus>MENUNGGU_KONFIRMASI</newShipmentStatus>
-            <timestamp>2025-06-07T09:22:07.629088295</timestamp>
+            <timestamp>2025-05-07T09:22:07.629088295</timestamp>
             <msg>Parcel removed with ID: 9</msg>
         </ShipmentLog>
         <ShipmentLog>
             <oldShipmentStatus>MENUNGGU_KONFIRMASI</oldShipmentStatus>
             <newShipmentStatus>DIPROSES</newShipmentStatus>
-            <timestamp>2025-06-07T09:22:07.629210996</timestamp>
+            <timestamp>2025-05-07T09:22:07.629210996</timestamp>
             <msg>Shipment status updated from MENUNGGU_KONFIRMASI to DIPROSES</msg>
         </ShipmentLog>
     </logs>
@@ -223,8 +223,8 @@
     <senderPhone>0815667788</senderPhone>
     <receiverName>Lila</receiverName>
     <receiverPhone>08444333222</receiverPhone>
-    <dateCreation>2025-06-04T09:30:45.234567890</dateCreation>
-    <dateUpdate>2025-06-07T10:25:04.293078738</dateUpdate>
+    <dateCreation>2025-03-04T09:30:45.234567890</dateCreation>
+    <dateUpdate>2025-03-07T10:25:04.293078738</dateUpdate>
     <courierId>2</courierId>
     <parcels>
         <Parcel>
@@ -238,25 +238,25 @@
         <ShipmentLog>
             <oldShipmentStatus>MENUNGGU_KONFIRMASI</oldShipmentStatus>
             <newShipmentStatus>DIPROSES</newShipmentStatus>
-            <timestamp>2025-06-04T10:15:00.234567890</timestamp>
+            <timestamp>2025-03-04T10:15:00.234567890</timestamp>
             <msg>Shipment status updated from MENUNGGU_KONFIRMASI to DIPROSES</msg>
         </ShipmentLog>
         <ShipmentLog>
             <oldShipmentStatus>DIPROSES</oldShipmentStatus>
             <newShipmentStatus>MENUNGGU_KURIR</newShipmentStatus>
-            <timestamp>2025-06-04T14:20:15.345678901</timestamp>
+            <timestamp>2025-03-04T14:20:15.345678901</timestamp>
             <msg>Shipment status updated from DIPROSES to MENUNGGU_KURIR</msg>
         </ShipmentLog>
         <ShipmentLog>
             <oldShipmentStatus>MENUNGGU_KURIR</oldShipmentStatus>
             <newShipmentStatus>DIKIRIM</newShipmentStatus>
-            <timestamp>2025-06-05T07:30:00.456789012</timestamp>
+            <timestamp>2025-03-05T07:30:00.456789012</timestamp>
             <msg>Shipment status updated from MENUNGGU_KURIR to DIKIRIM</msg>
         </ShipmentLog>
         <ShipmentLog>
             <oldShipmentStatus>DIKIRIM</oldShipmentStatus>
             <newShipmentStatus>TIBA_DI_TUJUAN</newShipmentStatus>
-            <timestamp>2025-06-05T18:20:30.567890123</timestamp>
+            <timestamp>2025-03-05T18:20:30.567890123</timestamp>
             <msg>Shipment status updated from DIKIRIM to TIBA_DI_TUJUAN</msg>
         </ShipmentLog>
     </logs>
