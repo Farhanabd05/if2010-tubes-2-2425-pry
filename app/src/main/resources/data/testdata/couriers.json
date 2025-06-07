@@ -1,0 +1,11 @@
+{"id":1,"name":"Agus","gender":"MALE","phoneNumber":"08123456789","photoPath":"/path/to/photo1.jpg","dateOfBirth":"1990-05-17","isDeleted":false}
+{"id":2,"name":"Budi","gender":"FEMALE","phoneNumber":"08987654321","photoPath":"/path/to/photo2.png","dateOfBirth":"1985-12-24","isDeleted":true}
+{"id":3,"name":"Citra","gender":"FEMALE","phoneNumber":"08213456780","photoPath":"/path/to/photo3.jpg","dateOfBirth":"1992-03-11","isDeleted":false}
+{"id":4,"name":"Dedi","gender":"MALE","phoneNumber":"08776543210","photoPath":"/path/to/photo4.png","dateOfBirth":"1988-07-29","isDeleted":false}
+{"id":5,"name":"Eka","gender":"FEMALE","phoneNumber":"08134567891","photoPath":"/path/to/photo5.jpg","dateOfBirth":"1994-10-05","isDeleted":true}
+{"id":6,"name":"Fajar","gender":"MALE","phoneNumber":"08521234567","photoPath":"/path/to/photo6.png","dateOfBirth":"1991-02-17","isDeleted":false}
+{"id":7,"name":"Gita","gender":"FEMALE","phoneNumber":"08319876543","photoPath":"/path/to/photo7.jpg","dateOfBirth":"1996-09-23","isDeleted":false}
+{"id":8,"name":"Hari","gender":"MALE","phoneNumber":"08227765432","photoPath":"/path/to/photo8.png","dateOfBirth":"1989-11-14","isDeleted":true}
+{"id":9,"name":"Ilham","gender":"MALE","phoneNumber":"08129876540","photoPath":"/path/to/photo9.jpg","dateOfBirth":"1993-04-30","isDeleted":false}
+{"id":10,"name":"Joko","gender":"MALE","phoneNumber":"08331234566","photoPath":"/path/to/photo10.png","dateOfBirth":"1987-08-19","isDeleted":false}
+{"id":11,"name":"Karina","gender":"FEMALE","phoneNumber":"08539987654","photoPath":"/path/to/photo11.jpg","dateOfBirth":"1995-01-08","isDeleted":true}

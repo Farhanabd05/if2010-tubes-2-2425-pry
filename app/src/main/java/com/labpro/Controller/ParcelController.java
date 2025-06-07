@@ -19,11 +19,15 @@ import javafx.scene.layout.VBox;
 import javafx.geometry.Insets;
 
 import com.labpro.Admin.Admin;
+import com.labpro.DataLoaderSaver.DataSaver;
 import com.labpro.Logistic.Parcel;
 import com.labpro.Logistic.enums.ParcelStatus;
 
 import java.net.URL;
 import java.util.ResourceBundle;
+
+import org.jfree.data.general.Dataset;
+
 import java.util.Optional;
 import java.util.ArrayList;
 import java.util.List;
@@ -55,7 +59,7 @@ public class ParcelController implements Initializable {
     private ObservableList<ParcelData> parcelList;    // Store current page parcels
     private FilteredList<ParcelData> filteredList;
     private Admin admin;
-    private static final String FILE_PATH = Admin.getInstance().getCurrentPath() + "/parcels.xml";
+    private static final String FILE_PATH = Admin.getInstance().getCurrentPath() + "/parcels." + Admin.getInstance().getCurrentExt().toLowerCase();
     private static final int ITEMS_PER_PAGE = 20;
     private int currentPage = 0;
     private int totalPages = 0;
@@ -298,7 +302,7 @@ public class ParcelController implements Initializable {
     private void setupEventHandlers() {
         addNewButton.setOnAction(e -> showAddParcelDialog());
         refreshButton.setOnAction(e -> loadDataFromXML());
-        // saveButton.setOnAction(e -> saveDataToXML());
+        // saveButton.setOnAction(e -> saveDataToPath());
         
         searchField.textProperty().addListener((observable, oldValue, newValue) -> {
             filteredList.setPredicate(parcel -> {
@@ -496,8 +500,7 @@ public class ParcelController implements Initializable {
         result.ifPresent(parcel -> {
             admin.addParcel(parcel);
             allParcelList.add(new ParcelData(parcel));
-            Admin admin = Admin.getInstance();
-            admin.saveAllParcelsToXML(FILE_PATH); // Save changes to XML
+            saveDataToPath(); // Save changes to XML or JSON based on current format
             refreshTableData(); // Refresh to show new parcel
             updateCountLabel();
             updateStatusLabel("Parcel added successfully");
@@ -592,8 +595,7 @@ public class ParcelController implements Initializable {
         Optional<Boolean> result = dialog.showAndWait();
         if (result.isPresent() && result.get()) {
             // Refresh the table to show updated values
-            Admin admin = Admin.getInstance();
-            admin.saveAllParcelsToXML(FILE_PATH); // Save changes to XMLx
+            saveDataToPath(); // Save changes to XML or JSON based on current format
             refreshTableData();
             updateStatusLabel("Parcel updated successfully");
         }
@@ -620,19 +622,17 @@ public class ParcelController implements Initializable {
             if (parcel != null) {
                 parcel.setParcelStatus(ParcelStatus.DELETED);
                 admin.updateParcel(parcel);
-                Admin admin = Admin.getInstance();
-                admin.saveAllParcelsToXML(FILE_PATH); // Save changes to XML
+                saveDataToPath(); // Save changes to XML or JSON based on current format
                 refreshTableData(); // This will remove it from view since we filter DELETED
                 updateStatusLabel("Parcel marked as deleted successfully");
             }
         }
     }
     
-    private void saveDataToXML() {
+    private void saveDataToPath() {
         try {
             Admin admin = Admin.getInstance();
-            admin.saveAllParcelsToXML(FILE_PATH);
-            updateStatusLabel("Data saved successfully to XML");
+            DataSaver.saveData(admin.getCurrentPath(),admin.getCurrentExt());
         } catch (Exception e) {
             updateStatusLabel("Error saving data: " + e.getMessage());
         }
