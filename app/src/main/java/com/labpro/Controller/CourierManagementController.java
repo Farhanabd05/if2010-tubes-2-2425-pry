@@ -61,12 +61,18 @@ public class CourierManagementController {
 		photoCol.setCellFactory(col -> new TableCell<>() {
 			private final ImageView iv = new ImageView();
 			{ iv.setFitWidth(32); iv.setFitHeight(32); }
-			@Override protected void updateItem(Void v, boolean empty){
-				super.updateItem(v,empty);
-				if (empty||getTableRow().getItem()==null){ setGraphic(null); return; }
-				Courier c = getTableRow().getItem();
-				if (c.getPhotoPath()!=null) iv.setImage(new Image("file:"+c.getPhotoPath(),32,32,true,true));
-				else iv.setImage(null);
+
+			@Override protected void updateItem(Void v, boolean empty) {
+				super.updateItem(v, empty);
+
+				TableRow<Courier> row = getTableRow();             // ← ambil sekali
+				if (empty || row == null || row.getItem() == null) {
+					setGraphic(null);
+					return;
+				}
+				Courier c = row.getItem();
+				iv.setImage(c.getPhotoPath() == null ? null :
+						new Image("file:" + c.getPhotoPath(), 32, 32, true, true));
 				setGraphic(iv);
 			}
 		});
@@ -75,13 +81,24 @@ public class CourierManagementController {
 			private final Button edit = new Button("✎");
 			private final Button del  = new Button("🗑");
 			{ edit.setStyle("-fx-font-size:10;"); del.setStyle("-fx-font-size:10;"); }
-			{ edit.setOnAction(e -> openForm(getRow(), true));
-				del .setOnAction(e -> softDelete(getRow())); }
-			@Override protected void updateItem(Void v, boolean empty){
-				super.updateItem(v,empty);
-				setGraphic(empty||getTableRow().getItem()==null? null : new HBox(4,edit,del));
+
+			{ edit.setOnAction(e -> openForm(getRowCourier(), true));
+				del .setOnAction(e -> softDelete(getRowCourier())); }
+
+			@Override protected void updateItem(Void v, boolean empty) {
+				super.updateItem(v, empty);
+
+				TableRow<Courier> row = getTableRow();
+				if (empty || row == null || row.getItem() == null) {
+					setGraphic(null);
+					return;
+				}
+				setGraphic(new HBox(4, edit, del));
 			}
-			private Courier getRow(){ return (Courier)getTableRow().getItem(); }
+			private Courier getRowCourier() {
+				TableRow<Courier> r = getTableRow();
+				return (r == null) ? null : r.getItem();
+			}
 		});
 
 		courierTable.setRowFactory(tv -> {

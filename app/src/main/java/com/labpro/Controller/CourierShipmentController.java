@@ -57,6 +57,7 @@ public class CourierShipmentController {
 
     @FXML
     private void initialize() {
+        shipmentsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         noResiColumn.setCellValueFactory(new PropertyValueFactory<>("resiNumber"));
         penerimaColumn.setCellValueFactory(new PropertyValueFactory<>("receiverName"));
         alamatColumn.setCellValueFactory(new PropertyValueFactory<>("destination"));
