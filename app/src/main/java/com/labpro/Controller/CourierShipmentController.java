@@ -5,7 +5,7 @@ import com.labpro.Courier.Courier;
 import com.labpro.DataLoaderSaver.DataSaver;
 import com.labpro.Logistic.Shipment;
 import com.labpro.Logistic.enums.ShipmentStatus;
-import com.labpro.Logistic.enums.ShipmentType;
+import javafx.scene.image.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -15,7 +15,10 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
+
+import java.net.URL;
 import java.util.*;
 
 public class CourierShipmentController {
@@ -66,7 +69,6 @@ public class CourierShipmentController {
         setupStatusColumn();
         setupActionColumn();
         setupActionSaveColumn();
-        setupAvatarMenu();
         setupPagination();
         shipmentsTable.setItems(currentPageData);
         adjustTableHeight();
@@ -74,6 +76,7 @@ public class CourierShipmentController {
 
     public void initForCourier(Courier c) {
         loggedCourier = c;
+        setupAvatarMenu();
         avatarMenuButton.setText(c.getName());
         shipmentList.setAll(Admin.getInstance().getAllShipments().getShipmentsByCourierId(c.getId()));
         setupPagination();
@@ -81,11 +84,52 @@ public class CourierShipmentController {
     }
 
     private void setupAvatarMenu() {
+        // menu item
         MenuItem profileItem = new MenuItem("Profil");
         profileItem.setOnAction(this::handleProfile);
-        MenuItem logoutItem = new MenuItem("Logout");
+        MenuItem logoutItem  = new MenuItem("Logout");
         logoutItem.setOnAction(this::handleLogout);
         avatarMenuButton.getItems().setAll(profileItem, logoutItem);
+
+        // gambar & nama
+        ImageView iv = new ImageView(getCourierAvatar(loggedCourier, 24));
+        iv.setFitWidth(24);
+        iv.setFitHeight(24);
+        iv.setPreserveRatio(true);
+        iv.setClip(new Circle(12, 12, 12));   // bulat
+
+        avatarMenuButton.setGraphic(iv);
+        avatarMenuButton.setText(loggedCourier.getName());
+    }
+
+    private Image getCourierAvatar(Courier c, double size) {
+
+        /* default resource berdasar gender */
+        String res = switch (c.getGender()) {
+            case MALE    -> "/img/male.png";
+            case FEMALE  -> "/img/female.png";
+            default      -> "/img/neutral.png";
+        };
+
+        if (c.getPhotoPath() != null &&
+                !c.getPhotoPath().isBlank() &&
+                !c.getPhotoPath().equalsIgnoreCase("null"))
+        {
+            try {
+                String path = c.getPhotoPath();
+                if (!path.startsWith("file:") && !path.startsWith("http"))
+                    path = "file:" + path;
+                Image img = new Image(path, size, size, true, true);
+                if (!img.isError()) return img;
+            } catch (Exception ignore) {
+                // fallback to default if error occure
+            }
+        }
+
+        URL url = CourierShipmentController.class.getResource(res);
+        return (url != null)
+                ? new Image(url.toString(), size, size, true, true)
+                : new Image("file:", size, size, true, true);
     }
 
     @FXML
