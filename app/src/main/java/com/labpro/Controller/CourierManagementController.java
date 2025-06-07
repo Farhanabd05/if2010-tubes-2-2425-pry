@@ -25,6 +25,7 @@ public class CourierManagementController {
 	@FXML private TableView<Courier> courierTable;
 	@FXML private TableColumn<Courier,Void>  photoCol;
 	@FXML private TableColumn<Courier,String> nameCol;
+	@FXML private TableColumn<Courier,String> totalCol;
 	@FXML private TableColumn<Courier,String> genderCol;
 	@FXML private TableColumn<Courier,String> dobCol;
 	@FXML private TableColumn<Courier,String> activeCol;
@@ -48,6 +49,14 @@ public class CourierManagementController {
 			return new ReadOnlyStringWrapper(t);
 		});
 		activeCol .setCellValueFactory(d -> new ReadOnlyStringWrapper(d.getValue().isDeleted() ? "NO" : "YES"));
+
+		totalCol .setCellValueFactory(d -> {
+			int n = Admin.getInstance()
+					.getAllShipments()
+					.getShipmentsByCourierId(d.getValue().getId())
+					.size();
+			return new ReadOnlyStringWrapper(String.valueOf(n));
+		});
 
 		photoCol.setCellFactory(col -> new TableCell<>() {
 			private final ImageView iv = new ImageView();
@@ -75,9 +84,22 @@ public class CourierManagementController {
 			private Courier getRow(){ return (Courier)getTableRow().getItem(); }
 		});
 
+		courierTable.setRowFactory(tv -> {
+			TableRow<Courier> r = new TableRow<>();
+			r.setOnMouseClicked(e -> {
+				if (e.getClickCount() == 2 && !r.isEmpty()) showDetail(r.getItem());
+			});
+			return r;
+		});
+
 		courierTable.setItems(pageData);
 		courierTable.setPadding(new Insets(0,0,0,0));
-
+		courierTable.setFixedCellSize(28);                // tinggi 1 baris ±28 px
+		double header = 28;                               // tinggi header
+		double h = header + ROWS_PER_PAGE * courierTable.getFixedCellSize();
+		courierTable.setPrefHeight(h);
+		courierTable.setMinHeight(h);
+		courierTable.setMaxHeight(h);
 		loadMasterAndPaginate();
 	}
 
@@ -121,5 +143,19 @@ public class CourierManagementController {
 		if (c == null) return;
 		Admin.getInstance().softDeleteCourier(c.getId());
 		loadMasterAndPaginate();
+	}
+
+	private void showDetail(Courier c) {
+		try {
+			FXMLLoader fx = new FXMLLoader(getClass().getResource("/fxml/profile_dialog.fxml"));
+			Parent root   = fx.load();
+			ProfileDialogController pc = fx.getController();
+			pc.setCourier(c);
+			Stage st = new Stage();
+			st.setTitle("Courier Detail");
+			st.initModality(Modality.APPLICATION_MODAL);
+			st.setScene(new Scene(root));
+			st.showAndWait();
+		} catch (Exception ex) { ex.printStackTrace(); }
 	}
 }
