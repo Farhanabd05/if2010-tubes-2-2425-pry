@@ -2,6 +2,7 @@ package com.labpro.Controller;
 
 import com.labpro.Admin.Admin;
 import com.labpro.Courier.Courier;
+import com.labpro.DataLoaderSaver.DataSaver;
 import com.labpro.Logistic.Shipment;
 import com.labpro.Logistic.enums.ShipmentStatus;
 import com.labpro.Logistic.enums.ShipmentType;
@@ -175,6 +176,7 @@ public class CourierShipmentController {
                 s.setShipmentStatus(chosen);
                 Admin.getInstance().updateShipment(s);
                 refreshRowAndPage();
+                DataSaver.saveData(Admin.getInstance().getCurrentPath(), Admin.getInstance().getCurrentExt());
             }
             private void onDelete() {
                 if (rowEmpty()) return;
@@ -183,6 +185,7 @@ public class CourierShipmentController {
                 currentPageData.remove(s);
                 setupPagination();
                 refreshRowAndPage();
+                DataSaver.saveData(Admin.getInstance().getCurrentPath(), Admin.getInstance().getCurrentExt());
             }
             private boolean rowEmpty() { return getTableRow() == null || getTableRow().getItem() == null; }
             private Shipment getRowShipment() { return (Shipment) getTableRow().getItem(); }
