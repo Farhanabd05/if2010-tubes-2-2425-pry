@@ -33,11 +33,12 @@ public class CourierManagementController {
 	@FXML private TableColumn<Courier,String> activeCol;
 	@FXML private TableColumn<Courier,Void>  actionCol;
 	@FXML private Label totalLabel;
+	@FXML private Label pageInfoLabel;
 	@FXML private Pagination pagination;
 
 	private final ObservableList<Courier> master = FXCollections.observableArrayList();
 	private final ObservableList<Courier> pageData = FXCollections.observableArrayList();
-	private static final int ROWS_PER_PAGE = 10;
+	private static final int ROWS_PER_PAGE = 15;
 
 	@FXML
 	private void initialize() {
@@ -60,10 +61,19 @@ public class CourierManagementController {
 			return new ReadOnlyStringWrapper(String.valueOf(n));
 		});
 
+		pagination.currentPageIndexProperty().addListener((obs, oldIndex, newIndex) -> {
+			updatePageInfoLabel(newIndex.intValue());
+		});
+
 		photoCol.setCellFactory(col -> new TableCell<>() {
 
 			private final ImageView iv = new ImageView();
-			{ iv.setFitWidth(32); iv.setFitHeight(32); iv.setPreserveRatio(true); }
+			{   iv.setFitWidth(32);
+				iv.setFitHeight(32);
+				iv.setPreserveRatio(true);
+				javafx.scene.shape.Circle clip = new javafx.scene.shape.Circle(16, 16, 16);
+				iv.setClip(clip);
+			}
 
 			@Override
 			protected void updateItem(Void v, boolean empty) {
@@ -78,14 +88,19 @@ public class CourierManagementController {
 				Courier c = row.getItem();
 				Image img;
 
-				/* pakai foto user jika ada dan ≠ "null" */
-				if (c.getPhotoPath() != null && !c.getPhotoPath().isBlank()
-						&& !c.getPhotoPath().equalsIgnoreCase("null")) {
+				if (c.getPhotoPath() != null &&
+						!c.getPhotoPath().isBlank() &&
+						!c.getPhotoPath().equalsIgnoreCase("null"))
+				{
 					try {
-						img = new Image(c.getPhotoPath(), 32, 32, true, true);
+						String path = c.getPhotoPath();
+						if (!path.startsWith("file:") && !path.startsWith("http"))
+							path = "file:" + path;
+
+						img = new Image(path, 32, 32, true, true);
 						if (img.isError()) throw new IllegalArgumentException();
 					} catch (Exception e) {
-						img = loadDefault(c);   // fallback
+						img = loadDefault(c);
 					}
 				} else {
 					img = loadDefault(c);
@@ -96,6 +111,7 @@ public class CourierManagementController {
 			}
 
 			private Image loadDefault(Courier c) {
+				/* default resource berdasar gender */
 				String res;
 				switch (c.getGender()) {
 					case MALE:
@@ -108,24 +124,28 @@ public class CourierManagementController {
 						res = "/img/neutral.png";
 						break;
 				}
+
 				URL url = CourierManagementController.class.getResource(res);
-				if (url == null) {
-					System.err.println("Default image not found: " + res);
-					res = "/img/neutral.png"; // fallback to neutral
-				}
-				return new Image(CourierManagementController.class.getResource(res).toString(), 32, 32, true, true);
+				return (url != null)
+						? new Image(url.toString(), 32, 32, true, true)
+						: new Image("file:", 32, 32, true, true);
 			}
 		});
 
 		actionCol.setCellFactory(col -> new TableCell<>() {
 			private final Button edit = new Button("✎");
-			private final Button del  = new Button("🗑");
-			{ edit.setStyle("-fx-font-size:10;"); del.setStyle("-fx-font-size:10;"); }
+			private final Button del = new Button("🗑");
 
-			{ edit.setOnAction(e -> openForm(getRowCourier(), true));
-				del .setOnAction(e -> softDelete(getRowCourier())); }
+			{
+				edit.getStyleClass().add("edit-button");
+				del.getStyleClass().add("delete-button");
 
-			@Override protected void updateItem(Void v, boolean empty) {
+				edit.setOnAction(e -> openForm(getRowCourier(), true));
+				del.setOnAction(e -> softDelete(getRowCourier()));
+			}
+
+			@Override
+			protected void updateItem(Void v, boolean empty) {
 				super.updateItem(v, empty);
 
 				TableRow<Courier> row = getTableRow();
@@ -135,9 +155,30 @@ public class CourierManagementController {
 				}
 				setGraphic(new HBox(4, edit, del));
 			}
+
 			private Courier getRowCourier() {
 				TableRow<Courier> r = getTableRow();
 				return (r == null) ? null : r.getItem();
+			}
+		});
+
+		// Apply custom styling to the active status column
+		activeCol.setCellFactory(col -> new TableCell<Courier, String>() {
+			@Override
+			protected void updateItem(String item, boolean empty) {
+				super.updateItem(item, empty);
+
+				if (empty || item == null) {
+					setText(null);
+					setGraphic(null);
+				} else {
+					setText(item);
+					if ("YES".equals(item)) {
+						getStyleClass().add("active-yes");
+					} else if ("NO".equals(item)) {
+						getStyleClass().add("active-no");
+					}
+				}
 			}
 		});
 
@@ -150,13 +191,6 @@ public class CourierManagementController {
 		});
 
 		courierTable.setItems(pageData);
-		courierTable.setPadding(new Insets(0,0,0,0));
-		courierTable.setFixedCellSize(35);                // tinggi 1 baris ±28 px
-		double header = 28;                               // tinggi header
-		double h = header + ROWS_PER_PAGE * courierTable.getFixedCellSize();
-		courierTable.setPrefHeight(h);
-		courierTable.setMinHeight(h);
-		courierTable.setMaxHeight(h);
 		loadMasterAndPaginate();
 	}
 
@@ -166,7 +200,13 @@ public class CourierManagementController {
 		int pages = (int) Math.ceil((double) master.size()/ROWS_PER_PAGE);
 		pagination.setPageCount(Math.max(pages,1));
 		pagination.setPageFactory(this::createPage);
+		updatePageInfoLabel(pagination.getCurrentPageIndex());
 		updatePage(0);
+	}
+
+	private void updatePageInfoLabel(int pageIndex) {
+		int totalPages = pagination.getPageCount();
+		pageInfoLabel.setText(String.format("Showing page %d of %d", pageIndex + 1, totalPages));
 	}
 
 	private VBox createPage(int pageIndex){
@@ -191,7 +231,7 @@ public class CourierManagementController {
 			Stage st = new Stage();
 			st.setTitle(editing? "Edit Courier" : "Add Courier");
 			st.initModality(Modality.APPLICATION_MODAL);
-			st.setScene(new Scene(root, 400, 350));
+			st.setScene(new Scene(root, 400, 500));
 			st.showAndWait();
 		}catch(Exception ex){ ex.printStackTrace(); }
 	}
@@ -206,6 +246,7 @@ public class CourierManagementController {
 		try {
 			FXMLLoader fx = new FXMLLoader(getClass().getResource("/fxml/profile_dialog.fxml"));
 			Parent root   = fx.load();
+			root.getStylesheets().add(getClass().getResource("/css/profile.css").toExternalForm());
 			ProfileDialogController pc = fx.getController();
 			pc.setCourier(c);
 			Stage st = new Stage();
@@ -214,5 +255,26 @@ public class CourierManagementController {
 			st.setScene(new Scene(root));
 			st.showAndWait();
 		} catch (Exception ex) { ex.printStackTrace(); }
+	}
+
+	private Image loadDefault(Courier c) {
+		/* default resource berdasar gender */
+		String res;
+		switch (c.getGender()) {
+			case MALE:
+				res = "/img/male.png";
+				break;
+			case FEMALE:
+				res = "/img/female.png";
+				break;
+			default:
+				res = "/img/neutral.png";
+				break;
+		}
+
+		URL url = CourierManagementController.class.getResource(res);
+		return (url != null)
+				? new Image(url.toString(), 32, 32, true, true)
+				: new Image("file:", 32, 32, true, true);
 	}
 }

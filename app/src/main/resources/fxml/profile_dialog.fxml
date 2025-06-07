@@ -4,49 +4,70 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.control.*?>
 
+<?import java.net.URL?>
+<?import java.lang.String?>
 <BorderPane fx:controller="com.labpro.Controller.ProfileDialogController"
             prefWidth="600" prefHeight="420"
             xmlns:fx="http://javafx.com/fxml">
+    <styleClass>
+        <String fx:value="profile-dialog"/>
+    </styleClass>
 
-    <left>
-        <VBox spacing="10" alignment="TOP_CENTER" BorderPane.alignment="CENTER">
-            <ImageView fx:id="avatarView" fitWidth="120" fitHeight="120"
-                       style="-fx-effect: dropshadow(gaussian,rgba(0,0,0,0.4),6,0,0,0);" />
-            <Label fx:id="nameLabel" style="-fx-font-size:16px;-fx-font-weight:bold;" />
-            <Label fx:id="idLabel" textFill="#666" />
+<left>
+<VBox spacing="10" alignment="TOP_CENTER"
+      BorderPane.alignment="CENTER"
+      styleClass="profile-left">
+    <ImageView fx:id="avatarView"
+               fitWidth="120" fitHeight="120"
+               styleClass="avatar-img"/>
+    <Label fx:id="nameLabel" styleClass="profile-name"/>
+    <Label fx:id="idLabel"   styleClass="profile-id"/>
+</VBox>
+</left>
+
+<center>
+    <GridPane hgap="12" vgap="10" styleClass="profile-grid">
+        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+        <columnConstraints>
+            <ColumnConstraints percentWidth="50"/>
+            <ColumnConstraints percentWidth="50"/>
+        </columnConstraints>
+
+        <!-- First column -->
+        <VBox spacing="2" GridPane.rowIndex="0" GridPane.columnIndex="0">
+            <Label text="Nama" styleClass="field-name"/>
+            <Label fx:id="namaField" styleClass="field-value"/>
         </VBox>
-    </left>
 
-    <center>
-        <GridPane hgap="12" vgap="10">
-            <padding>
-                <Insets top="20" right="20" bottom="20" left="20"/>
-            </padding>
+        <VBox spacing="2" GridPane.rowIndex="1" GridPane.columnIndex="0">
+            <Label text="Jenis Kelamin" styleClass="field-name"/>
+            <Label fx:id="genderField" styleClass="field-value"/>
+        </VBox>
 
-            <columnConstraints>
-                <ColumnConstraints halignment="RIGHT" percentWidth="35"/>
-                <ColumnConstraints percentWidth="65"/>
-            </columnConstraints>
+        <VBox spacing="2" GridPane.rowIndex="2" GridPane.columnIndex="0">
+            <Label text="Tanggal Lahir" styleClass="field-name"/>
+            <Label fx:id="birthField" styleClass="field-value"/>
+        </VBox>
 
-            <Label text="Nama:"            GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-            <Label fx:id="namaField"       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <!-- Second column -->
+        <VBox spacing="2" GridPane.rowIndex="0" GridPane.columnIndex="1">
+            <Label text="No. Telepon" styleClass="field-name"/>
+            <Label fx:id="phoneField" styleClass="field-value"/>
+        </VBox>
 
-            <Label text="Jenis Kelamin:"   GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-            <Label fx:id="genderField"     GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <VBox spacing="2" GridPane.rowIndex="1" GridPane.columnIndex="1">
+            <Label text="Status" styleClass="field-name"/>
+            <Label fx:id="statusField" styleClass="field-value profile-status"/>
+        </VBox>
 
-            <Label text="Tanggal Lahir:"   GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-            <Label fx:id="birthField"      GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <VBox spacing="2" GridPane.rowIndex="2" GridPane.columnIndex="1">
+            <Label text="Total Shipment" styleClass="field-name"/>
+            <Label fx:id="totalField" styleClass="field-value"/>
+        </VBox>
+    </GridPane>
+</center>
 
-            <Label text="No. Telepon:"     GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-            <Label fx:id="phoneField"      GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+<right><Pane prefWidth="40"/></right>
+        </BorderPane>
 
-            <Label text="Status:"          GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-            <Label fx:id="statusField"     GridPane.rowIndex="4" GridPane.columnIndex="1"/>
-
-            <Label text="Total Shipment:"  GridPane.rowIndex="5" GridPane.columnIndex="0"/>
-            <Label fx:id="totalField"      GridPane.rowIndex="5" GridPane.columnIndex="1"/>
-        </GridPane>
-    </center>
-
-    <right><Pane prefWidth="40"/></right>
-</BorderPane>

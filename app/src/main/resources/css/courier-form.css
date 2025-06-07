@@ -1,0 +1,80 @@
+/* Form container with white background */
+.form-container {
+    -fx-background-color: white;
+}
+
+/* Reduced padding for inputs */
+.form-input {
+    -fx-background-color: white;
+    -fx-border-color: #d1d5db;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-padding: 6 10;
+    -fx-font-size: 14px;
+    -fx-pref-height: 34px;
+}
+
+/* Label adjustments */
+.form-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #374151;
+    -fx-padding: 2 0 1 0;
+}
+
+/* Smaller error label */
+.error-label {
+    -fx-text-fill: #ef4444;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-padding: 8 0 0 0;
+}
+
+/* Browse button with reduced padding */
+.browse-button {
+    -fx-background-color: #f3f4f6;
+    -fx-text-fill: #374151;
+    -fx-border-color: #d1d5db;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-padding: 6 12;
+    -fx-font-weight: 600;
+    -fx-font-size: 13px;
+}
+
+.browse-button:hover {
+    -fx-background-color: #e5e7eb;
+}
+
+/* Cancel button styling */
+.cancel-button {
+    -fx-background-color: #f3f4f6;
+    -fx-text-fill: #4b5563;
+    -fx-border-color: #d1d5db;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-padding: 6 14;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-min-width: 70px;
+}
+
+.cancel-button:hover {
+    -fx-background-color: #e5e7eb;
+}
+
+/* Save button styling */
+.save-button {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 6 14;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-min-width: 70px;
+}
+
+.save-button:hover {
+    -fx-background-color: #2563eb;
+}

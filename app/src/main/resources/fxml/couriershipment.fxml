@@ -1,75 +1,78 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.Circle?>
+<?import java.net.URL?>
 
-<BorderPane xmlns="http://javafx.com/javafx/8"
-            xmlns:fx="http://javafx.com/fxml/1"
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.labpro.Controller.CourierShipmentController">
+    <stylesheets>
+        <URL value="@/css/couriershipment-table.css"/>
+    </stylesheets>
 
-    <!-- Padding untuk keseluruhan BorderPane -->
-    <padding>
-        <Insets top="10" right="10" bottom="10" left="10"/>
-    </padding>
-
-    <!-- BAGIAN ATAS: judul + avatar + dropdown menu -->
     <top>
-        <HBox spacing="10" style="-fx-background-color: #f8f9fa;">
-            <padding>
-                <Insets top="10" right="10" bottom="10" left="10"/>
-            </padding>
-            <children>
-                <!-- Label judul di kiri -->
-                <Label text="Courier Dashboard"
-                       style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+        <VBox spacing="15">
+            <!-- Header with title and menu button -->
+            <HBox spacing="10" styleClass="top-header">
+                <MenuButton fx:id="avatarMenuButton" text="Courier Name"/>
+                <Label text="Courier Shipment Management" styleClass="header-title" HBox.hgrow="ALWAYS" />
+            </HBox>
 
-                <!-- Region untuk mendorong avatar ke kanan -->
-                <Region HBox.hgrow="ALWAYS"/>
-
-                <!-- MenuButton (avatar) -->
-                <MenuButton fx:id="avatarMenuButton"
-                            style="-fx-padding: 0;">
-                    <!-- defining the tooltip as a nested Tooltip node, not as a raw string -->
-                    <tooltip>
-                        <Tooltip text="Account"/>
-                    </tooltip>
-
-                    <!-- graphic = lingkaran abu-abu sebagai placeholder avatar -->
-                    <graphic>
-                        <Circle radius="16" fill="#CCCCCC"/>
-                    </graphic>
-
-                    <items>
-                        <!-- satu contoh MenuItem placeholder -->
-                        <MenuItem text="Profile" onAction="#handleProfile"/>
-                        <MenuItem text="Logout" onAction="#handleLogout"/>
-                    </items>
-                </MenuButton>
-            </children>
-        </HBox>
+            <!-- Status Counters with margin and padding -->
+            <HBox styleClass="status-counters">
+                <children>
+                    <HBox styleClass="status-counter, menunggu">
+                        <children>
+                            <Label text="Menunggu Konfirmasi: " />
+                            <Label fx:id="menungguLabel" text="0" styleClass="value" />
+                        </children>
+                    </HBox>
+                    <HBox styleClass="status-counter, diproses">
+                        <children>
+                            <Label text="Diproses: " />
+                            <Label fx:id="diprosesLabel" text="0" styleClass="value" />
+                        </children>
+                    </HBox>
+                    <HBox styleClass="status-counter, menunggu-kurir">
+                        <children>
+                            <Label text="Menunggu Kurir: " />
+                            <Label fx:id="menungguKurirLabel" text="0" styleClass="value" />
+                        </children>
+                    </HBox>
+                    <HBox styleClass="status-counter, gagal">
+                        <children>
+                            <Label text="Gagal: " />
+                            <Label fx:id="gagalLabel" text="0" styleClass="value" />
+                        </children>
+                    </HBox>
+                </children>
+            </HBox>
+        </VBox>
     </top>
 
-    <!-- BAGIAN TENGAH: TableView dan Pagination -->
     <center>
         <VBox spacing="10">
-            <TableView fx:id="shipmentsTable"
-                       prefWidth="800"
-                       prefHeight="400"
-                       VBox.vgrow="ALWAYS">
+            <!-- Table -->
+            <TableView fx:id="shipmentsTable" VBox.vgrow="ALWAYS">
                 <columns>
-                    <TableColumn fx:id="noResiColumn" text="No. Resi" prefWidth="100"/>
+                    <TableColumn fx:id="noResiColumn" text="No. Resi" prefWidth="120"/>
                     <TableColumn fx:id="penerimaColumn" text="Penerima" prefWidth="150"/>
-                    <TableColumn fx:id="alamatColumn" text="Alamat" prefWidth="250"/>
-                    <TableColumn fx:id="statusColumn" text="Status" prefWidth="150"/>
-                    <TableColumn fx:id="actionColumn" text="Aksi" prefWidth="150"/>
-                    <TableColumn fx:id="saveColumn" prefWidth="75" text="Simpan" />
+                    <TableColumn fx:id="alamatColumn" text="Alamat" prefWidth="220"/>
+                    <TableColumn fx:id="statusColumn" text="Status" prefWidth="120"/>
+                    <TableColumn fx:id="actionColumn" text="Aksi" prefWidth="160"/>
+                    <TableColumn fx:id="saveColumn" text="Simpan" prefWidth="80"/>
                 </columns>
             </TableView>
 
-            <Pagination fx:id="pagination" maxPageIndicatorCount="5" />
+            <!-- Pagination -->
+            <VBox alignment="CENTER" spacing="5">
+                <Pagination fx:id="pagination" pageCount="1" maxPageIndicatorCount="7" />
+                <Label fx:id="pageInfoLabel" text="Showing page 1 of 1" styleClass="page-label" />
+            </VBox>
         </VBox>
     </center>
 
+    <padding>
+        <Insets top="10" right="30" bottom="30" left="30" />
+    </padding>
 </BorderPane>

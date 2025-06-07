@@ -2,21 +2,50 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
+<?import java.net.URL?>
 
-<VBox spacing="12"
+<VBox styleClass="form-container"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.labpro.Controller.CourierFormController"
-      prefWidth="380" prefHeight="310">
-    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+      prefWidth="380" prefHeight="600" spacing="6" minHeight="600">
+    <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
 
-    <TextField fx:id="nameField" promptText="Name"/>
-    <ChoiceBox fx:id="genderChoice"/>
-    <TextField fx:id="phoneField" promptText="Phone Number"/>
-    <DatePicker fx:id="birthPicker"/>
-    <TextField fx:id="photoField" promptText="Photo Path"/>
-    <Label fx:id="errorLabel" textFill="red"/>
+    <stylesheets>
+        <URL value="@/css/courier-form.css"/>
+    </stylesheets>
+
+    <!-- Name field -->
+    <Label text="Name" styleClass="form-label"/>
+    <TextField fx:id="nameField" styleClass="form-input"/>
+
+    <!-- Gender field -->
+    <Label text="Gender" styleClass="form-label"/>
+    <ChoiceBox fx:id="genderChoice" styleClass="form-input"/>
+
+    <!-- Phone field -->
+    <Label text="Phone Number" styleClass="form-label"/>
+    <TextField fx:id="phoneField" styleClass="form-input"/>
+
+    <!-- Birth date field -->
+    <Label text="Birth Date" styleClass="form-label"/>
+    <DatePicker fx:id="birthPicker" styleClass="form-input"/>
+
+    <!-- Photo field with file chooser -->
+    <Label text="Photo" styleClass="form-label"/>
+    <HBox spacing="6">
+        <TextField fx:id="photoField" HBox.hgrow="ALWAYS" styleClass="form-input"/>
+        <Button text="Browse" onAction="#handleBrowsePhoto" styleClass="browse-button"/>
+    </HBox>
+
+    <!-- Error label -->
+    <Label fx:id="errorLabel" styleClass="error-label" minHeight="24"/>
+
+    <!-- Spacer -->
+    <Region VBox.vgrow="ALWAYS"/>
+
+    <!-- Action buttons -->
     <HBox spacing="10" alignment="CENTER_RIGHT">
-        <Button text="Save" onAction="#handleSave" maxWidth="80"/>
-        <Button text="Cancel" onAction="#handleCancel" maxWidth="80"/>
+        <Button text="Cancel" onAction="#handleCancel" styleClass="cancel-button"/>
+        <Button text="Save" onAction="#handleSave" styleClass="save-button"/>
     </HBox>
 </VBox>

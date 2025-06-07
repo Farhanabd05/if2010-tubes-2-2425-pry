@@ -32,10 +32,16 @@ public class CourierShipmentController {
     @FXML private TableColumn<Shipment,Void> actionColumn;
     @FXML private TableColumn<Shipment,Void> saveColumn;
     @FXML private Pagination pagination;
+    @FXML private Label menungguLabel;
+    @FXML private Label diprosesLabel;
+    @FXML private Label menungguKurirLabel;
+    @FXML private Label gagalLabel;
+    @FXML private Label pageInfoLabel;
+
 
     private final ObservableList<Shipment> shipmentList = FXCollections.observableArrayList();
     private final ObservableList<Shipment> currentPageData = FXCollections.observableArrayList();
-    private static final int ROWS_PER_PAGE = 10;
+    private static final int ROWS_PER_PAGE = 15;
     private Courier loggedCourier;
 
     private static final Map<ShipmentStatus,List<ShipmentStatus>> ALLOWED_TRANSITIONS =
@@ -54,7 +60,7 @@ public class CourierShipmentController {
             ctrl.initForCourier(c);
             Stage stage = new Stage();
             stage.setTitle("Courier Shipment Management");
-            stage.setScene(new Scene(root, 900, 600));
+            stage.setScene(new Scene(root, 1000, 600));
             stage.show();
         } catch (Exception ex) { ex.printStackTrace(); }
     }
@@ -71,14 +77,13 @@ public class CourierShipmentController {
         setupActionSaveColumn();
         setupPagination();
         shipmentsTable.setItems(currentPageData);
-        adjustTableHeight();
     }
-
     public void initForCourier(Courier c) {
         loggedCourier = c;
         setupAvatarMenu();
         avatarMenuButton.setText(c.getName());
         shipmentList.setAll(Admin.getInstance().getAllShipments().getShipmentsByCourierId(c.getId()));
+        updateStatusCounters();
         setupPagination();
         shipmentsTable.refresh();
     }
@@ -144,6 +149,8 @@ public class CourierShipmentController {
         try {
             FXMLLoader fx = new FXMLLoader(getClass().getResource("/fxml/profile_dialog.fxml"));
             Parent root = fx.load();
+            // set css
+            root.getStylesheets().add(getClass().getResource("/css/profile.css").toExternalForm());
             ProfileDialogController pc = fx.getController();
             pc.setCourier(loggedCourier);
 
@@ -154,6 +161,12 @@ public class CourierShipmentController {
             st.setResizable(false);
             st.showAndWait();
         } catch (Exception ex) { ex.printStackTrace(); }
+    }
+
+    // Add this method to update the page info label
+    private void updatePageInfoLabel(int pageIndex) {
+        int totalPages = pagination.getPageCount();
+        pageInfoLabel.setText(String.format("Showing page %d of %d", pageIndex + 1, totalPages));
     }
 
     private void setupStatusColumn() {
@@ -254,6 +267,7 @@ public class CourierShipmentController {
 
                 Admin.getInstance().updateShipment(s);
                 refreshRowAndPage();
+                updateStatusCounters();
                 DataSaver.saveData(Admin.getInstance().getCurrentPath(), Admin.getInstance().getCurrentExt());
             }
             private void onDelete() {
@@ -263,6 +277,7 @@ public class CourierShipmentController {
                 currentPageData.remove(s);
                 setupPagination();
                 refreshRowAndPage();
+                updateStatusCounters();
                 DataSaver.saveData(Admin.getInstance().getCurrentPath(), Admin.getInstance().getCurrentExt());
             }
             private boolean rowEmpty() { return getTableRow() == null || getTableRow().getItem() == null; }
@@ -275,23 +290,44 @@ public class CourierShipmentController {
         int pages = (int) Math.ceil((double) shipmentList.size() / ROWS_PER_PAGE);
         pagination.setPageCount(Math.max(1, pages));
         pagination.setPageFactory(i -> { updatePage(i); return new Label(); });
+        updatePageInfoLabel(pagination.getCurrentPageIndex());
         updatePage(0);
     }
     private void updatePage(int idx) {
         int from = idx * ROWS_PER_PAGE, to = Math.min(from + ROWS_PER_PAGE, shipmentList.size());
+        updatePageInfoLabel(pagination.getCurrentPageIndex());
         currentPageData.setAll(shipmentList.subList(from, to));
     }
     private void updateCurrentPageData() { updatePage(pagination.getCurrentPageIndex()); }
 
-    private void adjustTableHeight() {
-        double h = 30 + ROWS_PER_PAGE * 30 + 20;
-        shipmentsTable.setPrefHeight(h);
-    }
 
     @FXML
     private void handleLogout(ActionEvent e) {
         ((Stage) shipmentsTable.getScene().getWindow()).close();
         try { new LoginController().showRoleSelection(new Stage()); }
         catch (Exception ex) { ex.printStackTrace(); }
+    }
+
+    private void updateStatusCounters() {
+        long menunggu = shipmentList.stream()
+                .filter(s -> s.getShipmentStatus() == ShipmentStatus.MENUNGGU_KONFIRMASI)
+                .count();
+
+        long diproses = shipmentList.stream()
+                .filter(s -> s.getShipmentStatus() == ShipmentStatus.DIPROSES)
+                .count();
+
+        long menungguKurir = shipmentList.stream()
+                .filter(s -> s.getShipmentStatus() == ShipmentStatus.MENUNGGU_KURIR)
+                .count();
+
+        long gagal = shipmentList.stream()
+                .filter(s -> s.getShipmentStatus() == ShipmentStatus.GAGAL)
+                .count();
+
+        menungguLabel.setText(String.valueOf(menunggu));
+        diprosesLabel.setText(String.valueOf(diproses));
+        menungguKurirLabel.setText(String.valueOf(menungguKurir));
+        gagalLabel.setText(String.valueOf(gagal));
     }
 }
