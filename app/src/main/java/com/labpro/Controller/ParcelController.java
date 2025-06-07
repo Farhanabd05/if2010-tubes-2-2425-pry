@@ -12,6 +12,8 @@ import javafx.fxml.Initializable;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.geometry.Insets;
@@ -23,11 +25,14 @@ import com.labpro.Logistic.enums.ParcelStatus;
 import java.net.URL;
 import java.util.ResourceBundle;
 import java.util.Optional;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ParcelController implements Initializable {
     
     @FXML private Button addNewButton;
     @FXML private Button refreshButton;
+    // @FXML private Button saveButton;
     @FXML private TextField searchField;
     @FXML private ComboBox<String> statusFilter;
     @FXML private TableView<ParcelData> parcelTable;
@@ -41,24 +46,40 @@ public class ParcelController implements Initializable {
     @FXML private TableColumn<ParcelData, Void> actionsColumn;
     @FXML private Label statusLabel;
     @FXML private Label countLabel;
+    @FXML private Button nextButton;
+    @FXML private Button prevButton;
+    @FXML private Label pageLabel;
+    @FXML private HBox pageButtonsBox;
     
-    private ObservableList<ParcelData> parcelList;
+    private ObservableList<ParcelData> allParcelList; // Store all parcels
+    private ObservableList<ParcelData> parcelList;    // Store current page parcels
     private FilteredList<ParcelData> filteredList;
     private Admin admin;
-    private static final String XML_FILE_PATH = "src/main/resources/data/Parcel.xml"; // Hardcoded path for simplicity, can be parameterized later
+    private static final String XML_FILE_PATH = "src/main/resources/data/Parcel.xml";
+    private static final int ITEMS_PER_PAGE = 20;
+    private int currentPage = 0;
+    private int totalPages = 0;
+    private List<Button> pageButtons;
+    private static final int MAX_PAGE_BUTTONS = 5;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         admin = Admin.getInstance();
+        pageButtons = new ArrayList<>();
+        
+        // saveButton.setText("Save");
+        // saveButton.getStyleClass().add("add-btn");
+        
         setupTable();
         loadDataFromXML(); // This might be redundant if data is already loaded in Admin, for now leave it here
         setupEventHandlers();
     }
     
     private void setupTable() {
+        allParcelList = FXCollections.observableArrayList();
         parcelList = FXCollections.observableArrayList();
-        filteredList = new FilteredList<>(parcelList, p -> true);
-        parcelTable.setItems(filteredList);
+        filteredList = new FilteredList<>(allParcelList, p -> true);
+        parcelTable.setItems(parcelList); // Table still shows current page data
         
         // PERFORMANCE: Optimizations for smooth scrolling
         parcelTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
@@ -258,10 +279,8 @@ public class ParcelController implements Initializable {
                         editBtn.setDisable(isRegistered);
                         deleteBtn.setDisable(isRegistered);
                         
-                        // View button is always enabled
                         viewBtn.setDisable(false);
                         
-                        // Add visual feedback for disabled state
                         if (isRegistered) {
                             editBtn.setStyle("-fx-opacity: 0.5");
                             deleteBtn.setStyle("-fx-opacity: 0.5");
@@ -279,6 +298,7 @@ public class ParcelController implements Initializable {
     private void setupEventHandlers() {
         addNewButton.setOnAction(e -> showAddParcelDialog());
         refreshButton.setOnAction(e -> loadDataFromXML());
+        // saveButton.setOnAction(e -> saveDataToXML());
         
         searchField.textProperty().addListener((observable, oldValue, newValue) -> {
             filteredList.setPredicate(parcel -> {
@@ -290,6 +310,8 @@ public class ParcelController implements Initializable {
                        parcel.getItemType().toLowerCase().contains(lowerCaseFilter) ||
                        parcel.getStatus().toLowerCase().contains(lowerCaseFilter);
             });
+            currentPage = 0; // Reset to first page when search changes
+            updatePagination();
             updateCountLabel();
         });
         
@@ -302,8 +324,14 @@ public class ParcelController implements Initializable {
                 }
                 return parcel.getStatus().equals(newValue);
             });
+            currentPage = 0; // Reset to first page when filter changes
+            updatePagination();
             updateCountLabel();
         });
+        
+        // Pagination buttons
+        nextButton.setOnAction(e -> goToNextPage());
+        prevButton.setOnAction(e -> goToPrevPage());
     }
     
     private void loadDataFromXML() {
@@ -318,14 +346,84 @@ public class ParcelController implements Initializable {
     }
     
     private void refreshTableData() {
-        parcelList.clear();
+        allParcelList.clear();
         for (Parcel parcel : admin.getAllParcels().getAll().values()) {
-            // Only show non-deleted parcels
             if (parcel.getParcelStatus() != ParcelStatus.DELETED) {
-                parcelList.add(new ParcelData(parcel));
+                allParcelList.add(new ParcelData(parcel));
             }
         }
+        currentPage = 0;
+        updatePagination();
         updateCountLabel();
+    }
+    
+    private void updatePagination() {
+        totalPages = (int) Math.ceil((double) filteredList.size() / ITEMS_PER_PAGE);
+        currentPage = Math.min(currentPage, Math.max(totalPages - 1, 0)); // Ensure current page is within bounds
+        
+        // Update displayed parcels based on current page
+        int fromIndex = currentPage * ITEMS_PER_PAGE;
+        int toIndex = Math.min(fromIndex + ITEMS_PER_PAGE, filteredList.size());
+        
+        parcelList.clear();
+        if (fromIndex < filteredList.size()) {
+            parcelList.addAll(filteredList.subList(fromIndex, toIndex));
+        }
+        
+        updatePageButtons();
+        // Update pagination controls
+        prevButton.setDisable(currentPage == 0);
+        nextButton.setDisable(currentPage >= totalPages - 1 || totalPages == 0);
+        pageLabel.setText("Page " + (currentPage + 1) + " of " + Math.max(totalPages, 1));
+    }
+
+    private void updatePageButtons() {
+        pageButtonsBox.getChildren().clear();
+        pageButtons.clear();
+
+        if (totalPages <= 0) return;
+
+        // Calculate the range of page numbers to show
+        int startPage = Math.max(0, currentPage - (MAX_PAGE_BUTTONS / 2));
+        int endPage = Math.min(totalPages - 1, startPage + MAX_PAGE_BUTTONS - 1);
+
+        // Adjust startPage if we're near the end
+        if (endPage - startPage + 1 < MAX_PAGE_BUTTONS) {
+            startPage = Math.max(0, endPage - MAX_PAGE_BUTTONS + 1);
+        }
+
+        // Create and add page buttons
+        for (int i = startPage; i <= endPage; i++) {
+            Button pageButton = new Button(String.valueOf(i + 1));
+            pageButton.getStyleClass().add("page-button");
+            
+            if (i == currentPage) {
+                pageButton.getStyleClass().add("current-page");
+            }
+            
+            final int pageNum = i;
+            pageButton.setOnAction(e -> {
+                currentPage = pageNum;
+                updatePagination();
+            });
+            
+            pageButtons.add(pageButton);
+            pageButtonsBox.getChildren().add(pageButton);
+        }
+    }
+    
+    private void goToNextPage() {
+        if (currentPage < totalPages - 1) {
+            currentPage++;
+            updatePagination();
+        }
+    }
+    
+    private void goToPrevPage() {
+        if (currentPage > 0) {
+            currentPage--;
+            updatePagination();
+        }
     }
     
     private int getNextAvailableId() {
@@ -358,14 +456,6 @@ public class ParcelController implements Initializable {
         heightField.setPromptText("Height (mm)");
         TextField weightField = new TextField();
         weightField.setPromptText("Weight (g)");
-        ComboBox<ParcelStatus> statusCombo = new ComboBox<>();
-        
-        // Only show valid initial statuses
-        statusCombo.getItems().addAll(
-            ParcelStatus.REGISTERED,
-            ParcelStatus.UNREGISTERED
-        );
-        statusCombo.setValue(ParcelStatus.UNREGISTERED);
         
         grid.add(new Label("Item Type:"), 0, 0);
         grid.add(itemTypeField, 1, 0);
@@ -377,8 +467,6 @@ public class ParcelController implements Initializable {
         grid.add(heightField, 1, 3);
         grid.add(new Label("Weight (g):"), 0, 4);
         grid.add(weightField, 1, 4);
-        grid.add(new Label("Status:"), 0, 5);
-        grid.add(statusCombo, 1, 5);
         
         dialog.getDialogPane().setContent(grid);
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
@@ -394,7 +482,7 @@ public class ParcelController implements Initializable {
                         Double.parseDouble(heightField.getText()),
                         Double.parseDouble(weightField.getText()),
                         itemTypeField.getText(),
-                        ParcelStatus.UNREGISTERED  // Always start as UNREGISTERED
+                        ParcelStatus.UNREGISTERED  // Always create as UNREGISTERED
                     );
                 } catch (Exception e) {
                     showAlert("Error", "Please enter valid values for all fields.");
@@ -407,14 +495,13 @@ public class ParcelController implements Initializable {
         Optional<Parcel> result = dialog.showAndWait();
         result.ifPresent(parcel -> {
             admin.addParcel(parcel);
-            parcelList.add(new ParcelData(parcel));
-            saveDataToXML();
+            allParcelList.add(new ParcelData(parcel));
+            refreshTableData(); // Refresh to show new parcel
             updateCountLabel();
             updateStatusLabel("Parcel added successfully");
         });
     }
     
-    // IMPROVED: Full edit functionality implementation
     private void editParcel(ParcelData parcelData) {
         if (parcelData == null) return;
         
@@ -503,8 +590,7 @@ public class ParcelController implements Initializable {
         Optional<Boolean> result = dialog.showAndWait();
         if (result.isPresent() && result.get()) {
             // Refresh the table to show updated values
-            parcelTable.refresh();
-            saveDataToXML();
+            refreshTableData();
             updateStatusLabel("Parcel updated successfully");
         }
     }
@@ -531,7 +617,6 @@ public class ParcelController implements Initializable {
                 parcel.setParcelStatus(ParcelStatus.DELETED);
                 admin.updateParcel(parcel);
                 refreshTableData(); // This will remove it from view since we filter DELETED
-                saveDataToXML();
                 updateStatusLabel("Parcel marked as deleted successfully");
             }
         }
@@ -566,7 +651,7 @@ public class ParcelController implements Initializable {
         }
     }
     
-    // ENHANCED: Data model with setters for edit functionality
+    // Data model with setters for edit functionality
     public static class ParcelData {
         private final SimpleIntegerProperty id;
         private final SimpleStringProperty itemType;
@@ -622,7 +707,7 @@ public class ParcelController implements Initializable {
         contentBox.setPadding(new Insets(20));
         contentBox.setStyle("-fx-font-size: 14px;");
         
-        // Create labels with detailed information
+
         Label itemTypeLabel = createDetailLabel("Item Type:", parcelData.getItemType());
         Label dimensionsLabel = createDetailLabel("Dimensions:", 
             String.format("%.1f × %.1f × %.1f", 
@@ -633,7 +718,7 @@ public class ParcelController implements Initializable {
         Label weightLabel = createDetailLabel("Weight:", String.format("%.1f kg", parcelData.getWeight()));
         Label statusValueLabel = createDetailLabel("Status:", parcelData.getStatus());
         
-        // Style the status text based on status
+
         String statusStyle;
         switch (parcelData.getStatus()) {
             case "REGISTERED":
@@ -647,7 +732,7 @@ public class ParcelController implements Initializable {
                 break;
         }
         
-        // Apply style directly to the value label
+
         HBox statusContainer = (HBox) statusValueLabel.getGraphic();
         Label valueLabel = (Label) statusContainer.getChildren().get(1);
         valueLabel.setStyle(statusStyle);
@@ -662,7 +747,6 @@ public class ParcelController implements Initializable {
         dialog.getDialogPane().setContent(contentBox);
         dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
         
-        // Style the dialog pane
         dialog.getDialogPane().setStyle("-fx-background-color: white;");
         
         dialog.showAndWait();

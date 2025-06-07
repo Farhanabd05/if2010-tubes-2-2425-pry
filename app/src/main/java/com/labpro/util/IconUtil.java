@@ -15,6 +15,7 @@ public class IconUtil {
     public static final String MD_EDIT = "\ue3c9"; // edit
     public static final String MD_DELETE = "\ue872"; // delete
     public static final String MD_VISIBILITY = "\ue8f4"; // visibility
+    public static final String MD_SAVE = "\ue161"; // save icon
     
     // Simple geometric icons
     public static final String SIMPLE_EDIT = "✎";
