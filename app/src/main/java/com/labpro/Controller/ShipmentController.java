@@ -568,7 +568,7 @@ public class ShipmentController extends Application {
                 String currentDir = System.getProperty("user.dir");
                 String testPath = currentDir.substring(0, currentDir.lastIndexOf(File.separator))
                         + File.separator + "app" + File.separator + "src" + File.separator
-                        + "main" + File.separator + "resources" + File.separator + "data";
+                        + "main" + File.separator + "resources" + File.separator + "data" + File.separator + selectedFormat;
                 File initialDirectory = new File(testPath);
                 if (initialDirectory.exists()) {
                     dc.setInitialDirectory(initialDirectory);

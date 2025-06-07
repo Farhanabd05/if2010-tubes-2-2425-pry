@@ -15,15 +15,27 @@ public class InternationalShipment extends Shipment{
 
     public InternationalShipment(String destination, ShipmentStatus shipmentStatus, String sender_name, String sender_phone, String receiver_name, String receiver_phone, List<Parcel> parcels, List<ShipmentLog> logs, String taxCode, String filepath) {
         super(destination, ShipmentType.INTERNATIONAL, shipmentStatus, sender_name, sender_phone, receiver_name, receiver_phone, parcels, logs);
-        this.setTaxCode(taxCode);
-        this.setFilepath(filepath);
+        if (taxCode == null || taxCode.isEmpty()) {
+            throw new IllegalArgumentException("Tax code cannot be null or empty");
+        }
+        this.taxCode = taxCode;
+        if (filepath == null || filepath.isEmpty()) {
+            throw new IllegalArgumentException("Filepath cannot be null or empty");
+        }
+        this.filepath = filepath;
     }
     // contructor untuk reading from database
     // semuanya atributnya dipass dari argumen
     public InternationalShipment(int id, String resi_number, String destination, ShipmentStatus shipmentStatus, LocalDateTime date_creation, LocalDateTime date_update, String sender_name, String sender_phone, String receiver_name, String receiver_phone, List<Parcel> parcels, List<ShipmentLog> logs, Courier courier, String taxCode, String filepath) {
         super(id, resi_number, destination, ShipmentType.INTERNATIONAL, shipmentStatus, date_creation, date_update, sender_name, sender_phone, receiver_name, receiver_phone, courier, parcels, logs);
-        this.setTaxCode(taxCode);
-        this.setFilepath(filepath);
+        if (taxCode == null || taxCode.isEmpty()) {
+            throw new IllegalArgumentException("Tax code cannot be null or empty");
+        }
+        this.taxCode = taxCode;
+        if (filepath == null || filepath.isEmpty()) {
+            throw new IllegalArgumentException("Filepath cannot be null or empty");
+        }
+        this.filepath = filepath;
     }
     public String getTaxCode() {
         return taxCode;
@@ -33,6 +45,7 @@ public class InternationalShipment extends Shipment{
             throw new IllegalArgumentException("Tax code cannot be null or empty");
         }
         this.taxCode = taxCode;
+        this.setDateUpdate(LocalDateTime.now());
     }
     public String getFilepath() {
         return filepath;
@@ -42,6 +55,7 @@ public class InternationalShipment extends Shipment{
             throw new IllegalArgumentException("Filepath cannot be null or empty");
         }
         this.filepath = filepath;
+        this.setDateUpdate(LocalDateTime.now());
     }
     @Override
     public String toString() {

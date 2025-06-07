@@ -1012,4 +1012,62 @@
     </logs>
     <shipmentType>DOMESTIC</shipmentType>
 </Shipment>
+<Shipment>
+    <id>30</id>
+    <resiNumber>SPX00030</resiNumber>
+    <destination>111111111111</destination>
+    <shipmentStatus>MENUNGGU_KONFIRMASI</shipmentStatus>
+    <senderName>111111111111</senderName>
+    <senderPhone>111111111111</senderPhone>
+    <receiverName>111111111111</receiverName>
+    <receiverPhone>111111111111</receiverPhone>
+    <dateCreation>2025-06-07T11:37:45.230557540</dateCreation>
+    <dateUpdate>2025-06-07T11:37:45.230722314</dateUpdate>
+    <courierId>0</courierId>
+    <parcels>
+    </parcels>
+    <logs>
+    </logs>
+    <shipmentType>DOMESTIC</shipmentType>
+</Shipment>
+<Shipment>
+    <id>31</id>
+    <resiNumber>SPX00031</resiNumber>
+    <destination>11111111111111</destination>
+    <shipmentStatus>MENUNGGU_KONFIRMASI</shipmentStatus>
+    <senderName>11111111111111</senderName>
+    <senderPhone>11111111111111</senderPhone>
+    <receiverName>11111111111111</receiverName>
+    <receiverPhone>11111111111111</receiverPhone>
+    <dateCreation>2025-06-07T11:41:38.271895018</dateCreation>
+    <dateUpdate>2025-06-07T11:41:38.271943550</dateUpdate>
+    <courierId>0</courierId>
+    <parcels>
+    </parcels>
+    <logs>
+    </logs>
+    <shipmentType>INTERNATIONAL</shipmentType>
+    <taxCode>11111111111111</taxCode>
+    <filepath>11111111111111</filepath>
+</Shipment>
+<Shipment>
+    <id>32</id>
+    <resiNumber>SPX00032</resiNumber>
+    <destination>111111111111</destination>
+    <shipmentStatus>MENUNGGU_KONFIRMASI</shipmentStatus>
+    <senderName>111111111111</senderName>
+    <senderPhone>111111111111</senderPhone>
+    <receiverName>111111111111</receiverName>
+    <receiverPhone>111111111111</receiverPhone>
+    <dateCreation>2025-06-07T11:42:22.669825831</dateCreation>
+    <dateUpdate>2025-06-07T11:42:42.604265370</dateUpdate>
+    <courierId>0</courierId>
+    <parcels>
+    </parcels>
+    <logs>
+    </logs>
+    <shipmentType>INTERNATIONAL</shipmentType>
+    <taxCode>111111111111</taxCode>
+    <filepath>222222222222</filepath>
+</Shipment>
 </Shipments>
