@@ -562,7 +562,8 @@ public class ShipmentController extends Application {
 
         // Status row
         HBox statusRow = createInfoRow("Status", s.getShipmentStatus().toString());
-        
+        // Destination row
+        HBox destinationRow = createInfoRow("Tujuan", s.getDestination());
         // Courier row
         String courierName = (s.getCourier() != null) ? s.getCourier().getName() : "Belum Ditugaskan";
         HBox courierRow = createInfoRow("Kurir", courierName);
@@ -578,10 +579,10 @@ public class ShipmentController extends Application {
             // Add tax code and file path for international shipments
             HBox taxRow = createInfoRow("Tax Code", intlShipment.getTaxCode());
             HBox filePathRow = createInfoRow("File Path", intlShipment.getFilepath());
-            infoSection.getChildren().addAll(statusRow, courierRow, senderRow, receiverRow, taxRow, filePathRow);
+            infoSection.getChildren().addAll(statusRow, destinationRow, courierRow, senderRow, receiverRow, taxRow, filePathRow);
         } else {
             // For domestic shipments, just add the basic info rows
-            infoSection.getChildren().addAll(statusRow, courierRow, senderRow, receiverRow);
+            infoSection.getChildren().addAll(statusRow, destinationRow, courierRow, senderRow, receiverRow);
         }
 
         // Parcels section with ScrollPane
