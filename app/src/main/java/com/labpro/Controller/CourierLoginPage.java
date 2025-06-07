@@ -71,8 +71,14 @@ public class CourierLoginPage extends Application {
 
         VBox vbox = new VBox(10, label, nameField, loginButton);
         vbox.setPadding(new Insets(20));
+        vbox.getStyleClass().add("login-container");
+
+        label.getStyleClass().add("login-label");
+        nameField.getStyleClass().add("input-field");
+        loginButton.getStyleClass().add("primary-button");
 
         Scene scene = new Scene(vbox, 300, 180);
+        scene.getStylesheets().add(getClass().getResource("/css/login.css").toExternalForm());
         primaryStage.setScene(scene);
         primaryStage.show();
     }

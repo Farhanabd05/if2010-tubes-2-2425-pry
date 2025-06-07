@@ -10,7 +10,9 @@ import com.labpro.DataLoaderSaver.DataSaver;
 import com.labpro.Plugin.IPlugin;
 import com.labpro.Plugin.PluginManager;
 
+import com.labpro.util.Clock;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -27,6 +29,7 @@ import javafx.scene.control.MenuItem;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.stage.DirectoryChooser;
 import javafx.stage.Stage;
@@ -37,7 +40,7 @@ import javafx.stage.Stage;
  * - Manajemen Parsel (Parcel)
  * - Manajemen Kurir (Courier)
  * - Runtime Plugin Support
- * 
+ *
  * Sesuai Spesifikasi (hal. 5): semua fitur harus dapat diakses melalui GUI.
  */
 public class MainController extends Application {
@@ -49,11 +52,16 @@ public class MainController extends Application {
     // Tambahkan field untuk ShipmentController agar bisa di-refresh juga
     private ShipmentController shipmentController;
     private CourierManagementController courierController;
+
+    private Thread clockThread;
+    private boolean running = false;
+    private Label clockLabel;
+
     @Override
     public void start(Stage primaryStage) {
         // Initialize plugin manager
         pluginManager = new PluginManager();
-        
+
         // Root layout
         root = new BorderPane();
 
@@ -67,13 +75,33 @@ public class MainController extends Application {
 
         // HBox sebagai navbar di atas
         HBox navBar = new HBox(10); // spasi horizontal = 10px
+        navBar.getStyleClass().add("nav-bar");
         navBar.setPadding(new Insets(10)); // margin di dalam HBox = 10px
+
         Button shipmentsButton = new Button("Shipments");
         Button parcelsButton   = new Button("Parcels");
         Button couriersButton  = new Button("Couriers");
         settingsButton = new Button("Settings"); // Initialize the settings button
-        navBar.getChildren().addAll(shipmentsButton, parcelsButton, couriersButton, settingsButton);
-        
+
+        shipmentsButton.getStyleClass().add("nav-button");
+        parcelsButton.getStyleClass().add("nav-button");
+        couriersButton.getStyleClass().add("nav-button");
+        settingsButton.getStyleClass().add("nav-button");
+
+        // Create spacer region to push clock to the right
+        javafx.scene.layout.Region spacer = new javafx.scene.layout.Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        // Clock label (will be positioned on the right)
+        clockLabel = new Label("Time: 00:00:00");
+        clockLabel.getStyleClass().add("clock-label");
+        clockLabel.setPadding(new Insets(5, 0, 5, 15));
+
+        // Add elements to navbar with spacer to push clock to right
+        navBar.getChildren().addAll(shipmentsButton, parcelsButton, couriersButton, settingsButton, spacer, clockLabel);
+
+        // Start the clock thread
+        startClockThread();
         // Combine menu bar and nav bar
         BorderPane topPane = new BorderPane();
         topPane.setTop(menuBar);
@@ -113,11 +141,11 @@ public class MainController extends Application {
                 Parent courierView = loader.load();
                 courierController = loader.getController();
                 root.setCenter(courierView);
-            } catch (Exception ex) { 
-                ex.printStackTrace(); 
+            } catch (Exception ex) {
+                ex.printStackTrace();
             }
         });
-        
+
         // Set action for settings button
         settingsButton.setOnAction(e -> {
             Stage currentStage = (Stage) settingsButton.getScene().getWindow();
@@ -126,11 +154,15 @@ public class MainController extends Application {
 
         // Buat dan tampilkan Scene
         Scene scene = new Scene(root, 1500, 900);
+        scene.getStylesheets().add(getClass().getResource("/css/login.css").toExternalForm());
         primaryStage.setTitle("OWCA Logistics - Dashboard");
         primaryStage.setScene(scene);
         primaryStage.show();
+
+        // Set close handler for proper shutdown
+        primaryStage.setOnCloseRequest(e -> shutdown());
     }
-    
+
     private void loadPluginDialog() {
         // For demonstration, load the Analytics plugin JAR
         try {
@@ -140,24 +172,24 @@ public class MainController extends Application {
 
             // Update the plugins menu with loaded plugins
             updatePluginsMenu();
-            
+
             System.out.println("Successfully loaded Analytics plugin!");
-            
+
         } catch (Exception e) {
             System.err.println("Failed to load plugin: " + e.getMessage());
             e.printStackTrace();
         }
     }
-    
+
     private void updatePluginsMenu() {
         MenuBar menuBar = (MenuBar) ((BorderPane) root.getTop()).getTop();
         Menu pluginMenu = menuBar.getMenus().get(0);
-        
+
         // Clear existing plugin items (keep "Load Plugin..." item)
         if (pluginMenu.getItems().size() > 1) {
             pluginMenu.getItems().subList(1, pluginMenu.getItems().size()).clear();
         }
-        
+
         // Add menu items for each loaded plugin
         for (IPlugin plugin : pluginManager.getAllPlugins()) {
             MenuItem pluginItem = new MenuItem(plugin.getName());
@@ -165,7 +197,7 @@ public class MainController extends Application {
             pluginMenu.getItems().add(pluginItem);
         }
     }
-    
+
     private void showPlugin(IPlugin plugin) {
         if (plugin.hasUI()) {
             // Display the plugin's UI in the center pane
@@ -219,8 +251,8 @@ public class MainController extends Application {
                 if (init.exists()) dc.setInitialDirectory(init);
 
                 dc.setTitle(fmt.equals("XML")
-                    ? "Pilih Folder XML (couriers.xml, parcels.xml, shipments.xml)"
-                    : "Pilih Folder JSON (couriers.json, parcels.json, shipments.json)");
+                        ? "Pilih Folder XML (couriers.xml, parcels.xml, shipments.xml)"
+                        : "Pilih Folder JSON (couriers.json, parcels.json, shipments.json)");
 
                 File sel = dc.showDialog(formatStage);
                 if (sel!=null && sel.isDirectory()) {
@@ -229,24 +261,24 @@ public class MainController extends Application {
                     if (ok) {
                         // Refresh semua table setelah load data berhasil
                         refreshAllTables();
-                        
+
                         // Jika sedang menampilkan shipment, refresh view
                         if (root.getCenter() == shipmentController.getView()) {
                             root.setCenter(shipmentController.getView());
                         }
-                        
+
                         Alert info = new Alert(Alert.AlertType.INFORMATION);
                         info.setTitle("Load Data");
                         info.setHeaderText(null);
                         info.setContentText("Data berhasil dimuat dari:\n"
-                            + sel.getAbsolutePath() + "\nFormat: " + fmt);
+                                + sel.getAbsolutePath() + "\nFormat: " + fmt);
                         info.showAndWait();
                     } else {
                         Alert err = new Alert(Alert.AlertType.ERROR);
                         err.setTitle("Load Data Gagal");
                         err.setHeaderText(null);
                         err.setContentText("Gagal memuat data dari:\n"
-                            + sel.getAbsolutePath() + "\nFormat: " + fmt);
+                                + sel.getAbsolutePath() + "\nFormat: " + fmt);
                         err.showAndWait();
                     }
                 }
@@ -305,9 +337,9 @@ public class MainController extends Application {
                 // Bangun path dan simpan
                 String base = System.getProperty("user.dir");
                 String dataDir = base.substring(0, base.lastIndexOf(File.separator))
-                    + File.separator + "app" + File.separator + "src"
-                    + File.separator + "main" + File.separator + "resources"
-                    + File.separator + "data" + File.separator + fmt;
+                        + File.separator + "app" + File.separator + "src"
+                        + File.separator + "main" + File.separator + "resources"
+                        + File.separator + "data" + File.separator + fmt;
                 String full = dataDir + File.separator + folderName;
                 File dir = new File(full);
                 if (!dir.exists() && !dir.mkdirs()) {
@@ -319,23 +351,23 @@ public class MainController extends Application {
                 boolean saved = DataSaver.saveData(full, fmt);
                 saveStage.close();
                 Alert alert = new Alert(saved
-                    ? Alert.AlertType.INFORMATION
-                    : Alert.AlertType.ERROR);
+                        ? Alert.AlertType.INFORMATION
+                        : Alert.AlertType.ERROR);
                 alert.setTitle(saved ? "Save Data" : "Save Data Gagal");
                 alert.setContentText((saved ? "Data berhasil disimpan ke:\n" : "Gagal menyimpan data ke:\n")
-                    + full + "\nFormat: " + fmt);
+                        + full + "\nFormat: " + fmt);
                 alert.showAndWait();
             });
             cancelSave.setOnAction(e -> saveStage.close());
 
             saveVBox.getChildren().addAll(
-                folderLabel, folderField, fmtLabel, fmtDropdown, confirmSave, cancelSave
+                    folderLabel, folderField, fmtLabel, fmtDropdown, confirmSave, cancelSave
             );
             saveStage.setScene(new Scene(saveVBox, 300, 250));
             saveStage.show();
         });
 
-                // ===== Tombol Profile =====
+        // ===== Tombol Profile =====
         Button btnProfile = new Button("Profile");
         btnProfile.setMaxWidth(Double.MAX_VALUE);
         btnProfile.setOnAction(evt -> {
@@ -394,7 +426,7 @@ public class MainController extends Application {
             }
         }
     }
-    
+
     /**
      * Method untuk refresh table shipment jika shipmentController sudah di-load
      */
@@ -409,7 +441,7 @@ public class MainController extends Application {
             }
         }
     }
-        public void refreshCourierTable() {
+    public void refreshCourierTable() {
         if (courierController != null) {
             try {
                 // Menggunakan method loadMasterAndPaginate() yang sudah ada di CourierManagementController
@@ -420,7 +452,7 @@ public class MainController extends Application {
             }
         }
     }
-    
+
     /**
      * Method untuk refresh semua table yang aktif
      */
@@ -428,6 +460,36 @@ public class MainController extends Application {
         refreshParcelTable();
         refreshShipmentTable();
         refreshCourierTable();
+    }
+
+    private void startClockThread() {
+        running = true;
+        clockThread = new Thread(() -> {
+            try {
+                while (running) {
+                    // Update clock label on the JavaFX thread
+                    Platform.runLater(() -> {
+                        clockLabel.setText("Time: " + Clock.elapsedFormatted());
+                    });
+
+                    // Sleep for 1 second
+                    Thread.sleep(1000);
+                }
+            } catch (InterruptedException e) {
+                // Thread was interrupted, terminate gracefully
+            }
+        });
+
+        // Set as daemon thread so it doesn't prevent JVM shutdown
+        clockThread.setDaemon(true);
+        clockThread.start();
+    }
+
+    public void shutdown() {
+        running = false;
+        if (clockThread != null) {
+            clockThread.interrupt();
+        }
     }
 
     public static void main(String[] args) {

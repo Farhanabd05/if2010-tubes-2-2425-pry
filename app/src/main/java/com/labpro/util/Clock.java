@@ -1,21 +1,14 @@
 package com.labpro.util;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 public class Clock {
-	private static long startTime;
+	private static DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss");
 
-	public static void start() {
-		startTime = System.currentTimeMillis();
-	}
-
-	public static long elapsed() {
-		return System.currentTimeMillis() - startTime;
-	}
-
+	// Returns the current time formatted as HH:mm:ss
 	public static String elapsedFormatted() {
-		long elapsed = elapsed();
-		long seconds = (elapsed / 1000) % 60;
-		long minutes = (elapsed / (1000 * 60)) % 60;
-		long hours = (elapsed / (1000 * 60 * 60)) % 24;
-		return String.format("%02d:%02d:%02d", hours, minutes, seconds);
+		LocalDateTime now = LocalDateTime.now();
+		return formatter.format(now);
 	}
 }
