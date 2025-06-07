@@ -16,7 +16,7 @@
          <HBox spacing="10" alignment="CENTER">
             <children>
                   <Button fx:id="refreshButton" text="⟲" styleClass="action-btn" style="-fx-font-size: 28px;" />
-                  <Button fx:id="saveButton" text="Save" styleClass="add-btn" />
+                  <!-- <Button fx:id="saveButton" text="Save" styleClass="add-btn" /> -->
                <Button fx:id="addNewButton" text="+ Add New Parcel" styleClass="add-btn" />
             </children>
          </HBox>

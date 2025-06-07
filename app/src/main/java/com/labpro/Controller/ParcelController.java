@@ -32,7 +32,7 @@ public class ParcelController implements Initializable {
     
     @FXML private Button addNewButton;
     @FXML private Button refreshButton;
-    @FXML private Button saveButton;  // Add this line
+    // @FXML private Button saveButton;
     @FXML private TextField searchField;
     @FXML private ComboBox<String> statusFilter;
     @FXML private TableView<ParcelData> parcelTable;
@@ -67,9 +67,8 @@ public class ParcelController implements Initializable {
         admin = Admin.getInstance();
         pageButtons = new ArrayList<>();
         
-        // Set save button text and style to match add new button
-        saveButton.setText("Save");
-        saveButton.getStyleClass().add("add-btn");
+        // saveButton.setText("Save");
+        // saveButton.getStyleClass().add("add-btn");
         
         setupTable();
         loadDataFromXML(); // This might be redundant if data is already loaded in Admin, for now leave it here
@@ -301,7 +300,7 @@ public class ParcelController implements Initializable {
     private void setupEventHandlers() {
         addNewButton.setOnAction(e -> showAddParcelDialog());
         refreshButton.setOnAction(e -> loadDataFromXML());
-        saveButton.setOnAction(e -> saveDataToXML());  // Add this line
+        // saveButton.setOnAction(e -> saveDataToXML());
         
         searchField.textProperty().addListener((observable, oldValue, newValue) -> {
             filteredList.setPredicate(parcel -> {
