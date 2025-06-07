@@ -251,8 +251,8 @@ public class AdapterToJSONShipment {
         if (courierIdStr != null && !"null".equalsIgnoreCase(courierIdStr)) {
             try {
                 int cId = Integer.parseInt(courierIdStr);
-                Courier courier = admin.getAllCouriers().get(cId); 
-                if (courier != null) shipment.setCourier(courier);
+                Courier courier = admin.getAllCouriers().get(cId);
+                if (courier != null) shipment.loadCourier(courier);
                 else System.err.println("Warning: Courier ID " + cId + " not found for shipment " + id);
             } catch (NumberFormatException e) {
                  System.err.println("Warning: Invalid Courier ID format '" + courierIdStr + "' for shipment " + id);

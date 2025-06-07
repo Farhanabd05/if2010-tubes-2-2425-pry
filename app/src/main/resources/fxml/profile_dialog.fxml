@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<BorderPane fx:controller="com.labpro.Controller.ProfileDialogController"
+            prefWidth="600" prefHeight="420"
+            xmlns:fx="http://javafx.com/fxml">
+
+    <left>
+        <VBox spacing="10" alignment="TOP_CENTER" BorderPane.alignment="CENTER">
+            <ImageView fx:id="avatarView" fitWidth="120" fitHeight="120"
+                       style="-fx-effect: dropshadow(gaussian,rgba(0,0,0,0.4),6,0,0,0);" />
+            <Label fx:id="nameLabel" style="-fx-font-size:16px;-fx-font-weight:bold;" />
+            <Label fx:id="idLabel" textFill="#666" />
+        </VBox>
+    </left>
+
+    <center>
+        <GridPane hgap="12" vgap="10">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <columnConstraints>
+                <ColumnConstraints halignment="RIGHT" percentWidth="35"/>
+                <ColumnConstraints percentWidth="65"/>
+            </columnConstraints>
+
+            <Label text="Nama:"            GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <Label fx:id="namaField"       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Jenis Kelamin:"   GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <Label fx:id="genderField"     GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Tanggal Lahir:"   GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <Label fx:id="birthField"      GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="No. Telepon:"     GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <Label fx:id="phoneField"      GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <Label text="Status:"          GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <Label fx:id="statusField"     GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+            <Label text="Total Shipment:"  GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+            <Label fx:id="totalField"      GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+        </GridPane>
+    </center>
+
+    <right><Pane prefWidth="40"/></right>
+</BorderPane>

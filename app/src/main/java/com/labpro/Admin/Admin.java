@@ -30,6 +30,8 @@ public class Admin {
     private AdapterToJSONParcel parcelJSONAdapter;
     private AdapterToJSONShipment shipmentJSONAdapter;
     private String adminNames;
+    private String currentPath;
+    private String currentExt;
     // Konstruktor private agar tidak dapat diinstansiasi dari luar
     private Admin() {
         // Inisialisasi repository/adapter placeholder
@@ -43,9 +45,22 @@ public class Admin {
         this.parcelJSONAdapter = new AdapterToJSONParcel();
         this.shipmentJSONAdapter = new AdapterToJSONShipment();
         this.adminNames = "admin";
+        this.currentPath = "";
+        this.currentExt = "";
     }
 
-
+    public String getCurrentPath() {
+        return currentPath;
+    }
+    public void setCurrentPath(String currentPath) {
+        this.currentPath = currentPath;
+    }
+    public String getCurrentExt() {
+        return currentExt;
+    }
+    public void setCurrentExt(String currentExt) {
+        this.currentExt = currentExt;
+    }
     public static Admin getAdmin() {
         return instance;
     }
@@ -113,7 +128,7 @@ public class Admin {
     }
 
     public GenericRepository<Courier> getAllCouriers() {
-        // placeholder: nanti panggil 
+        // placeholder: nanti panggil
         return courierRepo;
     }
     public GenericRepository<Parcel> getAllParcels() {
@@ -376,5 +391,30 @@ public class Admin {
     public String getAdminName() {
         // placeholder: nanti panggil 
         return this.adminNames;
+    }
+
+    public Courier getCourierByName(String name) {
+        if (name == null) return null;
+
+        return courierRepo.getAll()                       // Map<Integer,Courier>
+                .values()                       // Collection<Courier>
+                .stream()
+                .filter(c -> c.getName()
+                        .equalsIgnoreCase(name))
+                .findFirst()
+                .orElse(null);
+    }
+
+    /** Cari semua kurir yang *mengandung* kata kunci `namePart` (case-insensitive). */
+    public List<Courier> searchCouriersByName(String namePart) {
+        if (namePart == null) return Collections.emptyList();
+        String key = namePart.toLowerCase();
+        return courierRepo.getAll()
+                .values()
+                .stream()
+                .filter(c -> c.getName()
+                        .toLowerCase()
+                        .contains(key))
+                .collect(Collectors.toList());
     }
 }

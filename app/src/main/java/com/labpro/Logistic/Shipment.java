@@ -29,19 +29,27 @@ public class Shipment {
     private List<ShipmentLog> logs;
 
     public Shipment(String destination, ShipmentType shipmentType, ShipmentStatus shipmentStatus, String sender_name, String sender_phone, String receiver_name, String receiver_phone, List<Parcel> parcels, List<ShipmentLog> logs) {
-        this.setId(++counter); // auto increment id
+        if (destination == null || destination.isEmpty()) throw new IllegalArgumentException("Destination cannot be null or empty");
+        if (shipmentType == null) throw new IllegalArgumentException("Shipment type cannot be null");
+        if (shipmentStatus == null) throw new IllegalArgumentException("Shipment status cannot be null");
+        if (sender_name == null || sender_name.length() < 3) throw new IllegalArgumentException("Sender name must be at least 3 characters long");
+        if (sender_phone == null || !sender_phone.matches("\\d{10,15}")) throw new IllegalArgumentException("Sender phone must be a number between 10 and 15 characters long");
+        if (receiver_name == null || receiver_name.length() < 3) throw new IllegalArgumentException("Receiver name must be at least 3 characters long");
+        if (receiver_phone == null || !receiver_phone.matches("\\d{10,15}")) throw new IllegalArgumentException("Receiver phone must be a number between 10 and 15 characters long");
+        
+        this.id = ++counter; // auto increment id
         // generate resi_number dengan format SPX<ID>
         StringBuilder sb = new StringBuilder("SPX");
-        sb.append(String.format("%05d", this.getId())); // memastikan ID selalu 5 digit
-        this.setResiNumber(sb.toString());
-        this.setDestination(destination);
-        this.setShipmentType(shipmentType);
-        this.setDateCreation(LocalDateTime.now());
-        this.setDateUpdate(LocalDateTime.now());
-        this.setSenderName(sender_name);
-        this.setSenderPhone(sender_phone);
-        this.setReceiverName(receiver_name);
-        this.setReceiverPhone(receiver_phone);
+        sb.append(String.format("%05d", this.id)); // memastikan ID selalu 5 digit
+        this.resi_number = sb.toString();
+        this.destination = destination;
+        this.shipmentType = shipmentType;
+        this.date_creation = LocalDateTime.now();
+        this.date_update = LocalDateTime.now();
+        this.sender_name = sender_name;
+        this.sender_phone = sender_phone;
+        this.receiver_name = receiver_name;
+        this.receiver_phone = receiver_phone;
         this.parcels = parcels != null ? parcels : new ArrayList<>();
         this.logs = logs != null ? logs : new ArrayList<>();
         this.setShipmentStatus(shipmentStatus); // default status
@@ -52,17 +60,25 @@ public class Shipment {
                     ShipmentStatus shipmentStatus, LocalDateTime date_creation, LocalDateTime date_update, 
                     String sender_name, String sender_phone, String receiver_name, String receiver_phone, 
                     Courier courier, List<Parcel> parcels, List<ShipmentLog> logs) {
-        this.setId(id);
-        this.setResiNumber(resi_number);
-        this.setDestination(destination);
-        this.setShipmentType(shipmentType);
-        this.setShipmentStatus(shipmentStatus);
-        this.setDateCreation(date_creation);
-        this.setDateUpdate(date_update);
-        this.setSenderName(sender_name);
-        this.setSenderPhone(sender_phone);
-        this.setReceiverName(receiver_name);
-        this.setReceiverPhone(receiver_phone);
+        if (destination == null || destination.isEmpty()) throw new IllegalArgumentException("Destination cannot be null or empty");
+        if (shipmentType == null) throw new IllegalArgumentException("Shipment type cannot be null");
+        if (shipmentStatus == null) throw new IllegalArgumentException("Shipment status cannot be null");
+        if (sender_name == null || sender_name.length() < 3) throw new IllegalArgumentException("Sender name must be at least 3 characters long");
+        if (sender_phone == null || !sender_phone.matches("\\d{10,15}")) throw new IllegalArgumentException("Sender phone must be a number between 10 and 15 characters long");
+        if (receiver_name == null || receiver_name.length() < 3) throw new IllegalArgumentException("Receiver name must be at least 3 characters long");
+        if (receiver_phone == null || !receiver_phone.matches("\\d{10,15}")) throw new IllegalArgumentException("Receiver phone must be a number between 10 and 15 characters long");
+        
+        this.id = id;
+        this.resi_number = resi_number;
+        this.destination = destination;
+        this.shipmentType = shipmentType;
+        this.shipmentStatus = shipmentStatus;
+        this.date_creation = date_creation;
+        this.date_update = date_update;
+        this.sender_name = sender_name;
+        this.sender_phone = sender_phone;
+        this.receiver_name = receiver_name;
+        this.receiver_phone = receiver_phone;
         this.courier = courier;
         this.parcels = parcels != null ? parcels : new ArrayList<>();
         this.logs = logs != null ? logs : new ArrayList<>();
@@ -148,6 +164,16 @@ public class Shipment {
             this.setShipmentStatus(ShipmentStatus.DIKIRIM);
             this.date_update = LocalDateTime.now(); 
         }
+    }
+
+    public void loadCourier(Courier c) {
+        this.courier = c; // Set courier tanpa update dateUpdate
+    }
+
+    public void unsetCourier() {
+        this.courier = null; // unset courier
+        this.shipmentStatus = ShipmentStatus.MENUNGGU_KONFIRMASI; // set status shipment ke MENUNGGU_KONFIRMASI
+        this.date_update = LocalDateTime.now(); // update date_update
     }
 
     public void setDestination(String destination) {
