@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="12"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.labpro.Controller.CourierFormController"
+      prefWidth="380" prefHeight="310">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <TextField fx:id="nameField" promptText="Name"/>
+    <ChoiceBox fx:id="genderChoice"/>
+    <TextField fx:id="phoneField" promptText="Phone Number"/>
+    <DatePicker fx:id="birthPicker"/>
+    <TextField fx:id="photoField" promptText="Photo Path"/>
+    <Label fx:id="errorLabel" textFill="red"/>
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Save" onAction="#handleSave" maxWidth="80"/>
+        <Button text="Cancel" onAction="#handleCancel" maxWidth="80"/>
+    </HBox>
+</VBox>
