@@ -78,7 +78,7 @@ public class ParcelController implements Initializable {
     private void setupTable() {
         allParcelList = FXCollections.observableArrayList();
         parcelList = FXCollections.observableArrayList();
-        filteredList = new FilteredList<>(allParcelList, p -> true); // Changed to filter allParcelList instead of parcelList
+        filteredList = new FilteredList<>(allParcelList, p -> true);
         parcelTable.setItems(parcelList); // Table still shows current page data
         
         // PERFORMANCE: Optimizations for smooth scrolling
@@ -279,10 +279,8 @@ public class ParcelController implements Initializable {
                         editBtn.setDisable(isRegistered);
                         deleteBtn.setDisable(isRegistered);
                         
-                        // View button is always enabled
                         viewBtn.setDisable(false);
                         
-                        // Add visual feedback for disabled state
                         if (isRegistered) {
                             editBtn.setStyle("-fx-opacity: 0.5");
                             deleteBtn.setStyle("-fx-opacity: 0.5");
@@ -350,12 +348,11 @@ public class ParcelController implements Initializable {
     private void refreshTableData() {
         allParcelList.clear();
         for (Parcel parcel : admin.getAllParcels().getAll().values()) {
-            // Only show non-deleted parcels
             if (parcel.getParcelStatus() != ParcelStatus.DELETED) {
                 allParcelList.add(new ParcelData(parcel));
             }
         }
-        currentPage = 0; // Reset to first page when refreshing data
+        currentPage = 0;
         updatePagination();
         updateCountLabel();
     }
@@ -654,7 +651,7 @@ public class ParcelController implements Initializable {
         }
     }
     
-    // ENHANCED: Data model with setters for edit functionality
+    // Data model with setters for edit functionality
     public static class ParcelData {
         private final SimpleIntegerProperty id;
         private final SimpleStringProperty itemType;
@@ -710,7 +707,7 @@ public class ParcelController implements Initializable {
         contentBox.setPadding(new Insets(20));
         contentBox.setStyle("-fx-font-size: 14px;");
         
-        // Create labels with detailed information
+
         Label itemTypeLabel = createDetailLabel("Item Type:", parcelData.getItemType());
         Label dimensionsLabel = createDetailLabel("Dimensions:", 
             String.format("%.1f × %.1f × %.1f", 
@@ -721,7 +718,7 @@ public class ParcelController implements Initializable {
         Label weightLabel = createDetailLabel("Weight:", String.format("%.1f kg", parcelData.getWeight()));
         Label statusValueLabel = createDetailLabel("Status:", parcelData.getStatus());
         
-        // Style the status text based on status
+
         String statusStyle;
         switch (parcelData.getStatus()) {
             case "REGISTERED":
@@ -735,7 +732,7 @@ public class ParcelController implements Initializable {
                 break;
         }
         
-        // Apply style directly to the value label
+
         HBox statusContainer = (HBox) statusValueLabel.getGraphic();
         Label valueLabel = (Label) statusContainer.getChildren().get(1);
         valueLabel.setStyle(statusStyle);
@@ -750,7 +747,6 @@ public class ParcelController implements Initializable {
         dialog.getDialogPane().setContent(contentBox);
         dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
         
-        // Style the dialog pane
         dialog.getDialogPane().setStyle("-fx-background-color: white;");
         
         dialog.showAndWait();
