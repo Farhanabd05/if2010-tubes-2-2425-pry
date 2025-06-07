@@ -162,6 +162,8 @@ public class MainController extends Application {
 
         // Set close handler for proper shutdown
         primaryStage.setOnCloseRequest(e -> shutdown());
+
+        updatePluginsMenu(); // Load existing plugins on startup
     }
 
     private void loadPluginDialog() {
@@ -503,6 +505,8 @@ public class MainController extends Application {
         if (clockThread != null) {
             clockThread.interrupt();
         }
+        pluginManager.savePluginConfig(); // Save plugin config on shutdown
+        System.out.println("Shutting down MainController and saving plugin configuration...");
     }
 
     public static void main(String[] args) {
