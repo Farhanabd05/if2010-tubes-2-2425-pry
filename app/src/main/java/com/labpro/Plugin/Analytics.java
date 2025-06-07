@@ -1,23 +1,16 @@
 package com.labpro.Plugin;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
 import com.labpro.Admin.Admin;
-import com.labpro.Courier.Courier;
-import com.labpro.Logistic.GenericRepository;
 import com.labpro.Logistic.Parcel;
 import com.labpro.Logistic.Shipment;
-import com.labpro.Logistic.enums.ShipmentStatus;
-import com.labpro.Logistic.enums.ParcelStatus;
 import com.labpro.Logistic.ShipmentRepository;
 
 import javafx.scene.Node;
 import javafx.scene.chart.PieChart;
-import javafx.scene.chart.CategoryAxis;
-import javafx.scene.chart.NumberAxis;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;

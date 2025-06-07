@@ -15,7 +15,6 @@ public class DummyPlugin implements IPlugin {
     @Override
     public void execute() {
         System.out.println("Executing PluginTest...");
-        // Add your test logic here
         System.out.println("PluginTest executed successfully.");
     }
     
