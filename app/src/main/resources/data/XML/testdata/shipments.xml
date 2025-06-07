@@ -1075,14 +1075,14 @@
 <Shipment>
     <id>31</id>
     <resiNumber>SPX00031</resiNumber>
-    <destination>11111111111111</destination>
+    <destination>22222222222</destination>
     <shipmentStatus>MENUNGGU_KONFIRMASI</shipmentStatus>
     <senderName>11111111111111</senderName>
     <senderPhone>11111111111111</senderPhone>
     <receiverName>11111111111111</receiverName>
     <receiverPhone>11111111111111</receiverPhone>
     <dateCreation>2025-06-07T11:41:38.271895018</dateCreation>
-    <dateUpdate>2025-06-07T11:41:38.271943550</dateUpdate>
+    <dateUpdate>2025-06-07T16:23:48.015697298</dateUpdate>
     <courierId>0</courierId>
     <parcels>
     </parcels>

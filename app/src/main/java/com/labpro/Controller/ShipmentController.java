@@ -11,6 +11,8 @@ import com.labpro.Logistic.Shipment;
 import com.labpro.Logistic.ShipmentLog;
 import com.labpro.Logistic.enums.ShipmentStatus;
 import com.labpro.Logistic.enums.ShipmentType;
+import com.labpro.util.IconUtil;
+
 import javafx.application.Application;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -1086,8 +1088,7 @@ private Node createPage(int pageIndex) {
             @Override
             public TableCell<Shipment, Void> call(final TableColumn<Shipment, Void> param) {
                 return new TableCell<Shipment, Void>() {
-                    private final Button btnDel = new Button("Delete");
-
+                    private final Button btnDel = IconUtil.createIconButton(IconUtil.SIMPLE_DELETE, "action-btn", "action-btn-delete");
                     {
                         btnDel.setOnAction(evt -> {
                             Shipment s = getTableView().getItems().get(getIndex());
@@ -1117,7 +1118,7 @@ private Node createPage(int pageIndex) {
                 };
             }
         });
-        colDelete.setPrefWidth(80);
+        colDelete.setPrefWidth(20);
 
         // Kolom Edit
         TableColumn<Shipment, Void> colEdit = new TableColumn<>("Edit");
@@ -1125,7 +1126,7 @@ private Node createPage(int pageIndex) {
             @Override
             public TableCell<Shipment, Void> call(final TableColumn<Shipment, Void> param) {
                 return new TableCell<Shipment, Void>() {
-                    private final Button btnEdit = new Button("Edit");
+                    private final Button btnEdit = IconUtil.createIconButton(IconUtil.SIMPLE_EDIT, "action-btn", "action-btn-edit");
 
                     {
                         btnEdit.setOnAction(evt -> {
@@ -1155,7 +1156,7 @@ private Node createPage(int pageIndex) {
                 };
             }
         });
-        colEdit.setPrefWidth(80);
+        colEdit.setPrefWidth(20);
 
         // Add double-click row functionality for shipment detail
         table.setRowFactory(tv -> {
