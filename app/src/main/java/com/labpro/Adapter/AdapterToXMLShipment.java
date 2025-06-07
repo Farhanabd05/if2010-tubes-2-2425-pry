@@ -223,7 +223,7 @@ public class AdapterToXMLShipment {
             
             for (Courier courier : courierRepo.getAll().values()) {
                 if (courier.getId() == courierId) {
-                    shipment.setCourier(courier);
+                    shipment.loadCourier(courier);
                     System.out.println("Set courier ID: " + courierId + " for shipment");
                     break;
                 }

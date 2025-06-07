@@ -50,6 +50,8 @@ public class DataLoader {
             throw new IllegalStateException("Tidak ada pengiriman yang dimuat dari file: " + shipmentFile);
         }
         System.out.println("semua data berhasil dimuat dari " + folderPath);
+        admin.setCurrentPath(folderPath);
+        admin.setCurrentExt(extension);
         // Kembalikan true jika semua file berhasil dimuat, false jika ada error
         return true;
     } catch (Exception e) {

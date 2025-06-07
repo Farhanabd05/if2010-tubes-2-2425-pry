@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.labpro.Controller.CourierShipmentController">
+
+    <!-- Padding untuk keseluruhan BorderPane -->
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <!-- BAGIAN ATAS: judul + avatar + dropdown menu -->
+    <top>
+        <HBox spacing="10" style="-fx-background-color: #f8f9fa;">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <children>
+                <!-- Label judul di kiri -->
+                <Label text="Courier Dashboard"
+                       style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+
+                <!-- Region untuk mendorong avatar ke kanan -->
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- MenuButton (avatar) -->
+                <MenuButton fx:id="avatarMenuButton"
+                            style="-fx-padding: 0;">
+                    <!-- defining the tooltip as a nested Tooltip node, not as a raw string -->
+                    <tooltip>
+                        <Tooltip text="Account"/>
+                    </tooltip>
+
+                    <!-- graphic = lingkaran abu-abu sebagai placeholder avatar -->
+                    <graphic>
+                        <Circle radius="16" fill="#CCCCCC"/>
+                    </graphic>
+
+                    <items>
+                        <!-- satu contoh MenuItem placeholder -->
+                        <MenuItem text="Profile" onAction="#handleProfile"/>
+                        <MenuItem text="Logout" onAction="#handleLogout"/>
+                    </items>
+                </MenuButton>
+            </children>
+        </HBox>
+    </top>
+
+    <!-- BAGIAN TENGAH: TableView dan Pagination -->
+    <center>
+        <VBox spacing="10">
+            <TableView fx:id="shipmentsTable"
+                       prefWidth="800"
+                       prefHeight="400"
+                       VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="noResiColumn" text="No. Resi" prefWidth="100"/>
+                    <TableColumn fx:id="penerimaColumn" text="Penerima" prefWidth="150"/>
+                    <TableColumn fx:id="alamatColumn" text="Alamat" prefWidth="250"/>
+                    <TableColumn fx:id="statusColumn" text="Status" prefWidth="150"/>
+                    <TableColumn fx:id="actionColumn" text="Aksi" prefWidth="150"/>
+                    <TableColumn fx:id="saveColumn" prefWidth="75" text="Simpan" />
+                </columns>
+            </TableView>
+
+            <Pagination fx:id="pagination" maxPageIndicatorCount="5" />
+        </VBox>
+    </center>
+
+</BorderPane>
