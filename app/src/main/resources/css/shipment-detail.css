@@ -49,10 +49,6 @@
 .detail-table .table-row-cell {  
     -fx-font-size: 18px;    /* ← Perbesar font tiap baris */  
 }  
-.detail-table .table-row-cell:selected {
-    -fx-background-color: #3498db;
-    -fx-text-fill: white;
-}
 
 .detail-table .table-row-cell:odd {
     -fx-background-color: #f8f9fa;
@@ -60,6 +56,10 @@
 
 .detail-table .table-row-cell:even {
     -fx-background-color: white;
+}
+.detail-table .table-row-cell:selected {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
 }
 
 .detail-table .column-header-background {
