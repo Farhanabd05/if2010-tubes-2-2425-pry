@@ -546,193 +546,200 @@ public class ShipmentController extends Application {
 
     private void openShipmentDetail(Shipment s) {
         Stage detailStage = new Stage();
-        detailStage.setTitle("Detail Shipment - ID: " + s.getId());
+        detailStage.setTitle("Detail Shipment");
 
-        GridPane grid = new GridPane();
-        grid.setPadding(new Insets(15));
-        grid.setHgap(10);
-        grid.setVgap(10);
+        VBox mainContainer = new VBox(20);
+        mainContainer.setPadding(new Insets(20));
+        mainContainer.getStyleClass().add("detail-container");
 
-        // Baris 0: ID
-        grid.add(new Label("ID:"), 0, 0);
-        grid.add(new Label(String.valueOf(s.getId())), 1, 0);
+        // Header with shipment ID
+        Label headerLabel = new Label("Tracking Pengiriman: " + s.getId());
+        headerLabel.getStyleClass().add("detail-header");
 
-        // Baris 1: No Resi
-        grid.add(new Label("No Resi:"), 0, 1);
-        grid.add(new Label(s.getResiNumber()), 1, 1);
+        // Main info section with horizontal layout
+        VBox infoSection = new VBox(15);
+        infoSection.getStyleClass().add("info-section");
 
-        // Baris 2: Destination
-        grid.add(new Label("Destination:"), 0, 2);
-        grid.add(new Label(s.getDestination()), 1, 2);
-
-        // Baris 3: ShipmentType
-        grid.add(new Label("Tipe:"), 0, 3);
-        grid.add(new Label(s.getShipmentType().toString()), 1, 3);
-
-        // Baris 4: ShipmentStatus
-        grid.add(new Label("Status:"), 0, 4);
-        grid.add(new Label(s.getShipmentStatus().toString()), 1, 4);
-
-        // Baris 5: Date Creation
-        grid.add(new Label("Tanggal Buat:"), 0, 5);
-        grid.add(new Label(s.getDateCreation().toString()), 1, 5);
-
-        // Baris 6: Date Update
-        grid.add(new Label("Tanggal Update:"), 0, 6);
-        grid.add(new Label(s.getDateUpdate().toString()), 1, 6);
-
-        // Baris 7: Sender Name
-        grid.add(new Label("Sender Name:"), 0, 7);
-        grid.add(new Label(s.getSenderName()), 1, 7);
-
-        // Baris 8: Sender Phone
-        grid.add(new Label("Sender Phone:"), 0, 8);
-        grid.add(new Label(s.getSenderPhone()), 1, 8);
-
-        // Baris 9: Receiver Name
-        grid.add(new Label("Receiver Name:"), 0, 9);
-        grid.add(new Label(s.getReceiverName()), 1, 9);
-
-        // Baris10: Receiver Phone
-        grid.add(new Label("Receiver Phone:"), 0, 10);
-        grid.add(new Label(s.getReceiverPhone()), 1, 10);
+        // Status row
+        HBox statusRow = createInfoRow("Status", s.getShipmentStatus().toString());
         
-        // Baris11: Tax Code (hanya untuk InternationalShipment)
+        // Courier row
+        String courierName = (s.getCourier() != null) ? s.getCourier().getName() : "Belum Ditugaskan";
+        HBox courierRow = createInfoRow("Kurir", courierName);
+        
+        // Sender row
+        HBox senderRow = createInfoRow("Pengirim", s.getSenderName() + " / " + s.getSenderPhone());
+        
+        // Receiver row
+        HBox receiverRow = createInfoRow("Penerima", s.getReceiverName() + " / " + s.getReceiverPhone());
+
         if (s instanceof InternationalShipment) {
             InternationalShipment intlShipment = (InternationalShipment) s;
-            grid.add(new Label("Tax Code:"), 0, 11);
-            grid.add(new Label(intlShipment.getTaxCode()), 1, 11);
-            // baris 12: File Path
-            grid.add(new Label("File Path:"), 0, 12);
-            grid.add(new Label(intlShipment.getFilepath()), 1, 12);
+            // Add tax code and file path for international shipments
+            HBox taxRow = createInfoRow("Tax Code", intlShipment.getTaxCode());
+            HBox filePathRow = createInfoRow("File Path", intlShipment.getFilepath());
+            infoSection.getChildren().addAll(statusRow, courierRow, senderRow, receiverRow, taxRow, filePathRow);
+        } else {
+            // For domestic shipments, just add the basic info rows
+            infoSection.getChildren().addAll(statusRow, courierRow, senderRow, receiverRow);
         }
 
-        // Label "Parcels:" di kolom 0, baris 12
-        grid.add(new Label("Parcels:"), 0, 14);
-        int rowIdx = 15;
-
-        // Create TableView for Parcels
-        TableView<Parcel> parcelTable = new TableView<>();
-        parcelTable.setColumnResizePolicy(TableView.UNCONSTRAINED_RESIZE_POLICY);
+        // Parcels section with ScrollPane
+        VBox parcelSection = new VBox(10);
+        Label parcelLabel = new Label("List Parsel");
+        parcelLabel.getStyleClass().add("section-title");
         
-        TableColumn<Parcel, Integer> parcelIdCol = new TableColumn<>("ID");
-        parcelIdCol.setCellValueFactory(new PropertyValueFactory<>("id"));
-        parcelIdCol.setPrefWidth(80); // Set minimum width for ID
-        
-        TableColumn<Parcel, Double> parcelLengthCol = new TableColumn<>("Length (mm)");
-        parcelLengthCol.setCellValueFactory(new PropertyValueFactory<>("length"));
-        parcelLengthCol.setPrefWidth(120); // Set minimum width for length
-        
-        TableColumn<Parcel, Double> parcelWidthCol = new TableColumn<>("Width (mm)");
-        parcelWidthCol.setCellValueFactory(new PropertyValueFactory<>("width"));
-        parcelWidthCol.setPrefWidth(120); // Set minimum width for width
-        
-        TableColumn<Parcel, Double> parcelHeightCol = new TableColumn<>("Height (mm)");
-        parcelHeightCol.setCellValueFactory(new PropertyValueFactory<>("height"));
-        parcelHeightCol.setPrefWidth(120); // Set minimum width for height
-        
-        TableColumn<Parcel, Double> parcelWeightCol = new TableColumn<>("Weight (g)");
-        parcelWeightCol.setCellValueFactory(new PropertyValueFactory<>("weight"));
-        parcelWeightCol.setPrefWidth(120); // Set minimum width for weight
-        
-        TableColumn<Parcel, String> parcelItemTypeCol = new TableColumn<>("Item Type");
-        parcelItemTypeCol.setCellValueFactory(new PropertyValueFactory<>("itemType"));
-        parcelItemTypeCol.setPrefWidth(150); // Set minimum width for item type
-        
-        TableColumn<Parcel, String> parcelStatusCol = new TableColumn<>("Status");
-        parcelStatusCol.setCellValueFactory(new PropertyValueFactory<>("parcelStatus"));
-        parcelStatusCol.setPrefWidth(150); // Set minimum width for status
-        
-        parcelTable.getColumns().addAll(parcelIdCol, parcelLengthCol, parcelWidthCol, 
-                           parcelHeightCol, parcelWeightCol, parcelItemTypeCol, parcelStatusCol);
-        
-        ObservableList<Parcel> parcelData = FXCollections.observableArrayList(s.getParcels());
-        parcelTable.setItems(parcelData);
-        
-        // Wrap the parcel table with ScrollPane for both horizontal and vertical scrolling
+        TableView<Parcel> parcelTable = createParcelTable(s.getParcels());
+        parcelTable.setPrefHeight(200);
+        parcelTable.setMaxHeight(200);
+        parcelTable.setStyle("-fx-font-size: 18px;");  
+        // Wrap parcel table in ScrollPane
         ScrollPane parcelScrollPane = new ScrollPane(parcelTable);
-        parcelScrollPane.setFitToWidth(false);  // Allow horizontal scrolling
-        parcelScrollPane.setFitToHeight(false); // Allow vertical scrolling
+        parcelScrollPane.setFitToWidth(true);
+        parcelScrollPane.setFitToHeight(true);
         parcelScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
         parcelScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
-        parcelScrollPane.setPrefHeight(300);    // Increase height
-        parcelScrollPane.setMinHeight(200);     // Set minimum height
-        parcelScrollPane.setPrefWidth(650);     // Slightly increase width
-        parcelScrollPane.setMinWidth(500);      // Set minimum width
-
-        parcelScrollPane.setStyle("-fx-border-color: gray; -fx-border-width: 1;");
-
-        grid.add(parcelScrollPane, 1, rowIdx++);
+        parcelScrollPane.setPrefHeight(200);
+        parcelScrollPane.setMaxHeight(200);
         
-        // Label "Logs:" 
-        grid.add(new Label("Logs:"), 0, rowIdx);
-        rowIdx++;
+        parcelSection.getChildren().addAll(parcelLabel, parcelScrollPane);
 
-        // Create TableView for Logs
-        TableView<ShipmentLog> logTable = new TableView<>();
-        logTable.setColumnResizePolicy(TableView.UNCONSTRAINED_RESIZE_POLICY);
-
-        TableColumn<ShipmentLog, LocalDateTime> logTimestampCol = new TableColumn<>("Timestamp");
-        logTimestampCol.setCellValueFactory(new PropertyValueFactory<>("timestamp"));
-        logTimestampCol.setPrefWidth(300); // Set minimum width for timestamp
-
-        TableColumn<ShipmentLog, ShipmentStatus> logOldStatusCol = new TableColumn<>("Old Status");
-        logOldStatusCol.setCellValueFactory(new PropertyValueFactory<>("oldShipmentStatus"));
-        logOldStatusCol.setPrefWidth(180); // Set minimum width for old status
-
-        TableColumn<ShipmentLog, ShipmentStatus> logNewStatusCol = new TableColumn<>("New Status");
-        logNewStatusCol.setCellValueFactory(new PropertyValueFactory<>("newShipmentStatus"));
-        logNewStatusCol.setPrefWidth(180); // Set minimum width for new status
-
-        TableColumn<ShipmentLog, String> logMsgCol = new TableColumn<>("Message");
-        logMsgCol.setCellValueFactory(new PropertyValueFactory<>("msg"));
-        logMsgCol.setPrefWidth(1300);
-
-        logTable.getColumns().addAll(logTimestampCol, logOldStatusCol, logNewStatusCol, logMsgCol);
-
-        ObservableList<ShipmentLog> logData = FXCollections.observableArrayList(s.getLogs());
-        logTable.setItems(logData);
-
-        // Wrap the log table with ScrollPane for both horizontal and vertical scrolling
+        // Logs section with ScrollPane
+        VBox logSection = new VBox(10);
+        Label logLabel = new Label("Log Status");
+        logLabel.getStyleClass().add("section-title");
+        
+        TableView<ShipmentLog> logTable = createLogTable(s.getLogs());
+        logTable.setPrefHeight(200);
+        logTable.setMaxHeight(200);
+        logTable.setStyle("-fx-font-size: 18px;");     
+        // Wrap log table in ScrollPane
         ScrollPane logScrollPane = new ScrollPane(logTable);
-        logScrollPane.setFitToWidth(false);  // Allow horizontal scrolling
-        logScrollPane.setFitToHeight(false); // Allow vertical scrolling
+        logScrollPane.setFitToWidth(true);
+        logScrollPane.setFitToHeight(true);
         logScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
         logScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
-        logScrollPane.setPrefHeight(300);    // Increase height
-        logScrollPane.setMinHeight(200);     // Set minimum height
-        logScrollPane.setPrefWidth(650);     // Slightly increase width
-        logScrollPane.setMinWidth(500);      // Set minimum width
-
-        logScrollPane.setStyle("-fx-border-color: gray; -fx-border-width: 1;");
-
-        grid.add(logScrollPane, 1, rowIdx++);
+        logScrollPane.setPrefHeight(200);
+        logScrollPane.setMaxHeight(200);
         
-        // Tombol Close di bawah
-        Button btnClose = new Button("Close");
-        btnClose.setOnAction(evt -> detailStage.close());
-        HBox hbox = new HBox(btnClose);
-        hbox.setAlignment(Pos.CENTER_RIGHT);
-        grid.add(hbox, 1, rowIdx);
+        logSection.getChildren().addAll(logLabel, logScrollPane);
 
-        // Wrap GridPane dengan ScrollPane
-        ScrollPane scrollPane = new ScrollPane(grid);
+        // Close button
+        HBox buttonContainer = new HBox();
+        buttonContainer.setAlignment(Pos.CENTER_RIGHT);
+        Button closeButton = new Button("Close");
+        closeButton.getStyleClass().add("close-btn");
+        closeButton.setOnAction(e -> detailStage.close());
+        buttonContainer.getChildren().add(closeButton);
+
+        // Add all sections to main container
+        mainContainer.getChildren().addAll(
+            headerLabel, 
+            infoSection, 
+            parcelSection, 
+            logSection, 
+            buttonContainer
+        );
+
+        // Wrap in scroll pane
+        ScrollPane scrollPane = new ScrollPane(mainContainer);
         scrollPane.setFitToWidth(true);
-        scrollPane.setFitToHeight(true);
-        scrollPane.setPadding(new Insets(5));
+        scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
 
-        scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
-        scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
-
-        Scene scene = new Scene(scrollPane, 1000, 1000);
+        Scene scene = new Scene(scrollPane, 800, 700);
+        scene.getStylesheets().add(getClass().getResource("/css/shipment-detail.css").toExternalForm());
+        
         detailStage.setScene(scene);
-        // Fix: Gunakan pagination scene sebagai owner, bukan tableView
         if (pagination.getScene() != null && pagination.getScene().getWindow() != null) {
             detailStage.initOwner(pagination.getScene().getWindow());
         }
         detailStage.show();
     }
-        /**
+
+    // Helper method to create info rows
+    private HBox createInfoRow(String label, String value) {
+        HBox row = new HBox(50);
+        row.setAlignment(Pos.CENTER_LEFT);
+        
+        Label labelNode = new Label(label);
+        labelNode.getStyleClass().add("info-label");
+        labelNode.setPrefWidth(120);
+        
+        Label valueNode = new Label(value);
+        valueNode.getStyleClass().add("info-value");
+        
+        row.getChildren().addAll(labelNode, valueNode);
+        return row;
+    }
+
+    // Helper method to create parcel table
+    private TableView<Parcel> createParcelTable(List<Parcel> parcels) {
+        TableView<Parcel> table = new TableView<>();
+        table.getStyleClass().add("detail-table");
+        
+        TableColumn<Parcel, Integer> idCol = new TableColumn<>("ID Parsel");
+        idCol.setCellValueFactory(new PropertyValueFactory<>("id"));
+        idCol.setPrefWidth(80);
+        
+        TableColumn<Parcel, String> dimensionCol = new TableColumn<>("Dimensi");
+        dimensionCol.setCellValueFactory(cellData -> {
+            Parcel p = cellData.getValue();
+            String dimension = String.format("%.0f×%.0f×%.0f", p.getLength(), p.getWidth(), p.getHeight());
+            return new javafx.beans.property.SimpleStringProperty(dimension);
+        });
+        dimensionCol.setPrefWidth(100);
+        
+        TableColumn<Parcel, String> weightCol = new TableColumn<>("Berat");
+        weightCol.setCellValueFactory(cellData -> {
+            Parcel p = cellData.getValue();
+            String weight = String.format("%.0f kg", p.getWeight() / 1000); // Convert g to kg
+            return new javafx.beans.property.SimpleStringProperty(weight);
+        });
+        weightCol.setPrefWidth(80);
+        
+        TableColumn<Parcel, String> itemTypeCol = new TableColumn<>("Jenis Barang");
+        itemTypeCol.setCellValueFactory(new PropertyValueFactory<>("itemType"));
+        itemTypeCol.setPrefWidth(150);
+        
+        table.getColumns().addAll(idCol, dimensionCol, weightCol, itemTypeCol);
+        table.setItems(FXCollections.observableArrayList(parcels));
+        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        table.setPlaceholder(new Label("Tidak ada parcel"));
+        return table;
+    }
+
+    // Helper method to create log table
+    private TableView<ShipmentLog> createLogTable(List<ShipmentLog> logs) {
+        TableView<ShipmentLog> table = new TableView<>();
+        table.getStyleClass().add("detail-table");
+        
+        TableColumn<ShipmentLog, String> datetimeCol = new TableColumn<>("Datetime");
+        datetimeCol.setCellValueFactory(cellData -> {
+            LocalDateTime timestamp = cellData.getValue().getTimestamp();
+            String formatted = timestamp.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
+            return new javafx.beans.property.SimpleStringProperty(formatted);
+        });
+        datetimeCol.setPrefWidth(120);
+        
+        TableColumn<ShipmentLog, String> statusCol = new TableColumn<>("Status");
+        statusCol.setCellValueFactory(cellData -> {
+            String status = cellData.getValue().getNewShipmentStatus().toString();
+            return new javafx.beans.property.SimpleStringProperty(status);
+        });
+        statusCol.setPrefWidth(150);
+        
+        TableColumn<ShipmentLog, String> messageCol = new TableColumn<>("Pesan");
+        messageCol.setCellValueFactory(new PropertyValueFactory<>("msg"));
+        messageCol.setPrefWidth(300);
+        
+        table.getColumns().addAll(datetimeCol, statusCol, messageCol);
+        table.setItems(FXCollections.observableArrayList(logs));
+        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        table.setPlaceholder(new Label("Tidak ada log"));
+        return table;
+    }
+  /**
      * Membuka form Edit untuk Shipment s.
      * Mirip dengan openCreateForm, tetapi field‐field diisi dulu dari entitas s,
      * lalu saat Save, cukup update objek s (tanpa menambah baru).

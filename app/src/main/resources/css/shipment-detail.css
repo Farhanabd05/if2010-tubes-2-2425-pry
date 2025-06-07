@@ -1,0 +1,86 @@
+/* Shipment Detail Styles */
+.detail-container {
+    -fx-background-color: #f8f9fa;
+}
+
+.detail-header {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+    -fx-padding: 0 0 10 0;
+}
+
+.info-section {
+    -fx-background-color: white;
+    -fx-padding: 20;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+.info-label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #34495e;
+    -fx-font-size: 18px;
+}
+
+.info-value {
+    -fx-text-fill: #2c3e50;
+    -fx-font-size: 18px;
+}
+
+.section-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.detail-table {
+    -fx-background-color: #34495e;  
+    -fx-text-fill: white;  
+    -fx-font-size: 20px;    /* ← Perbesar font header kolom */  
+}
+
+.detail-table .column-header {
+    -fx-background-color: #34495e;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.detail-table .table-row-cell {  
+    -fx-font-size: 18px;    /* ← Perbesar font tiap baris */  
+}  
+.detail-table .table-row-cell:selected {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+}
+
+.detail-table .table-row-cell:odd {
+    -fx-background-color: #f8f9fa;
+}
+
+.detail-table .table-row-cell:even {
+    -fx-background-color: white;
+}
+
+.detail-table .column-header-background {
+    -fx-background-color: #2c3e50; /* Dark background */
+}
+
+.detail-table .column-header-background .label {
+    -fx-text-fill: white; /* White text */  
+    -fx-font-weight: bold;  
+    -fx-font-size: 20px;  /* ← Perbesar font header kolom */  
+}
+
+.close-btn {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+
+.close-btn:hover {
+    -fx-background-color: #c0392b;
+}
