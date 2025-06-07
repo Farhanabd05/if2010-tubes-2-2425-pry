@@ -120,7 +120,7 @@ public class CourierManagementController {
 		loadMasterAndPaginate();
 	}
 
-	private void loadMasterAndPaginate() {
+	public void loadMasterAndPaginate() {
 		master.setAll(Admin.getInstance().getAllCouriers().getAll().values());
 		totalLabel.setText("Total kurir = " + master.size());
 		int pages = (int) Math.ceil((double) master.size()/ROWS_PER_PAGE);

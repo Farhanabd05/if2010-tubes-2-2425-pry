@@ -84,13 +84,6 @@ public class ShipmentController extends Application {
         Shipment latestShipment = Admin.getInstance().getAllShipments().getLastEntity();
         if (latestShipment != null) latestShipment.setCounter(Admin.getInstance().getAllShipments().getLatestId());
         
-        Button btnSettings = new Button("Settings");
-        btnSettings.setOnAction(evt -> {
-            // Get the current stage from the button
-            Stage currentStage = (Stage) btnSettings.getScene().getWindow();
-            openSettingsForm(currentStage);
-        });
-
         // ===== Buat TableView (sama seperti tahap sebelumnya) =====
         tableView = new TableView<>();
         tableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
@@ -172,58 +165,12 @@ public class ShipmentController extends Application {
         // ===== 4. Susun Layout Utama: MenuBar + Settings sejajar di atas =====
         mainView = new VBox();
 
-        // ===== 1. Buat MenuBar =====
-        MenuBar menuBar = new MenuBar();
-
-        // --- Buat HBox untuk menampung menuBar di kiri dan btnSettings di kanan ---
-        HBox topContainer = new HBox();
-        Region spacer = new Region();
-        HBox.setHgrow(spacer, Priority.ALWAYS);
-        topContainer.getChildren().addAll(menuBar, spacer, btnSettings);
-        topContainer.setPadding(new Insets(0, 0, 5, 0)); // opsional: jarak bawah sedikit
-
         // Setelah penambahan pagination:
-        mainView.getChildren().addAll(topContainer, toolBar, searchBox, pagination);
+        mainView.getChildren().addAll(toolBar, searchBox, pagination);
         VBox.setMargin(pagination, new Insets(10, 10, 10, 10));
 
         // Muat data awal (jika sudah ada di-memory dari Login)
         refreshTable();
-    }
-
-    private Shipment getSelectedEntity() {
-        return tableView.getSelectionModel().getSelectedItem();
-    }
-
-    private void populateInputFromEntity(
-            Shipment s,
-            TextField tfDestination,
-            ComboBox<ShipmentType> cbType,
-            ComboBox<ShipmentStatus> cbStatus,
-            TextField tfSenderName,
-            TextField tfSenderPhone,
-            TextField tfReceiverName,
-            TextField tfReceiverPhone,
-            TextField tfTaxCode,
-            TextField tfFilePath,
-            ListView<Parcel> lvParcels
-    ) {
-        if (s == null) return;
-        tfDestination.setText(s.getDestination());
-        cbType.setValue(s.getShipmentType());
-        cbStatus.setValue(s.getShipmentStatus());
-        tfSenderName.setText(s.getSenderName());
-        tfSenderPhone.setText(s.getSenderPhone());
-        tfReceiverName.setText(s.getReceiverName());
-        tfReceiverPhone.setText(s.getReceiverPhone());
-        lvParcels.getItems().setAll(s.getParcels());
-        if (s instanceof InternationalShipment) {
-            InternationalShipment is = (InternationalShipment) s;
-            tfTaxCode.setText(is.getTaxCode());
-            tfFilePath.setText(is.getFilepath());
-        } else {
-            tfTaxCode.clear();
-            tfFilePath.clear();
-        }
     }
 
     /**
@@ -504,7 +451,7 @@ public class ShipmentController extends Application {
     /**
      * Merefresh isi TableView dari repository Admin (dipanggil setelah loadData atau create).
      */
-    private void refreshTable() {
+    public void refreshTable() {
         // Reset search results agar kembali ke mode normal
         searchResults = null;
         // Ambil semua Shipment dari Admin repo
@@ -528,257 +475,6 @@ public class ShipmentController extends Application {
 
         // Panggil ulang pageFactory agar halaman saat ini ter-refresh
         pagination.setPageFactory(this::createPage);
-    }
-
-    private void openSettingsForm(Stage owner) {
-        Stage settingsStage = new Stage();
-        settingsStage.setTitle("Settings");
-
-        VBox v = new VBox(10);
-        v.setPadding(new Insets(15));
-
-        // Tombol Load Data (callback memanggil DataLoader.loadData + refreshTable)
-        Button btnLoad = new Button("Load Data");
-        btnLoad.setMaxWidth(Double.MAX_VALUE);
-                btnLoad.setOnAction(evt -> {
-            // Create a dialog with ComboBox for format selection
-            Stage formatStage = new Stage();
-            formatStage.setTitle("Select Data Format");
-            formatStage.initOwner(settingsStage);
-            
-            VBox formatVBox = new VBox(10);
-            formatVBox.setPadding(new Insets(15));
-            formatVBox.setAlignment(Pos.CENTER);
-            
-            Label formatLabel = new Label("Select file format:");
-            ComboBox<String> formatDropdown = new ComboBox<>();
-            formatDropdown.getItems().addAll("XML", "JSON");
-            formatDropdown.setValue("XML"); // Default ke XML
-            formatDropdown.setMaxWidth(Double.MAX_VALUE);
-            
-            Button browseButton = new Button("Browse");
-            browseButton.setMaxWidth(Double.MAX_VALUE);
-            
-            Button cancelButton = new Button("Cancel");
-            cancelButton.setMaxWidth(Double.MAX_VALUE);
-            
-            browseButton.setOnAction(browseEvt -> {
-                String selectedFormat = formatDropdown.getValue();
-                DirectoryChooser dc = new DirectoryChooser();
-                String currentDir = System.getProperty("user.dir");
-                String testPath = currentDir.substring(0, currentDir.lastIndexOf(File.separator))
-                        + File.separator + "app" + File.separator + "src" + File.separator
-                        + "main" + File.separator + "resources" + File.separator + "data" + File.separator + selectedFormat;
-                File initialDirectory = new File(testPath);
-                if (initialDirectory.exists()) {
-                    dc.setInitialDirectory(initialDirectory);
-                }
-                
-                if ("XML".equals(selectedFormat)) {
-                    dc.setTitle("Pilih Folder XML (couriers.xml, parcels.xml, shipments.xml)");
-                } else {
-                    dc.setTitle("Pilih Folder JSON (couriers.json, parcels.json, shipments.json)");
-                }
-                
-                File selectedFolder = dc.showDialog(formatStage);
-                if (selectedFolder != null && selectedFolder.isDirectory()) {
-                    boolean ok = DataLoader.loadData(selectedFolder.getAbsolutePath(), selectedFormat);
-                    formatStage.close();
-                    
-                    if (ok) {
-                        refreshTable();
-                        Alert info = new Alert(Alert.AlertType.INFORMATION);
-                        info.setTitle("Load Data");
-                        info.setHeaderText(null);
-                        info.setContentText("Data berhasil dimuat dari:\n" + selectedFolder.getAbsolutePath() + 
-                                          "\nFormat: " + selectedFormat);
-                        info.showAndWait();
-                    } else {
-                        Alert err = new Alert(Alert.AlertType.ERROR);
-                        err.setTitle("Load Data Gagal");
-                        err.setHeaderText(null);
-                        err.setContentText("Gagal memuat data dari:\n" + selectedFolder.getAbsolutePath() + 
-                                         "\nFormat: " + selectedFormat);
-                        err.showAndWait();
-                    }
-                }
-            });
-            
-            cancelButton.setOnAction(cancelEvt -> formatStage.close());
-            
-            formatVBox.getChildren().addAll(formatLabel, formatDropdown, browseButton, cancelButton);
-            
-            Scene formatScene = new Scene(formatVBox, 250, 200);
-            formatStage.setScene(formatScene);
-            formatStage.show();
-        });
-        Button saveButton = new Button("Save");
-        saveButton.setMaxWidth(Double.MAX_VALUE);
-        saveButton.setOnAction(evt -> {
-            // Create a dialog for save options
-            Stage saveStage = new Stage();
-            saveStage.setTitle("Save Data");
-            saveStage.initOwner(settingsStage);
-            
-            VBox saveVBox = new VBox(10);
-            saveVBox.setPadding(new Insets(15));
-            saveVBox.setAlignment(Pos.CENTER);
-            
-            // Folder name input
-            Label folderLabel = new Label("Enter folder name:");
-            TextField folderNameField = new TextField();
-            folderNameField.setPromptText("e.g., backup_2025");
-            folderNameField.setMaxWidth(Double.MAX_VALUE);
-            
-            // Format selection
-            Label formatLabel = new Label("Select file format:");
-            ComboBox<String> formatDropdown = new ComboBox<>();
-            formatDropdown.getItems().addAll("XML", "JSON");
-            formatDropdown.setValue("XML"); // Default to XML
-            formatDropdown.setMaxWidth(Double.MAX_VALUE);
-            
-            // Buttons
-            Button saveConfirmButton = new Button("Save");
-            saveConfirmButton.setMaxWidth(Double.MAX_VALUE);
-            
-            Button cancelButton = new Button("Cancel");
-            cancelButton.setMaxWidth(Double.MAX_VALUE);
-            
-            saveConfirmButton.setOnAction(saveEvt -> {
-                String folderName = folderNameField.getText().trim();
-                String selectedFormat = formatDropdown.getValue();
-                
-                // Validate folder name
-                if (folderName.isEmpty()) {
-                    Alert err = new Alert(Alert.AlertType.ERROR);
-                    err.setTitle("Validation Error");
-                    err.setHeaderText(null);
-                    err.setContentText("Folder name cannot be empty!");
-                    err.showAndWait();
-                    return;
-                }
-                
-                // Validate folder name characters
-                if (!folderName.matches("[a-zA-Z0-9_-]+")) {
-                    Alert err = new Alert(Alert.AlertType.ERROR);
-                    err.setTitle("Validation Error");
-                    err.setHeaderText(null);
-                    err.setContentText("Folder name can only contain letters, numbers, underscore, and dash!");
-                    err.showAndWait();
-                    return;
-                }
-                
-                // Construct the path dynamically (same as load button)
-                String currentDir = System.getProperty("user.dir");
-                String basePath = currentDir.substring(0, currentDir.lastIndexOf(File.separator))
-                        + File.separator + "app" + File.separator + "src" + File.separator
-                        + "main" + File.separator + "resources" + File.separator + "data" + File.separator + selectedFormat;
-                String fullFolderPath = basePath + File.separator + folderName;
-                
-                // Create directory if it doesn't exist
-                File saveDirectory = new File(fullFolderPath);
-                if (!saveDirectory.exists()) {
-                    boolean created = saveDirectory.mkdirs();
-                    if (!created) {
-                        Alert err = new Alert(Alert.AlertType.ERROR);
-                        err.setTitle("Directory Creation Error");
-                        err.setHeaderText(null);
-                        err.setContentText("Failed to create directory:\n" + fullFolderPath);
-                        err.showAndWait();
-                        return;
-                    }
-                }
-                
-                // Save data
-                boolean saved = DataSaver.saveData(fullFolderPath, selectedFormat);
-                saveStage.close();
-                
-                if (saved) {
-                    Alert info = new Alert(Alert.AlertType.INFORMATION);
-                    info.setTitle("Save Data");
-                    info.setHeaderText(null);
-                    info.setContentText("Data berhasil disimpan ke:\n" + fullFolderPath + 
-                                      "\nFormat: " + selectedFormat);
-                    info.showAndWait();
-                } else {
-                    Alert err = new Alert(Alert.AlertType.ERROR);
-                    err.setTitle("Save Data Gagal");
-                    err.setHeaderText(null);
-                    err.setContentText("Gagal menyimpan data ke:\n" + fullFolderPath + 
-                                     "\nFormat: " + selectedFormat);
-                    err.showAndWait();
-                }
-            });
-            
-            cancelButton.setOnAction(cancelEvt -> saveStage.close());
-            
-            saveVBox.getChildren().addAll(folderLabel, folderNameField, formatLabel, formatDropdown, 
-                                        saveConfirmButton, cancelButton);
-            
-            Scene saveScene = new Scene(saveVBox, 300, 250);
-            saveStage.setScene(saveScene);
-            saveStage.show();
-        });
-        // Tombol Profile (mirip menu “Akun → Profile”)
-        Button btnProfile = new Button("Profile");
-        btnProfile.setMaxWidth(Double.MAX_VALUE);
-        btnProfile.setOnAction(evt -> {
-            String username = Admin.getInstance().getAdminName();
-            Alert info = new Alert(Alert.AlertType.INFORMATION);
-            info.setTitle("Profile Admin");
-            info.setHeaderText("Informasi Admin Aktif");
-            info.setContentText("Username: " + username + "\n(role: Admin)");
-            info.showAndWait();
-        });
-        Button btnLogout = new Button("Logout");
-        btnLogout.setMaxWidth(Double.MAX_VALUE);
-        btnLogout.setOnAction(evt -> {
-            // Tutup jendela Settings
-            settingsStage.close();
-
-            // Tutup jendela utama (owner)
-            Stage mainStage = (Stage) owner;
-            mainStage.close();
-
-            // Kembali ke halaman login
-            try {
-                new LoginController().showRoleSelection(new Stage());
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        });
-
-        // Tombol Close
-        Button btnClose = new Button("Close");
-        btnClose.setMaxWidth(Double.MAX_VALUE);
-        btnClose.setOnAction(evt -> settingsStage.close());
-
-        v.getChildren().addAll(btnLoad, saveButton, btnProfile, btnLogout, btnClose);
-
-        Scene s = new Scene(v, 300, 250);
-        settingsStage.setScene(s);
-        settingsStage.initOwner(owner);
-        settingsStage.show();
-    }
-    private void createShipmentInternal(String destination, ShipmentType type, ShipmentStatus status, String senderName, String senderPhone, String receiverName, String receiverPhone, String taxCode, String filePath) {
-        // Validasi input
-
-        if (type == ShipmentType.INTERNATIONAL) {
-            InternationalShipment s = new InternationalShipment(
-                destination, status, senderName, senderPhone, receiverName, receiverPhone, null, null, taxCode, filePath
-            );
-            Admin.getInstance().addShipment(s);
-            // promt id dari shipment yang baru dibuat
-            System.out.println("Shipment created with ID: " + s.getId());
-            return;
-        } else if (type == ShipmentType.DOMESTIC) {
-            DomesticShipment s = new DomesticShipment(
-                destination, status, senderName, senderPhone, receiverName, receiverPhone, null, null
-            );
-            Admin.getInstance().addShipment(s);
-            // promt id dari shipment yang baru dibuat
-            System.out.println("Shipment created with ID: " + s.getId());
-        }
     }
 
     private void openShipmentDetail(Shipment s) {
@@ -1210,40 +906,6 @@ public class ShipmentController extends Application {
         }
         formStage.show();
     }
-
-        /**
-     * Mengisi (populate) field‐field input di GridPane form edit/create
-     * menggunakan nilai dari Shipment s.
-     *
-     * @param s              Shipment yang akan diedit
-     * @param tfDestination  TextField untuk Destination
-     * @param cbType         ComboBox<ShipmentType> untuk ShipmentType
-     * @param cbStatus       ComboBox<ShipmentStatus> untuk ShipmentStatus
-     * @param tfSenderName   TextField untuk Sender Name
-     * @param tfSenderPhone  TextField untuk Sender Phone
-     * @param tfReceiverName TextField untuk Receiver Name
-     * @param tfReceiverPhone TextField untuk Receiver Phone
-     */
-    private void populateInputFromEntity(
-            Shipment s,
-            TextField tfDestination,
-            ComboBox<ShipmentType> cbType,
-            ComboBox<ShipmentStatus> cbStatus,
-            TextField tfSenderName,
-            TextField tfSenderPhone,
-            TextField tfReceiverName,
-            TextField tfReceiverPhone
-    ) {
-        if (s == null) return;
-        tfDestination.setText(s.getDestination());
-        cbType.setValue(s.getShipmentType());
-        cbStatus.setValue(s.getShipmentStatus());
-        tfSenderName.setText(s.getSenderName());
-        tfSenderPhone.setText(s.getSenderPhone());
-        tfReceiverName.setText(s.getReceiverName());
-        tfReceiverPhone.setText(s.getReceiverPhone());
-    }
-
 
     private void populateInputFromEntity(
         Shipment s,

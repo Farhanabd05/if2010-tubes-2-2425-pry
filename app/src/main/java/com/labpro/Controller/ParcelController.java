@@ -349,7 +349,7 @@ public class ParcelController implements Initializable {
         }
     }
     
-    private void refreshTableData() {
+    public void refreshTableData() {
         allParcelList.clear();
         for (Parcel parcel : admin.getAllParcels().getAll().values()) {
             if (parcel.getParcelStatus() != ParcelStatus.DELETED) {
