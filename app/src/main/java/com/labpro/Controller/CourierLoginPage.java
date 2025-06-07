@@ -32,6 +32,14 @@ public class CourierLoginPage extends Application {
     public void start(Stage primaryStage) {
         primaryStage.setTitle("Login Kurir");
 
+        // Add logo at the top
+        javafx.scene.image.ImageView logoView = new javafx.scene.image.ImageView(
+                new javafx.scene.image.Image(getClass().getResourceAsStream("/logo/logo.png"))
+        );
+        logoView.setFitHeight(80);
+        logoView.setPreserveRatio(true);
+        logoView.getStyleClass().add("app-logo");
+
         Label label = new Label("Nama Kurir:");
         TextField nameField = new TextField();
         nameField.setPromptText("Masukkan nama kurir");
@@ -69,7 +77,7 @@ public class CourierLoginPage extends Application {
             }
         });
 
-        VBox vbox = new VBox(10, label, nameField, loginButton);
+        VBox vbox = new VBox(10, logoView, label, nameField, loginButton);
         vbox.setPadding(new Insets(20));
         vbox.getStyleClass().add("login-container");
 
@@ -77,7 +85,7 @@ public class CourierLoginPage extends Application {
         nameField.getStyleClass().add("input-field");
         loginButton.getStyleClass().add("primary-button");
 
-        Scene scene = new Scene(vbox, 300, 180);
+        Scene scene = new Scene(vbox, 600, 300);
         scene.getStylesheets().add(getClass().getResource("/css/login.css").toExternalForm());
         primaryStage.setScene(scene);
         primaryStage.show();

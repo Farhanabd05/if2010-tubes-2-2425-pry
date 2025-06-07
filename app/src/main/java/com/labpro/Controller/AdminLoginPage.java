@@ -25,6 +25,14 @@ public class AdminLoginPage extends Application {
     public void start(Stage primaryStage) {
         primaryStage.setTitle("Login Admin");
 
+        // Add logo at the top
+        javafx.scene.image.ImageView logoView = new javafx.scene.image.ImageView(
+                new javafx.scene.image.Image(getClass().getResourceAsStream("/logo/logo.png"))
+        );
+        logoView.setFitHeight(80);
+        logoView.setPreserveRatio(true);
+        logoView.getStyleClass().add("app-logo");
+
         // Label dan field untuk username
         Label label = new Label("Username Admin:");
         TextField usernameField = new TextField();
@@ -51,7 +59,7 @@ public class AdminLoginPage extends Application {
         });
 
         // Layout: VBox dengan spasi 10px dan padding 20px
-        VBox vbox = new VBox(10, label, usernameField, loginButton);
+        VBox vbox = new VBox(10, logoView, label, usernameField, loginButton);
         vbox.getStyleClass().add("login-container");
         label.getStyleClass().add("login-label");
         usernameField.getStyleClass().add("input-field");
@@ -59,7 +67,7 @@ public class AdminLoginPage extends Application {
 
         vbox.setPadding(new Insets(20));
 
-        Scene scene = new Scene(vbox, 300, 180);
+        Scene scene = new Scene(vbox, 600, 300);
         scene.getStylesheets().add(getClass().getResource("/css/login.css").toExternalForm());
         primaryStage.setScene(scene);
         primaryStage.show();
