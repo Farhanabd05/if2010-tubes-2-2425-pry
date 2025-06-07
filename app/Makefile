@@ -32,7 +32,7 @@ run: javafx-sdk
 	java --module-path "$$PATH_TO_FX" --add-modules javafx.controls,javafx.fxml -jar target/courier-app-1.0-SNAPSHOT.jar
 
 # Test Parcel Table UI
-test-parcel-table: javafx-sdk build
+test-parcel-table: build
 	export PATH_TO_FX="$(PWD)/javafx-sdk-17.0.1/lib" && \
 	java --module-path "$$PATH_TO_FX" --add-modules javafx.controls,javafx.fxml \
 	-cp target/classes com.labpro.test.ParcelTableTest
@@ -42,6 +42,11 @@ test-analytics-plugin: build
 	export PATH_TO_FX="$(PWD)/javafx-sdk-17.0.1/lib" && \
 	java --module-path "$$PATH_TO_FX" --add-modules javafx.controls,javafx.fxml \
 	-cp target/classes com.labpro.test.AnalyticsPluginTest
+
+test-main-controller: build
+	export PATH_TO_FX="$(PWD)/javafx-sdk-17.0.1/lib" && \
+	java --module-path "$$PATH_TO_FX" --add-modules javafx.controls,javafx.fxml \
+	-cp target/classes com.labpro.Controller.MainController
 
 # Clean the build artifacts
 clean:
