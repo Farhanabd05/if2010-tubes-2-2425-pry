@@ -35,6 +35,8 @@ public class CourierShipmentController {
     @FXML private Label menungguLabel;
     @FXML private Label diprosesLabel;
     @FXML private Label menungguKurirLabel;
+    @FXML private Label dikirimLabel;
+    @FXML private Label tibaDiTujuanLabel;
     @FXML private Label gagalLabel;
     @FXML private Label pageInfoLabel;
 
@@ -321,6 +323,14 @@ public class CourierShipmentController {
                 .filter(s -> s.getShipmentStatus() == ShipmentStatus.MENUNGGU_KURIR)
                 .count();
 
+        long dikirim = shipmentList.stream()
+                .filter(s -> s.getShipmentStatus() == ShipmentStatus.DIKIRIM)
+                .count();
+
+        long tibaDiTujuan = shipmentList.stream()
+                .filter(s -> s.getShipmentStatus() == ShipmentStatus.TIBA_DI_TUJUAN)
+                .count();
+
         long gagal = shipmentList.stream()
                 .filter(s -> s.getShipmentStatus() == ShipmentStatus.GAGAL)
                 .count();
@@ -328,6 +338,8 @@ public class CourierShipmentController {
         menungguLabel.setText(String.valueOf(menunggu));
         diprosesLabel.setText(String.valueOf(diproses));
         menungguKurirLabel.setText(String.valueOf(menungguKurir));
+        dikirimLabel.setText(String.valueOf(dikirim));
+        tibaDiTujuanLabel.setText(String.valueOf(tibaDiTujuan));
         gagalLabel.setText(String.valueOf(gagal));
     }
 }

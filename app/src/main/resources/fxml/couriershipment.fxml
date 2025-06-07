@@ -39,6 +39,18 @@
                             <Label fx:id="menungguKurirLabel" text="0" styleClass="value" />
                         </children>
                     </HBox>
+                    <HBox styleClass="status-counter, dikirim">
+                        <children>
+                            <Label text="Dikirim: " />
+                            <Label fx:id="dikirimLabel" text="0" styleClass="value" />
+                        </children>
+                    </HBox>
+                    <HBox styleClass="status-counter, tiba">
+                        <children>
+                            <Label text="Tiba di Tujuan: " />
+                            <Label fx:id="tibaDiTujuanLabel" text="0" styleClass="value" />
+                        </children>
+                    </HBox>
                     <HBox styleClass="status-counter, gagal">
                         <children>
                             <Label text="Gagal: " />

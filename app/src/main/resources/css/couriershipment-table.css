@@ -394,6 +394,21 @@ BorderPane > .center {
     -fx-text-fill: #FFC107;
 }
 
+.status-counter.diproses .value {
+    -fx-font-weight: bold;
+    -fx-text-fill: #07ffd2;
+}
+
+.status-counter.dikirim .value {
+    -fx-font-weight: bold;
+    -fx-text-fill: #17A2B8;
+}
+
+.status-counter.tiba .value {
+    -fx-font-weight: bold;
+    -fx-text-fill: #28A745;
+}
+
 .status-counter.gagal .value {
     -fx-font-weight: bold;
     -fx-text-fill: #DC3545;
