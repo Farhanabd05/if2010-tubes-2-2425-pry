@@ -32,6 +32,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.stage.DirectoryChooser;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 /**
@@ -164,16 +165,28 @@ public class MainController extends Application {
     }
 
     private void loadPluginDialog() {
-        // For demonstration, load the Analytics plugin JAR
         try {
-            String currentDir = System.getProperty("user.dir");
-            String testPath = currentDir.substring(0, currentDir.lastIndexOf(File.separator)) + File.separator + "app" + File.separator + "target" + File.separator + "courier-app-1.0-SNAPSHOT-analytics-plugin.jar";
-            pluginManager.loadPlugin(testPath);
+            FileChooser fileChooser = new FileChooser();
+            fileChooser.setTitle("Select Plugin JAR");
+            fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JAR Files", "*.jar"));
+            
+            File selectedFile = fileChooser.showOpenDialog(null);
+            
+            if (selectedFile == null || !selectedFile.exists()) {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Invalid Plugin Path");
+                alert.setHeaderText(null);
+                alert.setContentText("Please select a valid plugin JAR file.");
+                alert.showAndWait();
+                return;
+            }
+            
+            String pluginPath = selectedFile.getAbsolutePath();
+            pluginManager.loadPlugin(pluginPath);
 
-            // Update the plugins menu with loaded plugins
             updatePluginsMenu();
 
-            System.out.println("Successfully loaded Analytics plugin!");
+            System.out.println("Successfully loaded plugin from: " + pluginPath);
 
         } catch (Exception e) {
             System.err.println("Failed to load plugin: " + e.getMessage());

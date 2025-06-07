@@ -11,7 +11,9 @@ import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 
 public class PluginManager {
+    //TODO: Load last loaded plugins in a persistent way
 
+    
     private final Map<String, IPlugin> plugins = new HashMap<>();
 
     public void loadPlugin(String jarPath) throws Exception {
