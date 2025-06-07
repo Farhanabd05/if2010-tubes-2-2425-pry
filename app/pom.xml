@@ -167,6 +167,9 @@
                     <include>**/*.fxml</include>
                     <include>**/*.css</include>
                     <include>**/*.properties</include>
+                    <include>**/*.png</include>      <!-- tambahkan -->
+                    <include>**/*.jpg</include>      <!-- opsional -->
+                    <include>**/*.jpeg</include>     <!-- opsional -->
                 </includes>
             </resource>
         </resources>

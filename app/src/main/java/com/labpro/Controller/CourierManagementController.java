@@ -15,6 +15,8 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+
+import java.net.URL;
 import java.time.format.DateTimeFormatter;
 import java.util.Collections;
 import java.util.List;
@@ -59,21 +61,52 @@ public class CourierManagementController {
 		});
 
 		photoCol.setCellFactory(col -> new TableCell<>() {
-			private final ImageView iv = new ImageView();
-			{ iv.setFitWidth(32); iv.setFitHeight(32); }
 
-			@Override protected void updateItem(Void v, boolean empty) {
+			private final ImageView iv = new ImageView();
+			{ iv.setFitWidth(32); iv.setFitHeight(32); iv.setPreserveRatio(true); }
+
+			@Override
+			protected void updateItem(Void v, boolean empty) {
 				super.updateItem(v, empty);
 
-				TableRow<Courier> row = getTableRow();             // ← ambil sekali
+				TableRow<Courier> row = getTableRow();
 				if (empty || row == null || row.getItem() == null) {
 					setGraphic(null);
 					return;
 				}
+
 				Courier c = row.getItem();
-				iv.setImage(c.getPhotoPath() == null ? null :
-						new Image("file:" + c.getPhotoPath(), 32, 32, true, true));
+				Image img;
+
+				/* pakai foto user jika ada dan ≠ "null" */
+				if (c.getPhotoPath() != null && !c.getPhotoPath().isBlank()
+						&& !c.getPhotoPath().equalsIgnoreCase("null")) {
+					try {
+						img = new Image(c.getPhotoPath(), 32, 32, true, true);
+						if (img.isError()) throw new IllegalArgumentException();
+					} catch (Exception e) {
+						img = loadDefault(c);   // fallback
+					}
+				} else {
+					img = loadDefault(c);
+				}
+
+				iv.setImage(img);
 				setGraphic(iv);
+			}
+
+			private Image loadDefault(Courier c) {
+				String res = switch (c.getGender()) {
+					case MALE    -> "/img/male.png";
+					case FEMALE  -> "/img/female.png";
+					default      -> "/img/neutral.png";
+				};
+				URL url = CourierManagementController.class.getResource(res);
+				if (url == null) {
+					System.err.println("Default image not found: " + res);
+					res = "/img/neutral.png"; // fallback to neutral
+				}
+				return new Image(CourierManagementController.class.getResource(res).toString(), 32, 32, true, true);
 			}
 		});
 
@@ -111,7 +144,7 @@ public class CourierManagementController {
 
 		courierTable.setItems(pageData);
 		courierTable.setPadding(new Insets(0,0,0,0));
-		courierTable.setFixedCellSize(28);                // tinggi 1 baris ±28 px
+		courierTable.setFixedCellSize(35);                // tinggi 1 baris ±28 px
 		double header = 28;                               // tinggi header
 		double h = header + ROWS_PER_PAGE * courierTable.getFixedCellSize();
 		courierTable.setPrefHeight(h);
