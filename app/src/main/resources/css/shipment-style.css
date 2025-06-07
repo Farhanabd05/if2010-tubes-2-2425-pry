@@ -120,11 +120,12 @@
 /* ===== TABLE VIEW STYLING ===== */
 .table-view {
     -fx-background-color: white;
-    -fx-border-color: #dee2e6;
-    -fx-border-width: 1px;
-    -fx-border-radius: 8px;
-    -fx-background-radius: 8px;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);
+    -fx-background-radius: 12;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    /* PERFORMANCE: Disable shadows during scrolling */
+    -fx-effect: null;
 }
 
 .table-view .column-header-background {
@@ -134,28 +135,43 @@
 }
 
 .table-view .column-header {
-    -fx-background-color: transparent;
-    -fx-border-color: #dee2e6;
-    -fx-border-width: 0 1px 0 0;
-    -fx-padding: 12px 8px;
+    -fx-background-color: #f9fafb;
+    -fx-border-color: transparent transparent #e5e7eb transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 12 16;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -fx-text-fill: #6b7280;
 }
 
 .table-view .column-header .label {
-    -fx-font-weight: bold;
-    -fx-text-fill: #495057;
-    -fx-font-size: 13px;
+    -fx-alignment: CENTER;
+    -fx-text-alignment: CENTER;
+    -fx-content-display: CENTER;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #6b7280;
+    -fx-padding: 0;
 }
 
 .table-view .table-cell {
-    -fx-border-color: #f1f3f4;
-    -fx-border-width: 0 0 1px 0;
-    -fx-padding: 10px 8px;
-    -fx-text-fill: #495057;
-    -fx-font-size: 12px;
+    -fx-padding: 0 12;
+    -fx-font-size: 14px;
+    -fx-font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -fx-text-fill: #374151;
+    -fx-border-color: transparent;
+    -fx-alignment: CENTER-LEFT;
+    -fx-font-weight: 500;
+    /* Ensure minimum height for better vertical alignment */
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
 }
 
 .table-view .table-row-cell {
-    -fx-background-color: white;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #f3f4f6 transparent;
+    -fx-border-width: 0 0 1 0;
 }
 
 .table-view .table-row-cell:odd {
@@ -169,8 +185,11 @@
 }
 
 .table-view .table-row-cell:hover {
-    -fx-background-color: #f0f8ff;
-    -fx-cursor: hand;
+    -fx-background-color: #f9fafb;
+}
+
+.table-view .table-cell:filled:selected {
+    -fx-text-fill: #1f2937;
 }
 
 /* ===== ACTION BUTTONS IN TABLE ===== */
@@ -229,40 +248,163 @@
 }
 
 /* ===== PAGINATION STYLING ===== */
-.pagination {
+.pagination-control {
     -fx-background-color: white;
-    -fx-border-color: #dee2e6;
+    -fx-border-color: #e5e7eb;
     -fx-border-width: 1px;
     -fx-border-radius: 8px;
     -fx-background-radius: 8px;
-    -fx-padding: 10px;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 3, 0, 0, 1);
+    -fx-padding: 15px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 4, 0, 0, 2);
 }
 
-.pagination .pagination-control {
-    -fx-background-color: #f8f9fa;
-    -fx-border-color: #dee2e6;
-    -fx-border-radius: 4px;
-    -fx-background-radius: 4px;
-}
-
-.pagination .number-button {
+.pagination-control .pagination {
     -fx-background-color: transparent;
-    -fx-text-fill: #495057;
-    -fx-font-weight: bold;
-    -fx-padding: 8px 12px;
-    -fx-background-radius: 4px;
-    -fx-border-radius: 4px;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+/* Page number buttons */
+.pagination-control .page-button {
+    -fx-background-color: white;
+    -fx-border-color: #d1d5db;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-max-width: 40px;
+    -fx-max-height: 40px;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-text-fill: #4b5563;
     -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 2, 0, 0, 1);
 }
 
-.pagination .number-button:hover {
-    -fx-background-color: #e9ecef;
+.pagination-control .page-button:hover {
+    -fx-background-color: #f3f4f6;
+    -fx-border-color: #9ca3af;
+    -fx-text-fill: #1f2937;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
 }
 
-.pagination .number-button:selected {
-    -fx-background-color: #007bff;
+.pagination-control .page-button:selected {
+    -fx-background-color: linear-gradient(to bottom, #4a90e2, #357abd);
+    -fx-border-color: #2563eb;
     -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.3), 4, 0, 0, 2);
+}
+
+.pagination-control .page-button:armed {
+    -fx-background-color: #e5e7eb;
+    -fx-scale-x: 0.95;
+    -fx-scale-y: 0.95;
+}
+
+/* Left and right arrow buttons */
+.pagination-control .left-arrow-button,
+.pagination-control .right-arrow-button {
+    -fx-background-color: #f9fafb;
+    -fx-border-color: #d1d5db;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-max-width: 40px;
+    -fx-max-height: 40px;
+    -fx-cursor: hand;
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.pagination-control .left-arrow-button:hover,
+.pagination-control .right-arrow-button:hover {
+    -fx-background-color: #f3f4f6;
+    -fx-border-color: #9ca3af;
+    -fx-text-fill: #374151;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.pagination-control .left-arrow-button:disabled,
+.pagination-control .right-arrow-button:disabled {
+    -fx-opacity: 0.4;
+    -fx-cursor: default;
+}
+
+.pagination-control .left-arrow-button:disabled:hover,
+.pagination-control .right-arrow-button:disabled:hover {
+    -fx-scale-x: 1.0;
+    -fx-scale-y: 1.0;
+}
+
+/* Pagination container spacing */
+.pagination-control .pagination .button-container {
+    -fx-spacing: 4px;
+    -fx-alignment: center;
+}
+
+/* Custom pagination info text */
+.pagination-info {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6b7280;
+    -fx-font-weight: 500;
+    -fx-padding: 8px 0;
+}
+
+/* Alternative compact pagination style */
+.pagination-compact {
+    -fx-background-color: transparent;
+    -fx-padding: 10px 0;
+}
+
+.pagination-compact .page-button {
+    -fx-min-width: 32px;
+    -fx-min-height: 32px;
+    -fx-max-width: 32px;
+    -fx-max-height: 32px;
+    -fx-font-size: 12px;
+}
+
+/* Pagination wrapper for better spacing */
+.pagination-wrapper {
+    -fx-alignment: center;
+    -fx-padding: 20px 0;
+    -fx-background-color: transparent;
+}
+
+/* Hover animations */
+.pagination-control .page-button,
+.pagination-control .left-arrow-button,
+.pagination-control .right-arrow-button {
+    -fx-transition: all 0.2s ease;
+}
+
+/* Active page indicator enhancement */
+.pagination-control .page-button:selected:hover {
+    -fx-background-color: linear-gradient(to bottom, #5ba3f5, #4a90e2);
+}
+
+/* Ellipsis styling for many pages */
+.pagination-control .ellipsis-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: #9ca3af;
+    -fx-font-size: 16px;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-cursor: default;
+}
+
+.pagination-control .ellipsis-button:hover {
+    -fx-background-color: transparent;
+    -fx-scale-x: 1.0;
+    -fx-scale-y: 1.0;
 }
 
 /* ===== FORM DIALOG STYLING ===== */
@@ -455,6 +597,27 @@
 .button:pressed {
     -fx-transition: all 0.1s ease;
 }
+
+.action-btn-edit:disabled,
+.action-btn-edit-disabled {
+    -fx-background-color: #6c757d !important;
+    -fx-text-fill: #adb5bd !important;
+    -fx-opacity: 0.6;
+    -fx-cursor: default;
+}
+
+.action-btn-edit-disabled:hover {
+    -fx-scale-x: 1.0 !important;
+    -fx-scale-y: 1.0 !important;
+    -fx-background-color: #6c757d !important;
+}
+
+/* Actions container styling */
+.actions-container {
+    -fx-alignment: center;
+    -fx-spacing: 5px;
+}
+
 
 /* ===== RESPONSIVE ADJUSTMENTS ===== */
 @media (max-width: 800px) {

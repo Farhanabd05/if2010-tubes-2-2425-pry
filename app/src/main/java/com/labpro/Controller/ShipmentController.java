@@ -171,7 +171,7 @@ public class ShipmentController extends Application {
         // Inisialisasi Pagination
         pagination = new Pagination(1, 0);
         pagination.setPageFactory(this::createPage);
-
+        pagination.getStyleClass().add("pagination-control");
         // ===== 4. Susun Layout Utama: MenuBar + Settings sejajar di atas =====
         mainView = new VBox();
         mainView.getStyleClass().add("main-container"); // Add CSS class
@@ -1114,14 +1114,29 @@ private Node createPage(int pageIndex) {
         colReceiverPhone.setCellValueFactory(new PropertyValueFactory<>("receiverPhone"));
 
         // Kolom Delete
-        TableColumn<Shipment, Void> colDelete = new TableColumn<>("Aksi");
-        colDelete.setCellFactory(new Callback<TableColumn<Shipment, Void>, TableCell<Shipment, Void>>() {
+        // Kolom Actions (menggabungkan Edit dan Delete)
+        TableColumn<Shipment, Void> colActions = new TableColumn<>("Actions");
+        colActions.setCellFactory(new Callback<TableColumn<Shipment, Void>, TableCell<Shipment, Void>>() {
             @Override
             public TableCell<Shipment, Void> call(final TableColumn<Shipment, Void> param) {
                 return new TableCell<Shipment, Void>() {
-                    private final Button btnDel = IconUtil.createIconButton(IconUtil.SIMPLE_DELETE, "action-btn", "action-btn-delete");
+                    private final Button btnEdit = IconUtil.createIconButton(IconUtil.SIMPLE_EDIT, "action-btn", "action-btn-edit");
+                    private final Button btnDelete = IconUtil.createIconButton(IconUtil.SIMPLE_DELETE, "action-btn", "action-btn-delete");
+                    private final HBox actionContainer = new HBox(5); // Spacing 5px between buttons
+
                     {
-                        btnDel.setOnAction(evt -> {
+                        // Setup action container
+                        actionContainer.setAlignment(Pos.CENTER);
+                        actionContainer.getChildren().addAll(btnEdit, btnDelete);
+                        
+                        // Edit button action
+                        btnEdit.setOnAction(evt -> {
+                            Shipment s = getTableView().getItems().get(getIndex());
+                            openEditForm(s);
+                        });
+                        
+                        // Delete button action
+                        btnDelete.setOnAction(evt -> {
                             Shipment s = getTableView().getItems().get(getIndex());
                             Alert conf = new Alert(Alert.AlertType.CONFIRMATION);
                             conf.setTitle("Konfirmasi Hapus");
@@ -1134,37 +1149,6 @@ private Node createPage(int pageIndex) {
                                 }
                             });
                         });
-                        btnDel.setStyle("-fx-background-color: #e74c3c; -fx-text-fill: white;");
-                    }
-
-                    @Override
-                    protected void updateItem(Void item, boolean empty) {
-                        super.updateItem(item, empty);
-                        if (empty) {
-                            setGraphic(null);
-                        } else {
-                            setGraphic(btnDel);
-                        }
-                    }
-                };
-            }
-        });
-        colDelete.setPrefWidth(20);
-
-        // Kolom Edit
-        TableColumn<Shipment, Void> colEdit = new TableColumn<>("Edit");
-        colEdit.setCellFactory(new Callback<TableColumn<Shipment, Void>, TableCell<Shipment, Void>>() {
-            @Override
-            public TableCell<Shipment, Void> call(final TableColumn<Shipment, Void> param) {
-                return new TableCell<Shipment, Void>() {
-                    private final Button btnEdit = IconUtil.createIconButton(IconUtil.SIMPLE_EDIT, "action-btn", "action-btn-edit");
-
-                    {
-                        btnEdit.setOnAction(evt -> {
-                            Shipment s = getTableView().getItems().get(getIndex());
-                            openEditForm(s);
-                        });
-                        btnEdit.setStyle("-fx-background-color: #f1c40f; -fx-text-fill: black;");
                     }
 
                     @Override
@@ -1174,20 +1158,38 @@ private Node createPage(int pageIndex) {
                             setGraphic(null);
                         } else {
                             Shipment s = getTableView().getItems().get(getIndex());
+                            
+                            // Update edit button state based on shipment status
                             if (s.getShipmentStatus() != ShipmentStatus.MENUNGGU_KONFIRMASI) {
                                 btnEdit.setDisable(true);
-                                btnEdit.setStyle("-fx-background-color: #bdc3c7; -fx-text-fill: #7f8c8d;");
+                                btnEdit.getStyleClass().removeAll("action-btn-edit");
+                                btnEdit.getStyleClass().add("action-btn-edit-disabled");
                             } else {
                                 btnEdit.setDisable(false);
-                                btnEdit.setStyle("-fx-background-color: #f1c40f; -fx-text-fill: black;");
+                                btnEdit.getStyleClass().removeAll("action-btn-edit-disabled");
+                                btnEdit.getStyleClass().add("action-btn-edit");
                             }
-                            setGraphic(btnEdit);
+
+                            if (s.getShipmentStatus() == ShipmentStatus.TIBA_DI_TUJUAN) {
+                                btnDelete.setDisable(true);
+                                btnDelete.getStyleClass().removeAll("action-btn-delete");
+                                btnDelete.getStyleClass().add("action-btn-edit:disabled");
+                            } else {
+                                btnDelete.setDisable(false);
+                                btnDelete.getStyleClass().removeAll("action-btn-edit:disabled");
+                                btnDelete.getStyleClass().add("action-btn-delete");
+                            }
+                            
+                            setGraphic(actionContainer);
                         }
                     }
                 };
             }
         });
-        colEdit.setPrefWidth(20);
+        colActions.setPrefWidth(80);
+        colActions.setMinWidth(80);
+        colActions.setMaxWidth(80);
+
 
         // Add double-click row functionality for shipment detail
         table.setRowFactory(tv -> {
@@ -1208,8 +1210,7 @@ private Node createPage(int pageIndex) {
             colAssignCourier,
             colDateCreation, colDateUpdate,
             colSenderName, colSenderPhone, colReceiverName, colReceiverPhone,
-            colDelete,
-            colEdit
+            colActions
         );
 
         // Set default sorting berdasarkan kolom ID
@@ -1287,6 +1288,7 @@ private Node createPage(int pageIndex) {
             // shipment.setStatus(ShipmentStatus.DIPROSES);
 
             // 6. Refresh tampilan tabel agar perubahan courier muncul
+            DataSaver.saveData(Admin.getInstance().getCurrentPath(), Admin.getInstance().getCurrentExt());
             refreshTable();
         }
         // Jika pengguna membatalkan dialog, tidak terjadi apa-apa
