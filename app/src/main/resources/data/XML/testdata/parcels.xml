@@ -439,3 +439,12 @@
     <itemType>bimoli</itemType>
     <status>REGISTERED</status>
 </Parcel>
+<Parcel>
+    <id>50</id>
+    <length>20.0</length>
+    <width>20.0</width>
+    <height>20.0</height>
+    <weight>200.0</weight>
+    <itemType>Makanan</itemType>
+    <status>UNREGISTERED</status>
+</Parcel>

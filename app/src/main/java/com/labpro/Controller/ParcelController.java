@@ -14,8 +14,7 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.geometry.Insets;
 
 import com.labpro.Admin.Admin;
@@ -443,50 +442,110 @@ public class ParcelController implements Initializable {
     private void showAddParcelDialog() {
         Dialog<Parcel> dialog = new Dialog<>();
         dialog.setTitle("Add New Parcel");
-        dialog.setHeaderText("Enter parcel details");
-        
-        javafx.scene.layout.GridPane grid = new javafx.scene.layout.GridPane();
-        grid.setHgap(10);
-        grid.setVgap(10);
-        grid.setPadding(new Insets(20, 150, 10, 10));
-        
+
+        // Create a styled container
+        VBox container = new VBox(12);
+        container.setPadding(new Insets(20));
+        container.getStyleClass().add("form-container");
+
+        Label titleLabel = new Label("New Parcel Details");
+        titleLabel.getStyleClass().add("settings-title");
+        container.getChildren().add(titleLabel);
+
+        // Create grid for form fields
+        GridPane grid = new GridPane();
+        grid.setHgap(15);
+        grid.setVgap(12);
+        grid.setPadding(new Insets(10, 0, 10, 0));
+
+        // Create styled form fields
+        Label itemTypeLabel = new Label("Item Type:");
+        itemTypeLabel.getStyleClass().add("form-label");
         TextField itemTypeField = new TextField();
+        itemTypeField.getStyleClass().add("form-input");
         itemTypeField.setPromptText("Item Type");
+
+        Label lengthLabel = new Label("Length (mm):");
+        lengthLabel.getStyleClass().add("form-label");
         TextField lengthField = new TextField();
-        lengthField.setPromptText("Length (mm)");
+        lengthField.getStyleClass().add("form-input");
+        lengthField.setPromptText("Length in mm");
+
+        Label widthLabel = new Label("Width (mm):");
+        widthLabel.getStyleClass().add("form-label");
         TextField widthField = new TextField();
-        widthField.setPromptText("Width (mm)");
+        widthField.getStyleClass().add("form-input");
+        widthField.setPromptText("Width in mm");
+
+        Label heightLabel = new Label("Height (mm):");
+        heightLabel.getStyleClass().add("form-label");
         TextField heightField = new TextField();
-        heightField.setPromptText("Height (mm)");
+        heightField.getStyleClass().add("form-input");
+        heightField.setPromptText("Height in mm");
+
+        Label weightLabel = new Label("Weight (g):");
+        weightLabel.getStyleClass().add("form-label");
         TextField weightField = new TextField();
-        weightField.setPromptText("Weight (g)");
-        
-        grid.add(new Label("Item Type:"), 0, 0);
+        weightField.getStyleClass().add("form-input");
+        weightField.setPromptText("Weight in g");
+
+        // Add fields to grid
+        grid.add(itemTypeLabel, 0, 0);
         grid.add(itemTypeField, 1, 0);
-        grid.add(new Label("Length (mm):"), 0, 1);
+        grid.add(lengthLabel, 0, 1);
         grid.add(lengthField, 1, 1);
-        grid.add(new Label("Width (mm):"), 0, 2);
+        grid.add(widthLabel, 0, 2);
         grid.add(widthField, 1, 2);
-        grid.add(new Label("Height (mm):"), 0, 3);
+        grid.add(heightLabel, 0, 3);
         grid.add(heightField, 1, 3);
-        grid.add(new Label("Weight (g):"), 0, 4);
+        grid.add(weightLabel, 0, 4);
         grid.add(weightField, 1, 4);
-        
-        dialog.getDialogPane().setContent(grid);
-        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
-        
+
+        // Set column constraints
+        ColumnConstraints col1 = new ColumnConstraints();
+        col1.setMinWidth(100);
+        col1.setPrefWidth(120);
+
+        ColumnConstraints col2 = new ColumnConstraints();
+        col2.setMinWidth(200);
+        col2.setPrefWidth(220);
+        col2.setHgrow(Priority.ALWAYS);
+
+        grid.getColumnConstraints().addAll(col1, col2);
+
+        // Add grid to container
+        container.getChildren().add(grid);
+
+        // Add custom buttons
+        ButtonType saveButtonType = new ButtonType("Save", ButtonBar.ButtonData.OK_DONE);
+        ButtonType cancelButtonType = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
+        dialog.getDialogPane().getButtonTypes().addAll(saveButtonType, cancelButtonType);
+
+        // Style the buttons
+        Button saveButton = (Button) dialog.getDialogPane().lookupButton(saveButtonType);
+        saveButton.getStyleClass().add("save-button");
+
+        Button cancelButton = (Button) dialog.getDialogPane().lookupButton(cancelButtonType);
+        cancelButton.getStyleClass().add("cancel-button");
+
+        dialog.getDialogPane().setContent(container);
+
+        // Add stylesheets
+        dialog.getDialogPane().getStylesheets().add(getClass().getResource("/css/login.css").toExternalForm());
+        dialog.getDialogPane().getStylesheets().add(getClass().getResource("/css/courier-form.css").toExternalForm());
+
         dialog.setResultConverter(dialogButton -> {
-            if (dialogButton == ButtonType.OK) {
+            if (dialogButton == saveButtonType) {
                 try {
                     int nextId = getNextAvailableId();
                     return new Parcel(
-                        nextId,
-                        Double.parseDouble(lengthField.getText()),
-                        Double.parseDouble(widthField.getText()),
-                        Double.parseDouble(heightField.getText()),
-                        Double.parseDouble(weightField.getText()),
-                        itemTypeField.getText(),
-                        ParcelStatus.UNREGISTERED  // Always create as UNREGISTERED
+                            nextId,
+                            Double.parseDouble(lengthField.getText()),
+                            Double.parseDouble(widthField.getText()),
+                            Double.parseDouble(heightField.getText()),
+                            Double.parseDouble(weightField.getText()),
+                            itemTypeField.getText(),
+                            ParcelStatus.UNREGISTERED  // Always create as UNREGISTERED
                     );
                 } catch (Exception e) {
                     showAlert("Error", "Please enter valid values for all fields.");
@@ -495,21 +554,21 @@ public class ParcelController implements Initializable {
             }
             return null;
         });
-        
+
         Optional<Parcel> result = dialog.showAndWait();
         result.ifPresent(parcel -> {
             admin.addParcel(parcel);
             allParcelList.add(new ParcelData(parcel));
-            saveDataToPath(); // Save changes to XML or JSON based on current format
-            refreshTableData(); // Refresh to show new parcel
+            saveDataToPath();
+            refreshTableData();
             updateCountLabel();
             updateStatusLabel("Parcel added successfully");
         });
     }
-    
+
     private void editParcel(ParcelData parcelData) {
         if (parcelData == null) return;
-        
+
         // Don't allow editing REGISTERED parcels
         if (parcelData.getStatus().equals("REGISTERED")) {
             showAlert("Cannot Edit", "Registered parcels cannot be edited.");
@@ -518,46 +577,109 @@ public class ParcelController implements Initializable {
 
         Dialog<Boolean> dialog = new Dialog<>();
         dialog.setTitle("Edit Parcel");
-        dialog.setHeaderText("Edit Parcel ID: " + parcelData.getId());
-        
-        // Create form with current values pre-filled
-        javafx.scene.layout.GridPane grid = new javafx.scene.layout.GridPane();
-        grid.setHgap(10);
-        grid.setVgap(10);
-        grid.setPadding(new Insets(20, 150, 10, 10));
-        
+
+        // Create a styled container
+        VBox container = new VBox(12);
+        container.setPadding(new Insets(20));
+        container.getStyleClass().add("form-container");
+
+        Label titleLabel = new Label("Edit Parcel ID: " + parcelData.getId());
+        titleLabel.getStyleClass().add("settings-title");
+        container.getChildren().add(titleLabel);
+
+        // Create grid for form fields
+        GridPane grid = new GridPane();
+        grid.setHgap(15);
+        grid.setVgap(12);
+        grid.setPadding(new Insets(10, 0, 10, 0));
+
+        // Create styled form fields with current values pre-filled
+        Label itemTypeLabel = new Label("Item Type:");
+        itemTypeLabel.getStyleClass().add("form-label");
         TextField itemTypeField = new TextField(parcelData.getItemType());
+        itemTypeField.getStyleClass().add("form-input");
+
+        Label lengthLabel = new Label("Length (mm):");
+        lengthLabel.getStyleClass().add("form-label");
         TextField lengthField = new TextField(String.valueOf(parcelData.getLength()));
+        lengthField.getStyleClass().add("form-input");
+
+        Label widthLabel = new Label("Width (mm):");
+        widthLabel.getStyleClass().add("form-label");
         TextField widthField = new TextField(String.valueOf(parcelData.getWidth()));
+        widthField.getStyleClass().add("form-input");
+
+        Label heightLabel = new Label("Height (mm):");
+        heightLabel.getStyleClass().add("form-label");
         TextField heightField = new TextField(String.valueOf(parcelData.getHeight()));
+        heightField.getStyleClass().add("form-input");
+
+        Label weightLabel = new Label("Weight (g):");
+        weightLabel.getStyleClass().add("form-label");
         TextField weightField = new TextField(String.valueOf(parcelData.getWeight()));
+        weightField.getStyleClass().add("form-input");
+
+        Label statusLabel = new Label("Status:");
+        statusLabel.getStyleClass().add("form-label");
         ComboBox<ParcelStatus> statusCombo = new ComboBox<>();
-        
+        statusCombo.getStyleClass().add("form-input");
+
         // Only allow REGISTERED and UNREGISTERED status options
         statusCombo.getItems().addAll(
-            ParcelStatus.REGISTERED,
-            ParcelStatus.UNREGISTERED
+                ParcelStatus.REGISTERED,
+                ParcelStatus.UNREGISTERED
         );
         statusCombo.setValue(ParcelStatus.valueOf(parcelData.getStatus()));
-        
-        grid.add(new Label("Item Type:"), 0, 0);
+
+        // Add fields to grid
+        grid.add(itemTypeLabel, 0, 0);
         grid.add(itemTypeField, 1, 0);
-        grid.add(new Label("Length (mm):"), 0, 1);
+        grid.add(lengthLabel, 0, 1);
         grid.add(lengthField, 1, 1);
-        grid.add(new Label("Width (mm):"), 0, 2);
+        grid.add(widthLabel, 0, 2);
         grid.add(widthField, 1, 2);
-        grid.add(new Label("Height (mm):"), 0, 3);
+        grid.add(heightLabel, 0, 3);
         grid.add(heightField, 1, 3);
-        grid.add(new Label("Weight (g):"), 0, 4);
+        grid.add(weightLabel, 0, 4);
         grid.add(weightField, 1, 4);
-        grid.add(new Label("Status:"), 0, 5);
+        grid.add(statusLabel, 0, 5);
         grid.add(statusCombo, 1, 5);
-        
-        dialog.getDialogPane().setContent(grid);
-        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
-        
+
+        // Set column constraints
+        ColumnConstraints col1 = new ColumnConstraints();
+        col1.setMinWidth(100);
+        col1.setPrefWidth(120);
+
+        ColumnConstraints col2 = new ColumnConstraints();
+        col2.setMinWidth(200);
+        col2.setPrefWidth(220);
+        col2.setHgrow(Priority.ALWAYS);
+
+        grid.getColumnConstraints().addAll(col1, col2);
+
+        // Add grid to container
+        container.getChildren().add(grid);
+
+        // Add custom buttons
+        ButtonType saveButtonType = new ButtonType("Save", ButtonBar.ButtonData.OK_DONE);
+        ButtonType cancelButtonType = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
+        dialog.getDialogPane().getButtonTypes().addAll(saveButtonType, cancelButtonType);
+
+        // Style the buttons
+        Button saveButton = (Button) dialog.getDialogPane().lookupButton(saveButtonType);
+        saveButton.getStyleClass().add("save-button");
+
+        Button cancelButton = (Button) dialog.getDialogPane().lookupButton(cancelButtonType);
+        cancelButton.getStyleClass().add("cancel-button");
+
+        dialog.getDialogPane().setContent(container);
+
+        // Add stylesheets
+        dialog.getDialogPane().getStylesheets().add(getClass().getResource("/css/login.css").toExternalForm());
+        dialog.getDialogPane().getStylesheets().add(getClass().getResource("/css/courier-form.css").toExternalForm());
+
         dialog.setResultConverter(dialogButton -> {
-            if (dialogButton == ButtonType.OK) {
+            if (dialogButton == saveButtonType) {
                 try {
                     // Get the actual parcel from admin repository
                     Parcel parcel = admin.getAllParcels().get(parcelData.getId());
@@ -572,7 +694,7 @@ public class ParcelController implements Initializable {
 
                         // Call updateParcel to ensure repository is updated
                         admin.updateParcel(parcel);
-                        
+
                         // Update ParcelData object for immediate table refresh
                         parcelData.setItemType(itemTypeField.getText());
                         parcelData.setLength(Double.parseDouble(lengthField.getText()));
@@ -580,7 +702,7 @@ public class ParcelController implements Initializable {
                         parcelData.setHeight(Double.parseDouble(heightField.getText()));
                         parcelData.setWeight(Double.parseDouble(weightField.getText()));
                         parcelData.setStatus(statusCombo.getValue().toString());
-                        
+
                         return true;
                     }
                 } catch (NumberFormatException e) {
@@ -591,11 +713,11 @@ public class ParcelController implements Initializable {
             }
             return false;
         });
-        
+
         Optional<Boolean> result = dialog.showAndWait();
         if (result.isPresent() && result.get()) {
             // Refresh the table to show updated values
-            saveDataToPath(); // Save changes to XML or JSON based on current format
+            saveDataToPath();
             refreshTableData();
             updateStatusLabel("Parcel updated successfully");
         }
