@@ -41,7 +41,8 @@ public class LoginController extends Application {
             directoryChooser.setTitle("Pilih Folder XML/JSON");
 
             String currentDir = System.getProperty("user.dir");
-            String testPath = currentDir.substring(0, currentDir.lastIndexOf(File.separator)) + File.separator + "app" + File.separator + "src" + File.separator + "main" + File.separator + "resources" + File.separator + "data";
+            String extension = formatDropdown.getValue();
+            String testPath = currentDir.substring(0, currentDir.lastIndexOf(File.separator)) + File.separator + "app" + File.separator + "src" + File.separator + "main" + File.separator + "resources" + File.separator + "data" + File.separator + extension;
             File initialDirectory = new File(testPath);
             System.out.println("Initial Directory: " + initialDirectory.getAbsolutePath());
             if (initialDirectory.exists()) {
