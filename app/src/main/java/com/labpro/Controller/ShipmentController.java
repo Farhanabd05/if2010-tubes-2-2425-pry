@@ -75,7 +75,7 @@ public class ShipmentController extends Application {
             createView();
         }
 
-        Scene scene = new Scene(mainView, 1000, 600);
+        Scene scene = new Scene(mainView, 1000, 900);
         // Load CSS for the scene
         try {
             String cssPath = getClass().getResource("/css/shipment-style.css").toExternalForm();
@@ -279,20 +279,63 @@ public class ShipmentController extends Application {
         Label lblAvailable = new Label("Available Parcels:");
         ListView<Parcel> lvAvailable = new ListView<>();
         lvAvailable.setPrefSize(200, 150);
+        
+        // Custom cell factory untuk menampilkan parcel dengan format yang lebih bersih
+        lvAvailable.setCellFactory(param -> new ListCell<Parcel>() {
+            @Override
+            protected void updateItem(Parcel parcel, boolean empty) {
+                super.updateItem(parcel, empty);
+                if (empty || parcel == null) {
+                    setText(null);
+                } else {
+                    // Format yang lebih bersih: ID - ItemType (Dimensions) - Weight
+                    String text = String.format("ID: %d - %s\n%.0f×%.0f×%.0fmm - %.0fg",
+                        parcel.getId(),
+                        parcel.getItemType(),
+                        parcel.getLength(),
+                        parcel.getWidth(), 
+                        parcel.getHeight(),
+                        parcel.getWeight()
+                    );
+                    setText(text);
+                }
+            }
+        });
+
         // Muat semua parcel dari repo ke ListView available
         lvAvailable.getItems().setAll(
-        Admin.getInstance().getAllParcels()
-            .getAll()
-            .values()
-            .stream()
-            .filter(p -> p.getParcelStatus() == ParcelStatus.UNREGISTERED)
-            .collect(Collectors.toList())
+            Admin.getInstance().getAllParcels()
+                .getAll()
+                .values()
+                .stream()
+                .filter(p -> p.getParcelStatus() == ParcelStatus.UNREGISTERED)
+                .collect(Collectors.toList())
         );
-
 
         Label lblSelected = new Label("Selected Parcels:");
         ListView<Parcel> lvSelected = new ListView<>();
         lvSelected.setPrefSize(200, 150);
+        
+        // Apply same cell factory to selected parcels ListView
+        lvSelected.setCellFactory(param -> new ListCell<Parcel>() {
+            @Override
+            protected void updateItem(Parcel parcel, boolean empty) {
+                super.updateItem(parcel, empty);
+                if (empty || parcel == null) {
+                    setText(null);
+                } else {
+                    String text = String.format("ID: %d - %s\n%.0f×%.0f×%.0fmm - %.0fg",
+                        parcel.getId(),
+                        parcel.getItemType(),
+                        parcel.getLength(),
+                        parcel.getWidth(), 
+                        parcel.getHeight(),
+                        parcel.getWeight()
+                    );
+                    setText(text);
+                }
+            }
+        });
 
         // Tombol untuk memindah dari available → selected
         Button btnAdd = new Button("»");
@@ -324,9 +367,8 @@ public class ShipmentController extends Application {
             vboxButtons,
             new VBox(lblSelected, lvSelected)
         );
-        grid.add(parcelContainer, 0, 8, 2, 1); // letakkan di row 8, spanning 2 kolom
+        grid.add(parcelContainer, 0, 8, 2, 1);
 
-        // Simpan referensi lvSelected ke variabel final agar bisa diakses di btnSave
         final ListView<Parcel> finalLvSelected = lvSelected;
         // =====<— INSERT SELESAI DI SINI —>=====
 
@@ -460,7 +502,7 @@ public class ShipmentController extends Application {
 
         });
 
-        Scene formScene = new Scene(grid, 400, 350);
+        Scene formScene = new Scene(grid, 700, 700);
         // Load CSS for form scene
         try {
             String cssPath = getClass().getResource("/css/shipment-style.css").toExternalForm();
@@ -767,11 +809,34 @@ public class ShipmentController extends Application {
         }
         // ListView untuk menampilkan daftar Parcel yang terkait dengan Shipment ini
         // =====<— INSERT DI SINI: Two‐ListView untuk edit parcel —>=====
-        Label lblAvail = new Label("Available Parcels:");
-        ListView<Parcel> lvAvail = new ListView<>();
-        lvAvail.setPrefSize(200, 150);
+        Label lblAvailable = new Label("Available Parcels:");
+        ListView<Parcel> lvAvailable = new ListView<>();
+        lvAvailable.setPrefSize(200, 150);
+        
+        // Custom cell factory untuk menampilkan parcel dengan format yang lebih bersih
+        lvAvailable.setCellFactory(param -> new ListCell<Parcel>() {
+            @Override
+            protected void updateItem(Parcel parcel, boolean empty) {
+                super.updateItem(parcel, empty);
+                if (empty || parcel == null) {
+                    setText(null);
+                } else {
+                    // Format yang lebih bersih: ID - ItemType (Dimensions) - Weight
+                    String text = String.format("ID: %d - %s\n%.0f×%.0f×%.0fmm - %.0fg",
+                        parcel.getId(),
+                        parcel.getItemType(),
+                        parcel.getLength(),
+                        parcel.getWidth(), 
+                        parcel.getHeight(),
+                        parcel.getWeight()
+                    );
+                    setText(text);
+                }
+            }
+        });
+
         // ambil semua parcel repo, lalu hapus yang sudah ada di shipment
-        lvAvail.getItems().setAll(
+        lvAvailable.getItems().setAll(
         Admin.getInstance().getAllParcels()
             .getAll()
             .values()
@@ -780,28 +845,50 @@ public class ShipmentController extends Application {
             .collect(Collectors.toList())
         );
 
-        // lvAvail.getItems().removeAll(s.getParcels());
+        // lvAvailable.getItems().removeAll(s.getParcels());
 
-        Label lblSel = new Label("Selected Parcels:");
-        ListView<Parcel> lvSel = new ListView<>();
-        lvSel.setPrefSize(200, 150);
-        lvSel.getItems().setAll(s.getParcels()); // parcel yang sudah terkait
+        Label lblSelected = new Label("Selected Parcels:");
+        ListView<Parcel> lvSelected = new ListView<>();
+        lvSelected.setPrefSize(200, 150);
+        
+        // Apply same cell factory to selected parcels ListView
+        lvSelected.setCellFactory(param -> new ListCell<Parcel>() {
+            @Override
+            protected void updateItem(Parcel parcel, boolean empty) {
+                super.updateItem(parcel, empty);
+                if (empty || parcel == null) {
+                    setText(null);
+                } else {
+                    String text = String.format("ID: %d - %s\n%.0f×%.0f×%.0fmm - %.0fg",
+                        parcel.getId(),
+                        parcel.getItemType(),
+                        parcel.getLength(),
+                        parcel.getWidth(), 
+                        parcel.getHeight(),
+                        parcel.getWeight()
+                    );
+                    setText(text);
+                }
+            }
+        });
+
+        lvSelected.getItems().setAll(s.getParcels()); // parcel yang sudah terkait
 
         Button btnAddP = new Button("»");
         btnAddP.setOnAction(evt -> {
-            Parcel p = lvAvail.getSelectionModel().getSelectedItem();
-            if (p != null && !lvSel.getItems().contains(p)) {
-                lvSel.getItems().add(p);
-                lvAvail.getItems().remove(p);
+            Parcel p = lvAvailable.getSelectionModel().getSelectedItem();
+            if (p != null && !lvSelected.getItems().contains(p)) {
+                lvSelected.getItems().add(p);
+                lvAvailable.getItems().remove(p);
             }
         });
 
         Button btnRemoveP = new Button("«");
         btnRemoveP.setOnAction(evt -> {
-            Parcel p = lvSel.getSelectionModel().getSelectedItem();
+            Parcel p = lvSelected.getSelectionModel().getSelectedItem();
             if (p != null) {
-                lvSel.getItems().remove(p);
-                lvAvail.getItems().add(p);
+                lvSelected.getItems().remove(p);
+                lvAvailable.getItems().add(p);
             }
         });
 
@@ -809,13 +896,13 @@ public class ShipmentController extends Application {
         vboxBtns.setAlignment(Pos.CENTER);
 
         HBox parcelBox = new HBox(10,
-            new VBox(lblAvail, lvAvail),
+            new VBox(lblAvailable, lvAvailable),
             vboxBtns,
-            new VBox(lblSel, lvSel)
+            new VBox(lblSelected, lvSelected)
         );
         grid.add(parcelBox, 0, 8, 2, 1); // Ubah dari row 9 ke row 8
 
-        final ListView<Parcel> finalLvSelEdit = lvSel;
+        final ListView<Parcel> finalLvSelEdit = lvSelected;
 
 
         // Isi field‐field dari entitas s
@@ -924,7 +1011,7 @@ public class ShipmentController extends Application {
             refreshTable();
         });
 
-        Scene formScene = new Scene(grid, 400, 350);
+        Scene formScene = new Scene(grid, 700, 700);
         // Load CSS for form scene
         try {
             String cssPath = getClass().getResource("/css/shipment-style.css").toExternalForm();

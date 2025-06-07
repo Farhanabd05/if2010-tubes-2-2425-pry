@@ -412,3 +412,30 @@
     <itemType>1111111112</itemType>
     <status>DELETED</status>
 </Parcel>
+<Parcel>
+    <id>47</id>
+    <length>111111.0</length>
+    <width>111111.0</width>
+    <height>111111.0</height>
+    <weight>111111.0</weight>
+    <itemType>111111</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>48</id>
+    <length>2.222222222E9</length>
+    <width>2.222222222E9</width>
+    <height>2.222222222E9</height>
+    <weight>2.222222222E9</weight>
+    <itemType>2222222222</itemType>
+    <status>REGISTERED</status>
+</Parcel>
+<Parcel>
+    <id>49</id>
+    <length>22.0</length>
+    <width>22.0</width>
+    <height>22.0</height>
+    <weight>22.0</weight>
+    <itemType>bimoli</itemType>
+    <status>REGISTERED</status>
+</Parcel>
