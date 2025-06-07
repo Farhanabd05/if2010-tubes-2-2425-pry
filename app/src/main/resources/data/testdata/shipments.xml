@@ -9,7 +9,7 @@
     <receiverName>Budi</receiverName>
     <receiverPhone>08999887766</receiverPhone>
     <dateCreation>2025-06-04T17:26:02.680427448</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.888261122</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.280910219</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -57,7 +57,7 @@
     <receiverName>Budi</receiverName>
     <receiverPhone>08999887766</receiverPhone>
     <dateCreation>2025-06-04T17:26:02.680713633</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.893625315</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.286275370</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -84,7 +84,7 @@
     <receiverName>Budi</receiverName>
     <receiverPhone>08999887766</receiverPhone>
     <dateCreation>2025-06-04T17:26:02.680713633</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.894924150</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.288052089</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -111,7 +111,7 @@
     <receiverName>Andi</receiverName>
     <receiverPhone>08777666555</receiverPhone>
     <dateCreation>2025-06-05T08:15:30.123456789</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.896586865</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.289100093</dateUpdate>
     <courierId>1</courierId>
     <parcels>
         <Parcel>
@@ -150,7 +150,7 @@
     <receiverName>Maya</receiverName>
     <receiverPhone>08666555444</receiverPhone>
     <dateCreation>2025-06-05T10:20:15.456789012</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.898135823</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.290585399</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -191,7 +191,7 @@
     <receiverName>1111111111</receiverName>
     <receiverPhone>1111111111</receiverPhone>
     <dateCreation>2025-06-05T13:45:00.789012345</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.900365379</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.292137647</dateUpdate>
     <courierId>1</courierId>
     <parcels>
         <Parcel>
@@ -224,7 +224,7 @@
     <receiverName>Lila</receiverName>
     <receiverPhone>08444333222</receiverPhone>
     <dateCreation>2025-06-04T09:30:45.234567890</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.910731910</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.293078738</dateUpdate>
     <courierId>2</courierId>
     <parcels>
         <Parcel>
@@ -272,7 +272,7 @@
     <receiverName>Reza</receiverName>
     <receiverPhone>08333222111</receiverPhone>
     <dateCreation>2025-06-05T15:10:30.678901234</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.912501137</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.296039972</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -301,7 +301,7 @@
     <receiverName>Doni</receiverName>
     <receiverPhone>08222111000</receiverPhone>
     <dateCreation>2025-06-04T16:45:20.890123456</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.913353599</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.296905961</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -349,7 +349,7 @@
     <receiverName>Sinta</receiverName>
     <receiverPhone>08111000999</receiverPhone>
     <dateCreation>2025-06-05T12:20:40.012345678</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.915022816</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.304998626</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -382,7 +382,7 @@
     <receiverName>Nita</receiverName>
     <receiverPhone>08000999888</receiverPhone>
     <dateCreation>2025-06-03T14:30:25.234567890</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.916453471</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.308157352</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -432,7 +432,7 @@
     <receiverName>Vera</receiverName>
     <receiverPhone>07999888777</receiverPhone>
     <dateCreation>2025-06-05T16:50:35.456789012</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.917651400</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.309963339</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -459,7 +459,7 @@
     <receiverName>Agung</receiverName>
     <receiverPhone>07888777666</receiverPhone>
     <dateCreation>2025-06-04T11:25:50.678901234</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.918539049</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.311097565</dateUpdate>
     <courierId>1</courierId>
     <parcels>
         <Parcel>
@@ -504,7 +504,7 @@
     <receiverName>11111111111</receiverName>
     <receiverPhone>11111111111</receiverPhone>
     <dateCreation>2025-06-05T20:15:45.890123456</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.919765994</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.313274804</dateUpdate>
     <courierId>1</courierId>
     <parcels>
         <Parcel>
@@ -539,7 +539,7 @@
     <receiverName>Dewi</receiverName>
     <receiverPhone>07666555444</receiverPhone>
     <dateCreation>2025-06-03T08:30:20.012345678</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.920776149</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.314459123</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -587,7 +587,7 @@
     <receiverName>Indah</receiverName>
     <receiverPhone>07555444333</receiverPhone>
     <dateCreation>2025-06-05T14:40:25.234567890</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.922342430</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.316111319</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -634,7 +634,7 @@
     <receiverName>Karin</receiverName>
     <receiverPhone>07444333222</receiverPhone>
     <dateCreation>2025-06-05T17:30:55.456789012</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.923365301</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.317595408</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -661,7 +661,7 @@
     <receiverName>Joko</receiverName>
     <receiverPhone>07333222111</receiverPhone>
     <dateCreation>2025-06-04T13:15:40.678901234</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.924322187</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.319401816</dateUpdate>
     <courierId>2</courierId>
     <parcels>
         <Parcel>
@@ -703,7 +703,7 @@
     <receiverName>Lani</receiverName>
     <receiverPhone>07222111000</receiverPhone>
     <dateCreation>2025-06-02T16:45:30.890123456</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.925319613</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.321902080</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -756,7 +756,7 @@
     <receiverName>Nina</receiverName>
     <receiverPhone>07111000999</receiverPhone>
     <dateCreation>2025-06-05T18:25:15.012345678</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.926230898</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.325019059</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -789,7 +789,7 @@
     <receiverName>Pia</receiverName>
     <receiverPhone>07000999888</receiverPhone>
     <dateCreation>2025-06-05T19:35:50.234567890</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.926971073</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.326269461</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -821,7 +821,7 @@
     <receiverName>Rian</receiverName>
     <receiverPhone>06999888777</receiverPhone>
     <dateCreation>2025-06-04T12:50:35.456789012</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.927713242</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.327237044</dateUpdate>
     <courierId>0</courierId>
     <parcels>
         <Parcel>
@@ -869,7 +869,7 @@
     <receiverName>Tono</receiverName>
     <receiverPhone>06888777666</receiverPhone>
     <dateCreation>2025-06-03T15:40:20.678901234</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.931293394</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.328296426</dateUpdate>
     <courierId>1</courierId>
     <parcels>
         <Parcel>
@@ -914,7 +914,7 @@
     <receiverName>11111111111111</receiverName>
     <receiverPhone>11111111111111</receiverPhone>
     <dateCreation>2025-06-07T09:19:29.175444954</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.934101327</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.329329990</dateUpdate>
     <courierId>0</courierId>
     <parcels>
     </parcels>
@@ -932,7 +932,7 @@
     <receiverName>222222222222</receiverName>
     <receiverPhone>222222222222</receiverPhone>
     <dateCreation>2025-06-07T09:28:05.522640186</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.935298509</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.330230590</dateUpdate>
     <courierId>0</courierId>
     <parcels>
     </parcels>
@@ -950,7 +950,7 @@
     <receiverName>22222222222</receiverName>
     <receiverPhone>22222222222</receiverPhone>
     <dateCreation>2025-06-07T09:36:05.657183313</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.936439721</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.330718654</dateUpdate>
     <courierId>0</courierId>
     <parcels>
     </parcels>
@@ -968,7 +968,7 @@
     <receiverName>22222222222</receiverName>
     <receiverPhone>22222222222</receiverPhone>
     <dateCreation>2025-06-07T09:36:09.085668407</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.938715142</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.331298202</dateUpdate>
     <courierId>0</courierId>
     <parcels>
     </parcels>
@@ -986,7 +986,7 @@
     <receiverName>33333333333</receiverName>
     <receiverPhone>33333333333</receiverPhone>
     <dateCreation>2025-06-07T09:37:48.792997809</dateCreation>
-    <dateUpdate>2025-06-07T09:39:50.939275885</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.331854265</dateUpdate>
     <courierId>0</courierId>
     <parcels>
     </parcels>
@@ -1004,7 +1004,7 @@
     <receiverName>4444444444</receiverName>
     <receiverPhone>4444444444</receiverPhone>
     <dateCreation>2025-06-07T09:40:07.018268008</dateCreation>
-    <dateUpdate>2025-06-07T09:40:07.018340615</dateUpdate>
+    <dateUpdate>2025-06-07T10:25:04.332337451</dateUpdate>
     <courierId>0</courierId>
     <parcels>
     </parcels>

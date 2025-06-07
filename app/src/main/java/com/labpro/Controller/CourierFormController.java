@@ -3,6 +3,8 @@ package com.labpro.Controller;
 import com.labpro.Admin.Admin;
 import com.labpro.Courier.Courier;
 import com.labpro.Courier.Gender;
+import com.labpro.DataLoaderSaver.DataSaver;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
@@ -52,13 +54,18 @@ public class CourierFormController {
 				target.setPhoneNumber(phone);
 				target.setBirthDate(bd);
 				target.setPhotoPath(photo);
-				Admin.getInstance().updateCourier(target);
+				Admin admin = Admin.getInstance();
+				admin.updateCourier(target);
+				// Simpan data ke file setelah form ditutup
+				DataSaver.saveData(admin.getCurrentPath(), admin.getCurrentExt());
 			} else {
 				int nextId = Admin.getInstance()
 						.getAllCouriers()
 						.getLatestId() + 1;
 				Courier c = new Courier(nextId, name, g, phone, photo, bd, false);
-				Admin.getInstance().addCourier(c);
+				Admin admin = Admin.getInstance();
+				admin.addCourier(c);
+				DataSaver.saveData(admin.getCurrentPath(), admin.getCurrentExt());
 			}
 			close();
 		} catch (IllegalArgumentException ex) {
