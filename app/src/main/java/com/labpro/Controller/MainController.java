@@ -125,7 +125,7 @@ public class MainController extends Application {
         });
 
         // Buat dan tampilkan Scene
-        Scene scene = new Scene(root, 1000, 600);
+        Scene scene = new Scene(root, 1500, 900);
         primaryStage.setTitle("OWCA Logistics - Dashboard");
         primaryStage.setScene(scene);
         primaryStage.show();

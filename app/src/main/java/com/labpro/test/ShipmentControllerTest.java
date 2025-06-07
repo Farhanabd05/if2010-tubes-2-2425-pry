@@ -19,5 +19,7 @@ public class ShipmentControllerTest {
         }
         // Launch JavaFX
         Application.launch(ShipmentController.class, args);
+        assert repo.getAllShipments().getAll().size() == 15 
+            : "Jumlah shipment seharusnya 15, tetapi: " + repo.getAllShipments().getAll().size();
     }
 }
