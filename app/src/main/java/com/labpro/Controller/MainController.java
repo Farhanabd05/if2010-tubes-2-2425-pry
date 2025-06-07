@@ -1,7 +1,9 @@
 package com.labpro.Controller;
 
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -82,12 +84,14 @@ public class MainController extends Application {
 
         // Aksi klik pada tombol "Couriers"
         couriersButton.setOnAction(e -> {
-            // Di tahap berikutnya, ganti dengan panggilan ke CourierController
-            root.setCenter(new Label("Tampilan Manajemen Kurir (CourierController)"));
+            try {
+                Parent p = FXMLLoader.load(getClass().getResource("/fxml/couriermanagement.fxml"));
+                root.setCenter(p);
+            } catch (Exception ex) { ex.printStackTrace(); }
         });
 
         // Buat dan tampilkan Scene
-        Scene scene = new Scene(root, 800, 600);
+        Scene scene = new Scene(root, 1000, 600);
         primaryStage.setTitle("OWCA Logistics - Dashboard");
         primaryStage.setScene(scene);
         primaryStage.show();
