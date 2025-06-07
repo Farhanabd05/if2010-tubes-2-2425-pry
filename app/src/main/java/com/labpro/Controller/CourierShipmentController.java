@@ -105,11 +105,18 @@ public class CourierShipmentController {
     private Image getCourierAvatar(Courier c, double size) {
 
         /* default resource berdasar gender */
-        String res = switch (c.getGender()) {
-            case MALE    -> "/img/male.png";
-            case FEMALE  -> "/img/female.png";
-            default      -> "/img/neutral.png";
-        };
+		String res;
+		switch (c.getGender()) {
+			case MALE:
+				res = "/img/male.png";
+				break;
+			case FEMALE:
+				res = "/img/female.png";
+				break;
+			default:
+				res = "/img/neutral.png";
+				break;
+		}
 
         if (c.getPhotoPath() != null &&
                 !c.getPhotoPath().isBlank() &&

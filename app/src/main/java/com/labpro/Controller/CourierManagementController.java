@@ -96,11 +96,18 @@ public class CourierManagementController {
 			}
 
 			private Image loadDefault(Courier c) {
-				String res = switch (c.getGender()) {
-					case MALE    -> "/img/male.png";
-					case FEMALE  -> "/img/female.png";
-					default      -> "/img/neutral.png";
-				};
+				String res;
+				switch (c.getGender()) {
+					case MALE:
+						res = "/img/male.png";
+						break;
+					case FEMALE:
+						res = "/img/female.png";
+						break;
+					default:
+						res = "/img/neutral.png";
+						break;
+				}
 				URL url = CourierManagementController.class.getResource(res);
 				if (url == null) {
 					System.err.println("Default image not found: " + res);

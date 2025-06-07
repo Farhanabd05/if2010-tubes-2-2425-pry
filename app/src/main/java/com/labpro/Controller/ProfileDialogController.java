@@ -66,11 +66,18 @@ public class ProfileDialogController {
 		}
 
 		// 2) fallback default berdasar gender
-		String res = switch (c.getGender()) {
-			case MALE    -> "/img/male.png";
-			case FEMALE  -> "/img/female.png";
-			default      -> "/img/neutral.png";
-		};
+		String res;
+		switch (c.getGender()) {
+			case MALE:
+				res = "/img/male.png";
+				break;
+			case FEMALE:
+				res = "/img/female.png";
+				break;
+			default:
+				res = "/img/neutral.png";
+				break;
+		}
 
 		URL url = ProfileDialogController.class.getResource(res);
 		return (url != null)
