@@ -1176,20 +1176,44 @@
     <id>35</id>
     <resiNumber>SPX00035</resiNumber>
     <destination>4444444444444</destination>
-    <shipmentStatus>MENUNGGU_KONFIRMASI</shipmentStatus>
+    <shipmentStatus>TIBA_DI_TUJUAN</shipmentStatus>
     <senderName>4444444444444</senderName>
     <senderPhone>4444444444444</senderPhone>
     <receiverName>4444444444444</receiverName>
     <receiverPhone>4444444444444</receiverPhone>
     <dateCreation>2025-06-07T18:17:33.431036547</dateCreation>
-    <dateUpdate>2025-06-07T18:17:33.431311450</dateUpdate>
-    <courierId>0</courierId>
+    <dateUpdate>2025-06-07T21:27:07.603929602</dateUpdate>
+    <courierId>1</courierId>
     <parcels>
         <Parcel>
             <id>48</id>
         </Parcel>
     </parcels>
     <logs>
+        <ShipmentLog>
+            <oldShipmentStatus>MENUNGGU_KONFIRMASI</oldShipmentStatus>
+            <newShipmentStatus>DIPROSES</newShipmentStatus>
+            <timestamp>2025-06-07T21:26:56.856267150</timestamp>
+            <msg>Shipment status updated from MENUNGGU_KONFIRMASI to DIPROSES</msg>
+        </ShipmentLog>
+        <ShipmentLog>
+            <oldShipmentStatus>DIPROSES</oldShipmentStatus>
+            <newShipmentStatus>MENUNGGU_KURIR</newShipmentStatus>
+            <timestamp>2025-06-07T21:26:59.073142752</timestamp>
+            <msg>Shipment status updated from DIPROSES to MENUNGGU_KURIR</msg>
+        </ShipmentLog>
+        <ShipmentLog>
+            <oldShipmentStatus>MENUNGGU_KURIR</oldShipmentStatus>
+            <newShipmentStatus>DIKIRIM</newShipmentStatus>
+            <timestamp>2025-06-07T21:27:01.343227764</timestamp>
+            <msg>Shipment status updated from MENUNGGU_KURIR to DIKIRIM</msg>
+        </ShipmentLog>
+        <ShipmentLog>
+            <oldShipmentStatus>DIKIRIM</oldShipmentStatus>
+            <newShipmentStatus>TIBA_DI_TUJUAN</newShipmentStatus>
+            <timestamp>2025-06-07T21:27:07.603967721</timestamp>
+            <msg>Shipment status updated from DIKIRIM to TIBA_DI_TUJUAN</msg>
+        </ShipmentLog>
     </logs>
     <shipmentType>DOMESTIC</shipmentType>
 </Shipment>
