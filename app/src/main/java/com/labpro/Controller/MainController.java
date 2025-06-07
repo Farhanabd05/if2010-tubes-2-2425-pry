@@ -34,6 +34,7 @@ public class MainController extends Application {
 
     private BorderPane root;
     private PluginManager pluginManager;
+    private ParcelController parcelController;
 
     @Override
     public void start(Stage primaryStage) {
@@ -80,6 +81,7 @@ public class MainController extends Application {
             try {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/parcel.fxml"));
                 Parent parcelView = loader.load();
+                parcelController = loader.getController();
                 parcelView.getStylesheets().add(getClass().getResource("/css/parcel-table.css").toExternalForm());
                 root.setCenter(parcelView);
             } catch (IOException ex) {
