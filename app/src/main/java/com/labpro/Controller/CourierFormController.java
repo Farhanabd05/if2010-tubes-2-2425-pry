@@ -21,7 +21,10 @@ public class CourierFormController {
 	private boolean editing;
 	private Runnable onDone;
 
-	@FXML private void initialize(){ genderChoice.getItems().setAll(Gender.values()); }
+	@FXML private void initialize(){
+		genderChoice.getItems().setAll(Gender.values());
+		genderChoice.setValue(Gender.MALE); // default value
+		; }
 
 	public void setTarget(Courier c, boolean edit, Runnable whenDone){
 		this.target=c; this.editing=edit; this.onDone=whenDone;
