@@ -7,6 +7,7 @@ import javafx.collections.*;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
@@ -133,12 +134,17 @@ public class CourierManagementController {
 		});
 
 		actionCol.setCellFactory(col -> new TableCell<>() {
+			private final HBox container = new HBox(5);
 			private final Button edit = new Button("✎");
 			private final Button del = new Button("🗑");
 
 			{
+				container.getStyleClass().add("action-buttons-container");
 				edit.getStyleClass().add("edit-button");
 				del.getStyleClass().add("delete-button");
+
+				container.setAlignment(Pos.CENTER);
+				container.getChildren().addAll(edit, del);
 
 				edit.setOnAction(e -> openForm(getRowCourier(), true));
 				del.setOnAction(e -> softDelete(getRowCourier()));
@@ -153,7 +159,9 @@ public class CourierManagementController {
 					setGraphic(null);
 					return;
 				}
-				setGraphic(new HBox(4, edit, del));
+				setGraphic(container);
+				// Set alignment for the entire cell
+				setAlignment(Pos.CENTER);
 			}
 
 			private Courier getRowCourier() {

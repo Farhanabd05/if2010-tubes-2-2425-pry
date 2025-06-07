@@ -80,7 +80,7 @@ HBox Label {
 
 /* Column width constraints to prevent horizontal scrolling */
 .table-view .table-column {
-    -fx-alignment: CENTER_LEFT;
+    -fx-alignment: CENTER;
 }
 
 .table-view .table-row-cell {
@@ -101,7 +101,7 @@ HBox Label {
     -fx-font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
     -fx-text-fill: #374151;
     -fx-border-color: transparent;
-    -fx-alignment: CENTER-LEFT;
+    -fx-alignment: CENTER;
     -fx-font-weight: 500;
     -fx-min-height: 40px; /* Match couriermanagement-table.css */
     -fx-pref-height: 40px; /* Match couriermanagement-table.css */
