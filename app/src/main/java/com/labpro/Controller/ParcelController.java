@@ -55,7 +55,7 @@ public class ParcelController implements Initializable {
     private ObservableList<ParcelData> parcelList;    // Store current page parcels
     private FilteredList<ParcelData> filteredList;
     private Admin admin;
-    private static final String XML_FILE_PATH = "src/main/resources/data/Parcel.xml";
+    private static final String FILE_PATH = Admin.getInstance().getCurrentPath() + "/parcels.xml";
     private static final int ITEMS_PER_PAGE = 20;
     private int currentPage = 0;
     private int totalPages = 0;
@@ -336,7 +336,7 @@ public class ParcelController implements Initializable {
     
     private void loadDataFromXML() {
         try {
-            admin.loadAllParcelsFromXML(XML_FILE_PATH);
+            admin.loadAllParcelsFromXML(FILE_PATH);
             refreshTableData();
             updateStatusLabel("Data loaded successfully from XML");
         } catch (Exception e) {
@@ -624,7 +624,7 @@ public class ParcelController implements Initializable {
     
     private void saveDataToXML() {
         try {
-            admin.saveAllParcelsToXML(XML_FILE_PATH);
+            admin.saveAllParcelsToXML(FILE_PATH);
             updateStatusLabel("Data saved successfully to XML");
         } catch (Exception e) {
             updateStatusLabel("Error saving data: " + e.getMessage());
