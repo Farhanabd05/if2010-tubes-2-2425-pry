@@ -150,6 +150,10 @@ public class Shipment {
         }
     }
 
+    public void loadCourier(Courier c) {
+        this.courier = c; // Set courier tanpa update dateUpdate
+    }
+
     public void unsetCourier() {
         this.courier = null; // unset courier
         this.shipmentStatus = ShipmentStatus.MENUNGGU_KONFIRMASI; // set status shipment ke MENUNGGU_KONFIRMASI

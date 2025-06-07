@@ -486,6 +486,9 @@ public class ShipmentController extends Application {
                 newShipment.addParcel(p);  // method addParcel akan set status parcel ke REGISTERED :contentReference[oaicite:1]{index=1}
             }
 
+            // Simpan data ke file setelah form ditutup
+            Admin admin = Admin.getInstance();
+            DataSaver.saveData(admin.getCurrentPath(), admin.getCurrentExt());
             // Tutup form, lalu refresh tabel utama
             formStage.close();
             refreshTable();
@@ -1191,6 +1194,9 @@ public class ShipmentController extends Application {
 
             // Jika ada adapter XML, panggil simpan semula: AdapterToXMLShipment.saveAll(...)
             Admin.getInstance().updateShipment(s);
+            // Simpan data ke file setelah form ditutup
+            Admin admin = Admin.getInstance();
+            DataSaver.saveData(admin.getCurrentPath(), admin.getCurrentExt());
             tableView.refresh();
             formStage.close();
             refreshTable();

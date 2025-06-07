@@ -30,6 +30,8 @@ public class Admin {
     private AdapterToJSONParcel parcelJSONAdapter;
     private AdapterToJSONShipment shipmentJSONAdapter;
     private String adminNames;
+    private String currentPath;
+    private String currentExt;
     // Konstruktor private agar tidak dapat diinstansiasi dari luar
     private Admin() {
         // Inisialisasi repository/adapter placeholder
@@ -43,9 +45,22 @@ public class Admin {
         this.parcelJSONAdapter = new AdapterToJSONParcel();
         this.shipmentJSONAdapter = new AdapterToJSONShipment();
         this.adminNames = "admin";
+        this.currentPath = "";
+        this.currentExt = "";
     }
 
-
+    public String getCurrentPath() {
+        return currentPath;
+    }
+    public void setCurrentPath(String currentPath) {
+        this.currentPath = currentPath;
+    }
+    public String getCurrentExt() {
+        return currentExt;
+    }
+    public void setCurrentExt(String currentExt) {
+        this.currentExt = currentExt;
+    }
     public static Admin getAdmin() {
         return instance;
     }
