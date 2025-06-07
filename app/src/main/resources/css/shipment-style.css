@@ -1,0 +1,636 @@
+/* ===== ROOT STYLING ===== */
+.root {
+    -fx-font-family: "Segoe UI", "Roboto", "Arial", sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: #f8f9fa;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.main-container {
+    -fx-background-color: linear-gradient(to bottom, #ffffff, #f8f9fa);
+    -fx-padding: 15px;
+    -fx-spacing: 15px;
+}
+
+/* ===== TOOLBAR STYLING ===== */
+.tool-bar {
+    -fx-background-color: linear-gradient(to bottom, #4a90e2, #357abd);
+    -fx-border-color: #2c5aa0;
+    -fx-border-width: 0 0 2px 0;
+    -fx-padding: 12px 15px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 5, 0, 0, 2);
+}
+
+.tool-bar .button {
+    -fx-background-color: linear-gradient(to bottom, #5cb85c, #449d44);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-padding: 10px 20px;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 3, 0, 0, 1);
+    -fx-cursor: hand;
+}
+
+.tool-bar .button:hover {
+    -fx-background-color: linear-gradient(to bottom, #6cc66c, #4db54d);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.tool-bar .button:pressed {
+    -fx-background-color: linear-gradient(to bottom, #449d44, #357a35);
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+/* ===== SEARCH BOX STYLING ===== */
+.search-container {
+    -fx-background-color: white;
+    -fx-border-color: #dee2e6;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 15px;
+    -fx-spacing: 10px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 3, 0, 0, 1);
+}
+
+.search-container .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #495057;
+    -fx-font-size: 13px;
+}
+
+.search-container .text-field {
+    -fx-background-color: #f8f9fa;
+    -fx-border-color: #ced4da;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 8px 12px;
+    -fx-font-size: 13px;
+    -fx-min-width: 200px;
+}
+
+.search-container .text-field:focused {
+    -fx-border-color: #4a90e2;
+    -fx-background-color: white;
+    -fx-effect: dropshadow(gaussian, rgba(74,144,226,0.3), 3, 0, 0, 0);
+}
+
+.search-container .combo-box {
+    -fx-background-color: #f8f9fa;
+    -fx-border-color: #ced4da;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-min-width: 120px;
+}
+
+.search-container .combo-box .arrow-button {
+    -fx-background-color: #e9ecef;
+    -fx-border-color: #ced4da;
+    -fx-border-width: 0 0 0 1px;
+}
+
+.search-container .combo-box:showing .arrow-button {
+    -fx-background-color: #4a90e2;
+}
+
+.search-container .button {
+    -fx-background-color: linear-gradient(to bottom, #007bff, #0056b3);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 16px;
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+    -fx-cursor: hand;
+}
+
+.search-container .button:hover {
+    -fx-background-color: linear-gradient(to bottom, #0069d9, #004085);
+}
+
+.search-container .button:pressed {
+    -fx-background-color: linear-gradient(to bottom, #0056b3, #003d82);
+}
+
+/* ===== TABLE VIEW STYLING ===== */
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    /* PERFORMANCE: Disable shadows during scrolling */
+    -fx-effect: null;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+    -fx-border-color: #dee2e6;
+    -fx-border-width: 0 0 2px 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: #f9fafb;
+    -fx-border-color: transparent transparent #e5e7eb transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 12 16;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -fx-text-fill: #6b7280;
+}
+
+.table-view .column-header .label {
+    -fx-alignment: CENTER;
+    -fx-text-alignment: CENTER;
+    -fx-content-display: CENTER;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #6b7280;
+    -fx-padding: 0;
+}
+
+.table-view .table-cell {
+    -fx-padding: 0 12;
+    -fx-font-size: 14px;
+    -fx-font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -fx-text-fill: #374151;
+    -fx-border-color: transparent;
+    -fx-alignment: CENTER-LEFT;
+    -fx-font-weight: 500;
+    /* Ensure minimum height for better vertical alignment */
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+}
+
+.table-view .table-row-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #f3f4f6 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #f8f9fa;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #e3f2fd;
+    -fx-border-color: #2196f3;
+    -fx-border-width: 1px;
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: #f9fafb;
+}
+
+.table-view .table-cell:filled:selected {
+    -fx-text-fill: #1f2937;
+}
+
+/* ===== ACTION BUTTONS IN TABLE ===== */
+.action-btn {
+    -fx-min-width: 30px;
+    -fx-min-height: 30px;
+    -fx-max-width: 30px;
+    -fx-max-height: 30px;
+    -fx-background-radius: 15px;
+    -fx-border-radius: 15px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 2, 0, 0, 1);
+}
+
+.action-btn-delete {
+    -fx-background-color: linear-gradient(to bottom, #dc3545, #c82333);
+    -fx-text-fill: white;
+}
+
+.action-btn-delete:hover {
+    -fx-background-color: linear-gradient(to bottom, #e55563, #dc3545);
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+}
+
+.action-btn-edit {
+    -fx-background-color: linear-gradient(to bottom, #ffc107, #e0a800);
+    -fx-text-fill: #212529;
+}
+
+.action-btn-edit:hover {
+    -fx-background-color: linear-gradient(to bottom, #ffcd39, #ffc107);
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+}
+
+.action-btn-edit:disabled {
+    -fx-background-color: #6c757d;
+    -fx-text-fill: #adb5bd;
+    -fx-opacity: 0.6;
+}
+
+.btn-assign {
+    -fx-background-color: linear-gradient(to bottom, #17a2b8, #138496);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 6px 12px;
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+    -fx-cursor: hand;
+    -fx-font-size: 11px;
+}
+
+.btn-assign:hover {
+    -fx-background-color: linear-gradient(to bottom, #1fc8e3, #17a2b8);
+}
+
+/* ===== PAGINATION STYLING ===== */
+.pagination-control {
+    -fx-background-color: white;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 15px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 4, 0, 0, 2);
+}
+
+.pagination-control .pagination {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+/* Page number buttons */
+.pagination-control .page-button {
+    -fx-background-color: white;
+    -fx-border-color: #d1d5db;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-max-width: 40px;
+    -fx-max-height: 40px;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-text-fill: #4b5563;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 2, 0, 0, 1);
+}
+
+.pagination-control .page-button:hover {
+    -fx-background-color: #f3f4f6;
+    -fx-border-color: #9ca3af;
+    -fx-text-fill: #1f2937;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.pagination-control .page-button:selected {
+    -fx-background-color: linear-gradient(to bottom, #4a90e2, #357abd);
+    -fx-border-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.3), 4, 0, 0, 2);
+}
+
+.pagination-control .page-button:armed {
+    -fx-background-color: #e5e7eb;
+    -fx-scale-x: 0.95;
+    -fx-scale-y: 0.95;
+}
+
+/* Left and right arrow buttons */
+.pagination-control .left-arrow-button,
+.pagination-control .right-arrow-button {
+    -fx-background-color: #f9fafb;
+    -fx-border-color: #d1d5db;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-max-width: 40px;
+    -fx-max-height: 40px;
+    -fx-cursor: hand;
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.pagination-control .left-arrow-button:hover,
+.pagination-control .right-arrow-button:hover {
+    -fx-background-color: #f3f4f6;
+    -fx-border-color: #9ca3af;
+    -fx-text-fill: #374151;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.pagination-control .left-arrow-button:disabled,
+.pagination-control .right-arrow-button:disabled {
+    -fx-opacity: 0.4;
+    -fx-cursor: default;
+}
+
+.pagination-control .left-arrow-button:disabled:hover,
+.pagination-control .right-arrow-button:disabled:hover {
+    -fx-scale-x: 1.0;
+    -fx-scale-y: 1.0;
+}
+
+/* Pagination container spacing */
+.pagination-control .pagination .button-container {
+    -fx-spacing: 4px;
+    -fx-alignment: center;
+}
+
+/* Custom pagination info text */
+.pagination-info {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6b7280;
+    -fx-font-weight: 500;
+    -fx-padding: 8px 0;
+}
+
+/* Alternative compact pagination style */
+.pagination-compact {
+    -fx-background-color: transparent;
+    -fx-padding: 10px 0;
+}
+
+.pagination-compact .page-button {
+    -fx-min-width: 32px;
+    -fx-min-height: 32px;
+    -fx-max-width: 32px;
+    -fx-max-height: 32px;
+    -fx-font-size: 12px;
+}
+
+/* Pagination wrapper for better spacing */
+.pagination-wrapper {
+    -fx-alignment: center;
+    -fx-padding: 20px 0;
+    -fx-background-color: transparent;
+}
+
+/* Hover animations */
+.pagination-control .page-button,
+.pagination-control .left-arrow-button,
+.pagination-control .right-arrow-button {
+    -fx-transition: all 0.2s ease;
+}
+
+/* Active page indicator enhancement */
+.pagination-control .page-button:selected:hover {
+    -fx-background-color: linear-gradient(to bottom, #5ba3f5, #4a90e2);
+}
+
+/* Ellipsis styling for many pages */
+.pagination-control .ellipsis-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: #9ca3af;
+    -fx-font-size: 16px;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-cursor: default;
+}
+
+.pagination-control .ellipsis-button:hover {
+    -fx-background-color: transparent;
+    -fx-scale-x: 1.0;
+    -fx-scale-y: 1.0;
+}
+
+/* ===== FORM DIALOG STYLING ===== */
+.dialog-pane {
+    -fx-background-color: white;
+    -fx-border-color: #dee2e6;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 5);
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: linear-gradient(to bottom, #4a90e2, #357abd);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-padding: 15px;
+}
+
+.dialog-pane .content {
+    -fx-padding: 20px;
+}
+
+.dialog-pane .button-bar {
+    -fx-background-color: #f8f9fa;
+    -fx-border-color: #dee2e6;
+    -fx-border-width: 1px 0 0 0;
+    -fx-padding: 15px 20px;
+}
+
+/* ===== FORM CONTROLS ===== */
+.form-container {
+    -fx-background-color: white;
+    -fx-padding: 20px;
+    -fx-spacing: 15px;
+    -fx-border-color: #dee2e6;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.form-container .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #495057;
+    -fx-font-size: 13px;
+}
+
+.form-container .text-field {
+    -fx-background-color: #f8f9fa;
+    -fx-border-color: #ced4da;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 10px 12px;
+    -fx-font-size: 13px;
+    -fx-min-width: 250px;
+}
+
+.form-container .text-field:focused {
+    -fx-border-color: #4a90e2;
+    -fx-background-color: white;
+    -fx-effect: dropshadow(gaussian, rgba(74,144,226,0.3), 3, 0, 0, 0);
+}
+
+.form-container .combo-box {
+    -fx-background-color: #f8f9fa;
+    -fx-border-color: #ced4da;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-min-width: 250px;
+}
+
+/* ===== LIST VIEW STYLING ===== */
+.list-view {
+    -fx-background-color: white;
+    -fx-border-color: #ced4da;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+.list-view .list-cell {
+    -fx-background-color: white;
+    -fx-border-color: #f1f3f4;
+    -fx-border-width: 0 0 1px 0;
+    -fx-padding: 8px 12px;
+    -fx-text-fill: #495057;
+}
+
+.list-view .list-cell:odd {
+    -fx-background-color: #f8f9fa;
+}
+
+.list-view .list-cell:selected {
+    -fx-background-color: #007bff;
+    -fx-text-fill: white;
+}
+
+.list-view .list-cell:hover {
+    -fx-background-color: #e3f2fd;
+    -fx-cursor: hand;
+}
+
+/* ===== PARCEL CONTAINER BUTTONS ===== */
+.parcel-transfer-btn {
+    -fx-background-color: linear-gradient(to bottom, #6c757d, #545b62);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-background-radius: 20px;
+    -fx-border-radius: 20px;
+    -fx-cursor: hand;
+}
+
+.parcel-transfer-btn:hover {
+    -fx-background-color: linear-gradient(to bottom, #7d868f, #6c757d);
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+}
+
+/* ===== SCROLL PANE STYLING ===== */
+.scroll-pane {
+    -fx-background-color: white;
+    -fx-border-color: #dee2e6;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: white;
+}
+
+.scroll-pane .scroll-bar {
+    -fx-background-color: #f8f9fa;
+}
+
+.scroll-pane .scroll-bar .thumb {
+    -fx-background-color: #ced4da;
+    -fx-background-radius: 4px;
+}
+
+.scroll-pane .scroll-bar .thumb:hover {
+    -fx-background-color: #adb5bd;
+}
+
+/* ===== ALERT DIALOG STYLING ===== */
+.alert {
+    -fx-background-color: white;
+    -fx-border-color: #dee2e6;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0, 0, 5);
+}
+
+.alert .header-panel {
+    -fx-background-color: #f8f9fa;
+    -fx-border-color: #dee2e6;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.alert.error .header-panel {
+    -fx-background-color: #f8d7da;
+    -fx-text-fill: #721c24;
+}
+
+.alert.information .header-panel {
+    -fx-background-color: #d1ecf1;
+    -fx-text-fill: #0c5460;
+}
+
+.alert.confirmation .header-panel {
+    -fx-background-color: #fff3cd;
+    -fx-text-fill: #856404;
+}
+
+/* ===== BUTTON ANIMATIONS ===== */
+.button {
+    -fx-transition: all 0.2s ease;
+}
+
+.button:hover {
+    -fx-transition: all 0.2s ease;
+}
+
+.button:pressed {
+    -fx-transition: all 0.1s ease;
+}
+
+.action-btn-edit:disabled,
+.action-btn-edit-disabled {
+    -fx-background-color: #6c757d !important;
+    -fx-text-fill: #adb5bd !important;
+    -fx-opacity: 0.6;
+    -fx-cursor: default;
+}
+
+.action-btn-edit-disabled:hover {
+    -fx-scale-x: 1.0 !important;
+    -fx-scale-y: 1.0 !important;
+    -fx-background-color: #6c757d !important;
+}
+
+/* Actions container styling */
+.actions-container {
+    -fx-alignment: center;
+    -fx-spacing: 5px;
+}
+
+
+/* ===== RESPONSIVE ADJUSTMENTS ===== */
+@media (max-width: 800px) {
+    .main-container {
+        -fx-padding: 10px;
+        -fx-spacing: 10px;
+    }
+    
+    .search-container {
+        -fx-padding: 10px;
+    }
+    
+    .search-container .text-field {
+        -fx-min-width: 150px;
+    }
+}
