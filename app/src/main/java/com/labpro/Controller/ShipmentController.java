@@ -76,6 +76,13 @@ public class ShipmentController extends Application {
         }
 
         Scene scene = new Scene(mainView, 1000, 600);
+        // Load CSS for the scene
+        try {
+            String cssPath = getClass().getResource("/css/shipment-style.css").toExternalForm();
+            scene.getStylesheets().add(cssPath);
+        } catch (Exception e) {
+            System.err.println("Could not load CSS file: " + e.getMessage());
+        }
         primaryStage.setScene(scene);
         primaryStage.show();
     }
@@ -94,6 +101,7 @@ public class ShipmentController extends Application {
         // Container untuk Search
         HBox searchBox = new HBox(10);
         searchBox.setPadding(new Insets(5, 10, 5, 10));
+        searchBox.getStyleClass().add("search-container"); // Add CSS class
 
         Label lblSearch = new Label("Search:");
         TextField tfSearch = new TextField();
@@ -166,11 +174,18 @@ public class ShipmentController extends Application {
 
         // ===== 4. Susun Layout Utama: MenuBar + Settings sejajar di atas =====
         mainView = new VBox();
-
+        mainView.getStyleClass().add("main-container"); // Add CSS class
         // Setelah penambahan pagination:
         mainView.getChildren().addAll(toolBar, searchBox, pagination);
         VBox.setMargin(pagination, new Insets(10, 10, 10, 10));
 
+        // Load CSS file
+        try {
+            String cssPath = getClass().getResource("/css/shipment-style.css").toExternalForm();
+            mainView.getStylesheets().add(cssPath);
+        } catch (Exception e) {
+            System.err.println("Could not load CSS file: " + e.getMessage());
+        }
         // Muat data awal (jika sudah ada di-memory dari Login)
         refreshTable();
     }
@@ -189,6 +204,7 @@ public class ShipmentController extends Application {
         grid.setPadding(new Insets(15));
         grid.setHgap(10);
         grid.setVgap(10);
+        grid.getStyleClass().add("form-container"); // Add CSS class
 
         // Label & TextField Destination
         Label lblDestination = new Label("Destination:");
@@ -445,6 +461,13 @@ public class ShipmentController extends Application {
         });
 
         Scene formScene = new Scene(grid, 400, 350);
+        // Load CSS for form scene
+        try {
+            String cssPath = getClass().getResource("/css/shipment-style.css").toExternalForm();
+            formScene.getStylesheets().add(cssPath);
+        } catch (Exception e) {
+            System.err.println("Could not load CSS file: " + e.getMessage());
+        }
         formStage.setScene(formScene);
         formStage.initOwner(owner);
         formStage.show();
@@ -682,6 +705,7 @@ public class ShipmentController extends Application {
         grid.setPadding(new Insets(15));
         grid.setHgap(10);
         grid.setVgap(10);
+        grid.getStyleClass().add("form-container"); // Add CSS class
 
         // Label & TextField Destination
         Label lblDestination = new Label("Destination:");
@@ -901,6 +925,13 @@ public class ShipmentController extends Application {
         });
 
         Scene formScene = new Scene(grid, 400, 350);
+        // Load CSS for form scene
+        try {
+            String cssPath = getClass().getResource("/css/shipment-style.css").toExternalForm();
+            formScene.getStylesheets().add(cssPath);
+        } catch (Exception e) {
+            System.err.println("Could not load CSS file: " + e.getMessage());
+        }
         formStage.setScene(formScene);
         // Fix: Gunakan pagination scene sebagai owner, bukan tableView
         if (pagination.getScene() != null && pagination.getScene().getWindow() != null) {
