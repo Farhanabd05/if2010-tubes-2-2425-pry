@@ -75,23 +75,33 @@ public class MainController extends Application {
 
         // HBox sebagai navbar di atas
         HBox navBar = new HBox(10); // spasi horizontal = 10px
+        navBar.getStyleClass().add("nav-bar");
         navBar.setPadding(new Insets(10)); // margin di dalam HBox = 10px
-
-        // Add clock to navbar (leftmost position)
-        clockLabel = new Label("Time: 00:00:00");
-        clockLabel.setPadding(new Insets(5, 15, 5, 0));
 
         Button shipmentsButton = new Button("Shipments");
         Button parcelsButton   = new Button("Parcels");
         Button couriersButton  = new Button("Couriers");
         settingsButton = new Button("Settings"); // Initialize the settings button
 
-        // Add all elements to navbar with clockLabel first
-        navBar.getChildren().addAll(clockLabel, shipmentsButton, parcelsButton, couriersButton, settingsButton);
+        shipmentsButton.getStyleClass().add("nav-button");
+        parcelsButton.getStyleClass().add("nav-button");
+        couriersButton.getStyleClass().add("nav-button");
+        settingsButton.getStyleClass().add("nav-button");
+
+        // Create spacer region to push clock to the right
+        javafx.scene.layout.Region spacer = new javafx.scene.layout.Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        // Clock label (will be positioned on the right)
+        clockLabel = new Label("Time: 00:00:00");
+        clockLabel.getStyleClass().add("clock-label");
+        clockLabel.setPadding(new Insets(5, 0, 5, 15));
+
+        // Add elements to navbar with spacer to push clock to right
+        navBar.getChildren().addAll(shipmentsButton, parcelsButton, couriersButton, settingsButton, spacer, clockLabel);
 
         // Start the clock thread
         startClockThread();
-
         // Combine menu bar and nav bar
         BorderPane topPane = new BorderPane();
         topPane.setTop(menuBar);
@@ -144,6 +154,7 @@ public class MainController extends Application {
 
         // Buat dan tampilkan Scene
         Scene scene = new Scene(root, 1500, 900);
+        scene.getStylesheets().add(getClass().getResource("/css/login.css").toExternalForm());
         primaryStage.setTitle("OWCA Logistics - Dashboard");
         primaryStage.setScene(scene);
         primaryStage.show();

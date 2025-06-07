@@ -52,9 +52,15 @@ public class AdminLoginPage extends Application {
 
         // Layout: VBox dengan spasi 10px dan padding 20px
         VBox vbox = new VBox(10, label, usernameField, loginButton);
+        vbox.getStyleClass().add("login-container");
+        label.getStyleClass().add("login-label");
+        usernameField.getStyleClass().add("input-field");
+        loginButton.getStyleClass().add("primary-button");
+
         vbox.setPadding(new Insets(20));
 
         Scene scene = new Scene(vbox, 300, 180);
+        scene.getStylesheets().add(getClass().getResource("/css/login.css").toExternalForm());
         primaryStage.setScene(scene);
         primaryStage.show();
     }

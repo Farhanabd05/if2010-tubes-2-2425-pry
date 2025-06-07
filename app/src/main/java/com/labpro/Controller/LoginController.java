@@ -2,6 +2,7 @@ package com.labpro.Controller;
 
 import javafx.application.Application;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -57,7 +58,7 @@ public class LoginController extends Application {
 
         // HBox untuk TextField dan Browse button
         HBox pathBox = new HBox(10, folderField, formatDropdown, browseButton);
-
+        pathBox.setAlignment(Pos.CENTER);
         // Tombol Load Data
         Button loadButton = new Button("Load Data");
         loadButton.setDisable(true);
@@ -86,9 +87,17 @@ public class LoginController extends Application {
         });
 
         VBox vbox = new VBox(10, label, pathBox, loadButton);
+        vbox.setAlignment(Pos.CENTER); // Tambahkan ini
         vbox.setPadding(new Insets(20));
+        vbox.getStyleClass().add("login-container");
 
-        Scene scene = new Scene(vbox, 400, 180);
+        label.getStyleClass().add("login-label");
+        folderField.getStyleClass().add("input-field");
+        browseButton.getStyleClass().add("primary-button");
+        loadButton.getStyleClass().add("primary-button");
+
+        Scene scene = new Scene(vbox, 600, 200);
+        scene.getStylesheets().add(getClass().getResource("/css/login.css").toExternalForm());
         primaryStage.setScene(scene);
         primaryStage.show();
     }
@@ -127,8 +136,16 @@ public class LoginController extends Application {
         });
 
         VBox vbox = new VBox(15, prompt, btnAdmin, btnCourier);
+        vbox.setAlignment(Pos.CENTER); // Tambahkan ini
         vbox.setPadding(new Insets(20));
-        Scene scene = new Scene(vbox, 300, 140);
+        vbox.getStyleClass().add("role-container");
+
+        prompt.getStyleClass().add("login-label");
+        btnAdmin.getStyleClass().add("role-button");
+        btnCourier.getStyleClass().add("role-button");
+
+        Scene scene = new Scene(vbox, 600, 200);
+        scene.getStylesheets().add(getClass().getResource("/css/login.css").toExternalForm());
         stage.setScene(scene);
         stage.show();
     }
