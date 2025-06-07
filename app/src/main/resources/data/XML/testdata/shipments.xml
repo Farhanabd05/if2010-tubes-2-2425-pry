@@ -974,11 +974,17 @@
     <receiverName>222222222222</receiverName>
     <receiverPhone>222222222222</receiverPhone>
     <dateCreation>2025-06-07T09:28:05.522640186</dateCreation>
-    <dateUpdate>2025-06-07T10:25:04.330230590</dateUpdate>
+    <dateUpdate>2025-06-07T18:15:33.783322873</dateUpdate>
     <courierId>0</courierId>
     <parcels>
     </parcels>
     <logs>
+        <ShipmentLog>
+            <oldShipmentStatus>MENUNGGU_KONFIRMASI</oldShipmentStatus>
+            <newShipmentStatus>MENUNGGU_KONFIRMASI</newShipmentStatus>
+            <timestamp>2025-06-07T18:15:33.783843924</timestamp>
+            <msg>Parcel removed with ID: 49</msg>
+        </ShipmentLog>
     </logs>
     <shipmentType>DOMESTIC</shipmentType>
 </Shipment>
@@ -1083,7 +1089,7 @@
     <receiverPhone>11111111111111</receiverPhone>
     <dateCreation>2025-06-07T11:41:38.271895018</dateCreation>
     <dateUpdate>2025-06-07T16:23:48.015697298</dateUpdate>
-    <courierId>0</courierId>
+    <courierId>3</courierId>
     <parcels>
     </parcels>
     <logs>
@@ -1102,14 +1108,89 @@
     <receiverName>111111111111</receiverName>
     <receiverPhone>111111111111</receiverPhone>
     <dateCreation>2025-06-07T11:42:22.669825831</dateCreation>
-    <dateUpdate>2025-06-07T11:42:42.604265370</dateUpdate>
+    <dateUpdate>2025-06-07T18:16:27.486347150</dateUpdate>
+    <courierId>0</courierId>
+    <parcels>
+        <Parcel>
+            <id>49</id>
+        </Parcel>
+    </parcels>
+    <logs>
+        <ShipmentLog>
+            <oldShipmentStatus>MENUNGGU_KONFIRMASI</oldShipmentStatus>
+            <newShipmentStatus>MENUNGGU_KONFIRMASI</newShipmentStatus>
+            <timestamp>2025-06-07T18:03:10.969940051</timestamp>
+            <msg>Parcel removed with ID: 48</msg>
+        </ShipmentLog>
+    </logs>
+    <shipmentType>INTERNATIONAL</shipmentType>
+    <taxCode>111111111111</taxCode>
+    <filepath>222222222222</filepath>
+</Shipment>
+<Shipment>
+    <id>33</id>
+    <resiNumber>SPX00033</resiNumber>
+    <destination>11111111111</destination>
+    <shipmentStatus>DIPROSES</shipmentStatus>
+    <senderName>11111111111</senderName>
+    <senderPhone>11111111111</senderPhone>
+    <receiverName>11111111111</receiverName>
+    <receiverPhone>11111111111</receiverPhone>
+    <dateCreation>2025-06-07T17:57:17.085194579</dateCreation>
+    <dateUpdate>2025-06-07T17:57:17.086320324</dateUpdate>
+    <courierId>0</courierId>
+    <parcels>
+        <Parcel>
+            <id>47</id>
+        </Parcel>
+    </parcels>
+    <logs>
+        <ShipmentLog>
+            <oldShipmentStatus>MENUNGGU_KONFIRMASI</oldShipmentStatus>
+            <newShipmentStatus>DIPROSES</newShipmentStatus>
+            <timestamp>2025-06-07T17:57:17.086291500</timestamp>
+            <msg>Shipment status updated from MENUNGGU_KONFIRMASI to DIPROSES</msg>
+        </ShipmentLog>
+    </logs>
+    <shipmentType>DOMESTIC</shipmentType>
+</Shipment>
+<Shipment>
+    <id>34</id>
+    <resiNumber>SPX00034</resiNumber>
+    <destination>1111111111111</destination>
+    <shipmentStatus>MENUNGGU_KONFIRMASI</shipmentStatus>
+    <senderName>11111111111</senderName>
+    <senderPhone>11111111111</senderPhone>
+    <receiverName>11111111111</receiverName>
+    <receiverPhone>11111111111</receiverPhone>
+    <dateCreation>2025-06-07T18:16:49.979382020</dateCreation>
+    <dateUpdate>2025-06-07T18:16:49.979425007</dateUpdate>
     <courierId>0</courierId>
     <parcels>
     </parcels>
     <logs>
     </logs>
-    <shipmentType>INTERNATIONAL</shipmentType>
-    <taxCode>111111111111</taxCode>
-    <filepath>222222222222</filepath>
+    <shipmentType>DOMESTIC</shipmentType>
+</Shipment>
+<Shipment>
+    <id>35</id>
+    <resiNumber>SPX00035</resiNumber>
+    <destination>4444444444444</destination>
+    <shipmentStatus>MENUNGGU_KONFIRMASI</shipmentStatus>
+    <senderName>4444444444444</senderName>
+    <senderPhone>4444444444444</senderPhone>
+    <receiverName>4444444444444</receiverName>
+    <receiverPhone>4444444444444</receiverPhone>
+    <dateCreation>2025-06-07T18:17:33.431036547</dateCreation>
+    <dateUpdate>2025-06-07T18:17:33.431311450</dateUpdate>
+    <courierId>0</courierId>
+    <parcels>
+        <Parcel>
+            <id>48</id>
+        </Parcel>
+    </parcels>
+    <logs>
+    </logs>
+    <shipmentType>DOMESTIC</shipmentType>
 </Shipment>
 </Shipments>
