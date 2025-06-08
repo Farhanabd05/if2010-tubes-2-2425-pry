@@ -31,7 +31,7 @@ Pastikan Anda telah menginstal:
    git clone https://github.com/Labpro-21/if2010-tubes-2-2425-pry
    ```
 
-2. Masukkan command berikut
+2. Masuk ke directory /app/ lalu masukkan command berikut
 
    ```bash
    mvn compile exec:java -Dexec.mainClass="com.labpro.test.LoginControllerTest" -Dexec.args="--add-exports javafx.graphics/com.sun.javafx.application=ALL-UNNAMED"
