@@ -1,11 +1,12 @@
 <Parcel>
     <id>1</id>
-    <length>100.0</length>
-    <width>50.0</width>
-    <height>25.0</height>
-    <weight>200.0</weight>
-    <itemType>Elektronik</itemType>
-    <status>REGISTERED</status>
+    <length>11.0</length>
+    <width>11.0</width>
+    <height>11.0</height>
+    <weight>11.0</weight>
+    <itemType>sabu</itemType>
+    <status>UNREGISTERED</status>
+    <barcodePath>test_barcodes/sabu.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>2</id>
@@ -15,6 +16,7 @@
     <weight>500.0</weight>
     <itemType>Pakaian</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Pakaian.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>3</id>
@@ -24,6 +26,7 @@
     <weight>300.0</weight>
     <itemType>Elektronik</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Elektronik.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>4</id>
@@ -33,6 +36,7 @@
     <weight>150.0</weight>
     <itemType>Makanan</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Makanan.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>5</id>
@@ -42,6 +46,7 @@
     <weight>250.0</weight>
     <itemType>Pakaian</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Pakaian.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>6</id>
@@ -51,6 +56,7 @@
     <weight>180.0</weight>
     <itemType>Elektronik</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Elektronik.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>7</id>
@@ -60,6 +66,7 @@
     <weight>220.0</weight>
     <itemType>Makanan</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Makanan.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>8</id>
@@ -69,6 +76,7 @@
     <weight>320.0</weight>
     <itemType>Pakaian</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Pakaian.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>9</id>
@@ -78,6 +86,7 @@
     <weight>260.0</weight>
     <itemType>Elektronik</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Elektronik.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>10</id>
@@ -87,6 +96,7 @@
     <weight>280.0</weight>
     <itemType>Makanan</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Makanan.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>11</id>
@@ -96,6 +106,7 @@
     <weight>340.0</weight>
     <itemType>Pakaian</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Pakaian.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>12</id>
@@ -105,6 +116,7 @@
     <weight>190.0</weight>
     <itemType>Elektronik</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Elektronik.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>13</id>
@@ -114,6 +126,7 @@
     <weight>210.0</weight>
     <itemType>Makanan</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Makanan.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>14</id>
@@ -123,6 +136,7 @@
     <weight>360.0</weight>
     <itemType>Pakaian</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Pakaian.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>15</id>
@@ -132,6 +146,7 @@
     <weight>250.0</weight>
     <itemType>Elektronik</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Elektronik.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>16</id>
@@ -141,6 +156,7 @@
     <weight>170.0</weight>
     <itemType>Makanan</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Makanan.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>17</id>
@@ -150,6 +166,7 @@
     <weight>270.0</weight>
     <itemType>Pakaian</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Pakaian.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>18</id>
@@ -159,6 +176,7 @@
     <weight>230.0</weight>
     <itemType>Elektronik</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Elektronik.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>19</id>
@@ -168,6 +186,7 @@
     <weight>290.0</weight>
     <itemType>Makanan</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Makanan.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>20</id>
@@ -177,6 +196,7 @@
     <weight>310.0</weight>
     <itemType>Pakaian</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Pakaian.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>21</id>
@@ -186,6 +206,7 @@
     <weight>140.0</weight>
     <itemType>Elektronik</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Elektronik.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>22</id>
@@ -195,6 +216,7 @@
     <weight>330.0</weight>
     <itemType>Makanan</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Makanan.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>23</id>
@@ -204,6 +226,7 @@
     <weight>350.0</weight>
     <itemType>Pakaian</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Pakaian.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>24</id>
@@ -213,6 +236,7 @@
     <weight>370.0</weight>
     <itemType>Elektronik</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Elektronik.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>25</id>
@@ -222,6 +246,7 @@
     <weight>390.0</weight>
     <itemType>Makanan</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Makanan.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>26</id>
@@ -231,6 +256,7 @@
     <weight>120.0</weight>
     <itemType>Pakaian</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Pakaian.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>27</id>
@@ -240,6 +266,7 @@
     <weight>410.0</weight>
     <itemType>Elektronik</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Elektronik.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>28</id>
@@ -249,6 +276,7 @@
     <weight>430.0</weight>
     <itemType>Makanan</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Makanan.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>29</id>
@@ -258,6 +286,7 @@
     <weight>450.0</weight>
     <itemType>Pakaian</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Pakaian.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>30</id>
@@ -267,6 +296,7 @@
     <weight>130.0</weight>
     <itemType>Elektronik</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Elektronik.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>31</id>
@@ -276,6 +306,7 @@
     <weight>470.0</weight>
     <itemType>Makanan</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Makanan.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>32</id>
@@ -285,6 +316,7 @@
     <weight>490.0</weight>
     <itemType>Pakaian</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Pakaian.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>33</id>
@@ -294,6 +326,7 @@
     <weight>175.0</weight>
     <itemType>Elektronik</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Elektronik.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>34</id>
@@ -303,6 +336,7 @@
     <weight>195.0</weight>
     <itemType>Makanan</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Makanan.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>35</id>
@@ -312,6 +346,7 @@
     <weight>215.0</weight>
     <itemType>Pakaian</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Pakaian.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>36</id>
@@ -321,6 +356,7 @@
     <weight>235.0</weight>
     <itemType>Elektronik</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Elektronik.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>37</id>
@@ -330,6 +366,7 @@
     <weight>255.0</weight>
     <itemType>Makanan</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Makanan.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>38</id>
@@ -339,6 +376,7 @@
     <weight>275.0</weight>
     <itemType>Pakaian</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Pakaian.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>39</id>
@@ -348,6 +386,7 @@
     <weight>295.0</weight>
     <itemType>Elektronik</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Elektronik.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>40</id>
@@ -357,6 +396,7 @@
     <weight>315.0</weight>
     <itemType>Makanan</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Makanan.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>41</id>
@@ -366,6 +406,7 @@
     <weight>335.0</weight>
     <itemType>Pakaian</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Pakaian.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>42</id>
@@ -375,6 +416,7 @@
     <weight>355.0</weight>
     <itemType>Elektronik</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Elektronik.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>43</id>
@@ -384,6 +426,7 @@
     <weight>375.0</weight>
     <itemType>Makanan</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Makanan.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>44</id>
@@ -393,6 +436,7 @@
     <weight>395.0</weight>
     <itemType>Pakaian</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Pakaian.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>45</id>
@@ -402,6 +446,7 @@
     <weight>415.0</weight>
     <itemType>Elektronik</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/Elektronik.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>46</id>
@@ -411,6 +456,7 @@
     <weight>1.11111111E8</weight>
     <itemType>1111111112</itemType>
     <status>DELETED</status>
+    <barcodePath>test_barcodes/1111111112.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>47</id>
@@ -420,6 +466,7 @@
     <weight>111111.0</weight>
     <itemType>111111</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/111111.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>48</id>
@@ -429,6 +476,7 @@
     <weight>2.222222222E9</weight>
     <itemType>2222222222</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/2222222222.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>49</id>
@@ -438,6 +486,7 @@
     <weight>22.0</weight>
     <itemType>bimoli</itemType>
     <status>REGISTERED</status>
+    <barcodePath>test_barcodes/bimoli.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>50</id>
@@ -447,4 +496,45 @@
     <weight>200.0</weight>
     <itemType>Makanan</itemType>
     <status>UNREGISTERED</status>
+    <barcodePath>test_barcodes/Makanan.png</barcodePath>
+</Parcel>
+<Parcel>
+    <id>51</id>
+    <length>111.0</length>
+    <width>111.0</width>
+    <height>111.0</height>
+    <weight>111.0</weight>
+    <itemType>babi</itemType>
+    <status>UNREGISTERED</status>
+    <barcodePath>/home/farhanabd/OOP/tubes2/if2010-tubes-2-2425-pry/app</barcodePath>
+</Parcel>
+<Parcel>
+    <id>52</id>
+    <length>111.0</length>
+    <width>111.0</width>
+    <height>111.0</height>
+    <weight>111.0</weight>
+    <itemType>aaa</itemType>
+    <status>UNREGISTERED</status>
+    <barcodePath>if2010-tubes-2-2425-pry/test_barcodes/aaa.png</barcodePath>
+</Parcel>
+<Parcel>
+    <id>53</id>
+    <length>111.0</length>
+    <width>111.0</width>
+    <height>111.0</height>
+    <weight>111.0</weight>
+    <itemType>aaa</itemType>
+    <status>UNREGISTERED</status>
+    <barcodePath>test_barcodes/aaa.png</barcodePath>
+</Parcel>
+<Parcel>
+    <id>54</id>
+    <length>111.0</length>
+    <width>111.0</width>
+    <height>111.0</height>
+    <weight>111.0</weight>
+    <itemType>111</itemType>
+    <status>UNREGISTERED</status>
+    <barcodePath>test_barcodes/111.png</barcodePath>
 </Parcel>

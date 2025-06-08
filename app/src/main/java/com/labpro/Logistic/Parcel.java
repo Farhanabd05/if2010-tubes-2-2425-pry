@@ -1,7 +1,10 @@
 package com.labpro.Logistic;
 
+import java.io.File;
+
 import com.labpro.Logistic.enums.ParcelStatus;
 import com.labpro.Logistic.enums.ShipmentStatus;
+import com.labpro.util.ParcelService;
 
 public class Parcel {
 
@@ -14,7 +17,7 @@ public class Parcel {
     private double weight; // in grams
     private String itemType; // e.g. electronics, clothing, etc.
     private ParcelStatus parcelStatus;
-
+    private String barcodePath;
     public Parcel(double length, double width, double height, double weight, String itemType) {
         this.id = ++counter;
         this.setLength(length);
@@ -23,9 +26,21 @@ public class Parcel {
         this.setWeight(weight);
         this.setItemType(itemType);
         this.setParcelStatus(ParcelStatus.UNREGISTERED);
+        // Ganti inisialisasi barcodePath dari null menjadi generate & attach barcode
+        try {
+            String currentDir = System.getProperty("user.dir");
+            String tmpDir = currentDir.substring(0, currentDir.lastIndexOf(File.separator)) + File.separator + "app" + File.separator + "test_barcodes";
+            File dir = new File(tmpDir);
+            if (!dir.exists()) {
+                dir.mkdirs(); // buat direktori jika belum ada
+            }
+            ParcelService.generateAndAttachBarcode(this, tmpDir);
+        } catch (Exception e) {
+            throw new RuntimeException("Gagal generate barcode untuk Parcel ID " + this.id, e);
+        }
     }
 
-    public Parcel(int id, double length, double width, double height, double weight, String itemType, ParcelStatus parcelStatus) {
+    public Parcel(int id, double length, double width, double height, double weight, String itemType, ParcelStatus parcelStatus, String barcodePath) {
         if (id <= 0) {
             throw new IllegalArgumentException("ID must be greater than zero");
         }
@@ -36,6 +51,7 @@ public class Parcel {
         this.setWeight(weight);
         this.setItemType(itemType);
         this.setParcelStatus(parcelStatus);
+        this.barcodePath = barcodePath;
     }
 
     // getter
@@ -130,6 +146,21 @@ public class Parcel {
         }
     }
 
+    public String getBarcodePath() {
+        return this.barcodePath;
+    }
+    public void setBarcodePath(String barcodePath) {
+        if (barcodePath == null || barcodePath.isEmpty()) {
+            throw new IllegalArgumentException("Barcode path cannot be null or empty");
+        }
+        this.barcodePath = barcodePath;
+    }
+    public void setCounter(int counter) {
+        if (counter < 0) {
+            throw new IllegalArgumentException("Counter cannot be negative");
+        }
+        Parcel.counter = counter;
+    }
     @Override
     public String toString() {
         // ANSI color codes

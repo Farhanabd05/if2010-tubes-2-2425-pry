@@ -20,7 +20,7 @@ class ParcelTest {
         String itemType = "Elektronik";
 
         // Act: buat instance Parcel
-        Parcel parcel = new Parcel(id, length, width, height, weight, itemType, status);
+        Parcel parcel = new Parcel(id, length, width, height, weight, itemType, status, null);
 
         // Assert: objek tidak null dan semua getter sesuai
         assertNotNull(parcel, "Parcel seharusnya berhasil dibuat");
@@ -78,22 +78,38 @@ class ParcelTest {
     @Test
     void testZeroIdThrows() {
         assertThrows(IllegalArgumentException.class,
-            () -> new Parcel(0, 10.0, 10.0, 10.0, 100.0, "Elektronik", ParcelStatus.UNREGISTERED),
+            () -> new Parcel(0, 10.0, 10.0, 10.0, 100.0, "Elektronik", ParcelStatus.UNREGISTERED, null),
             "ID = 0 harus melempar IllegalArgumentException");
     }
 
     @Test
     void testNegativeIdThrows() {
         assertThrows(IllegalArgumentException.class,
-            () -> new Parcel(-1, 10.0, 10.0, 10.0, 100.0, "Elektronik", ParcelStatus.UNREGISTERED),
+            () -> new Parcel(-1, 10.0, 10.0, 10.0, 100.0, "Elektronik", ParcelStatus.UNREGISTERED, null),
             "ID negatif harus melempar IllegalArgumentException");
     }
 
     @Test
     void testNullStatusThrows() {
         assertThrows(IllegalArgumentException.class,
-            () -> new Parcel(1, 10.0, 10.0, 10.0, 100.0, "Elektronik", null),
+            () -> new Parcel(1, 10.0, 10.0, 10.0, 100.0, "Elektronik", null, null),
             "Status null harus melempar IllegalArgumentException");
+    }
+
+    @Test
+    void testBarcodePathAttribute() {
+        Parcel p = new Parcel(
+            1,
+            10, 5, 2,
+            500,
+            "Elektronik",
+            ParcelStatus.REGISTERED, null
+        );
+        assertNull(p.getBarcodePath(), "Awalnya barcodePath harus null");
+
+        String path = "/barcodes/P001.png";
+        p.setBarcodePath(path);
+        assertEquals(path, p.getBarcodePath(), "Getter harus mengembalikan path yang diset");
     }
 
 }

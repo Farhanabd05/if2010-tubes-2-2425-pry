@@ -98,8 +98,8 @@ public class AdapterToJSONParcel {
         String weightStr = getValueFromJson(json, "weight", false);
         String itemType = getValueFromJson(json, "itemType", true);
         String statusStr = getValueFromJson(json, "status", true);
-
-        if (idStr == null || lengthStr == null || widthStr == null || heightStr == null || weightStr == null || itemType == null || statusStr == null) {
+        String barcodePath = getValueFromJson(json, "barcodePath", true);
+        if (idStr == null || lengthStr == null || widthStr == null || heightStr == null || weightStr == null || itemType == null || statusStr == null || barcodePath == null) {
             throw new IllegalArgumentException("Failed to parse one or more essential fields from Parcel JSON: " + json);
         }
         
@@ -112,7 +112,8 @@ public class AdapterToJSONParcel {
                 Double.parseDouble(heightStr),
                 Double.parseDouble(weightStr),
                 itemType,
-                status
+                status,
+                barcodePath.isEmpty() ? null : barcodePath
         );
     }
 

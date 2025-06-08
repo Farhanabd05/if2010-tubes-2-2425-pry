@@ -1,6 +1,8 @@
 package com.labpro.Controller;
 
 import com.labpro.util.IconUtil;
+import com.labpro.util.ParcelService;
+
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -20,8 +22,10 @@ import javafx.geometry.Insets;
 import com.labpro.Admin.Admin;
 import com.labpro.DataLoaderSaver.DataSaver;
 import com.labpro.Logistic.Parcel;
+import com.labpro.Logistic.Shipment;
 import com.labpro.Logistic.enums.ParcelStatus;
 
+import java.io.File;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -53,7 +57,7 @@ public class ParcelController implements Initializable {
     @FXML private Button prevButton;
     @FXML private Label pageLabel;
     @FXML private HBox pageButtonsBox;
-    
+    @FXML private ImageView imgBarcode; 
     private ObservableList<ParcelData> allParcelList; // Store all parcels
     private ObservableList<ParcelData> parcelList;    // Store current page parcels
     private FilteredList<ParcelData> filteredList;
@@ -64,9 +68,13 @@ public class ParcelController implements Initializable {
     private int totalPages = 0;
     private List<Button> pageButtons;
     private static final int MAX_PAGE_BUTTONS = 5;
-
+    
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        // dapetin shipment terakhir dari shipmentRepo untuk mengatur counter menjadi ID yang terakhir
+        Parcel latestParcel = Admin.getInstance().getAllParcels().getLastEntity();
+        if (latestParcel != null) latestParcel.setCounter(Admin.getInstance().getAllParcels().getLatestId());
+        
         admin = Admin.getInstance();
         pageButtons = new ArrayList<>();
         
@@ -537,16 +545,15 @@ public class ParcelController implements Initializable {
         dialog.setResultConverter(dialogButton -> {
             if (dialogButton == saveButtonType) {
                 try {
-                    int nextId = getNextAvailableId();
-                    return new Parcel(
-                            nextId,
+
+                    Parcel p = new Parcel(
                             Double.parseDouble(lengthField.getText()),
                             Double.parseDouble(widthField.getText()),
                             Double.parseDouble(heightField.getText()),
                             Double.parseDouble(weightField.getText()),
-                            itemTypeField.getText(),
-                            ParcelStatus.UNREGISTERED  // Always create as UNREGISTERED
+                            itemTypeField.getText()
                     );
+                    return p; // Return the new Parcel object
                 } catch (Exception e) {
                     showAlert("Error", "Please enter valid values for all fields.");
                     return null;
@@ -866,13 +873,45 @@ public class ParcelController implements Initializable {
         Label valueLabel = (Label) statusContainer.getChildren().get(1);
         valueLabel.setStyle(statusStyle);
         
+        // === Tambah kode untuk load dan display barcode ===
+        ImageView barcodeImageView = new ImageView();
+        barcodeImageView.setFitWidth(200);
+        barcodeImageView.setPreserveRatio(true);
+
+        try {
+            // Get the actual parcel from admin repository
+
+            Parcel parcel = admin.getAllParcels().get(parcelData.getId());
+            if (parcel != null && parcel.getBarcodePath() != null) {
+                // dapatkan path ke dir app
+                String appDir = System.getProperty("user.dir");
+                File file = new File(appDir + File.separator + parcel.getBarcodePath());
+                // print path
+                System.out.println("Barcode file path: " + file.getAbsolutePath());
+                if (file.exists()) {
+                    Image img = new Image(file.toURI().toString());
+                    barcodeImageView.setImage(img);
+                } else {
+                    barcodeImageView.setImage(null); // file tidak ditemukan
+                }
+            }
+        } catch (Exception e) {
+            barcodeImageView.setImage(null);
+            System.err.println("Gagal load barcode: " + e.getMessage());
+        }
+
+        Label barcodeLabel = new Label("Barcode:");
+        barcodeLabel.setStyle("-fx-font-weight: bold;");
+
         contentBox.getChildren().addAll(
             itemTypeLabel,
             dimensionsLabel,
             weightLabel,
-            statusValueLabel
+            statusValueLabel,
+            barcodeLabel,
+            barcodeImageView
         );
-        
+
         dialog.getDialogPane().setContent(contentBox);
         dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
         

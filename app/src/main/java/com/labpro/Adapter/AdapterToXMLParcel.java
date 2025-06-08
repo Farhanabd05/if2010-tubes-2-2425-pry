@@ -81,30 +81,35 @@ public class AdapterToXMLParcel {
         sb.append("    <weight>").append(entity.getWeight()).append("</weight>\n");
         sb.append("    <itemType>").append(entity.getItemType()).append("</itemType>\n");
         sb.append("    <status>").append(entity.getParcelStatus()).append("</status>\n");
+        sb.append("    <barcodePath>").append(entity.getBarcodePath()).append("</barcodePath>\n");
         sb.append("</Parcel>");
         return sb.toString();
     }
 
+    // 2) Deserialisasi XML -> Parcel, baca tag <barcodePath> dan pakai konstruktor penuh
     public Parcel XMLToParcel(String xml) {
         if (xml == null || xml.isEmpty()) {
             throw new IllegalArgumentException("XML string cannot be null or empty");
         }
-        String id = xml.replaceAll(".*<id>(\\d+)</id>.*", "$1");
-        String length = xml.replaceAll(".*<length>(.*?)</length>.*", "$1");
-        String width = xml.replaceAll(".*<width>(.*?)</width>.*", "$1");
-        String height = xml.replaceAll(".*<height>(.*?)</height>.*", "$1");
-        String weight = xml.replaceAll(".*<weight>(.*?)</weight>.*", "$1");
-        String itemType = xml.replaceAll(".*<itemType>(.*?)</itemType>.*", "$1");
-        String status = xml.replaceAll(".*<status>(.*?)</status>.*", "$1");
+        String id          = xml.replaceAll(".*<id>(\\d+)</id>.*", "$1");
+        String length      = xml.replaceAll(".*<length>(.*?)</length>.*", "$1");
+        String width       = xml.replaceAll(".*<width>(.*?)</width>.*", "$1");
+        String height      = xml.replaceAll(".*<height>(.*?)</height>.*", "$1");
+        String weight      = xml.replaceAll(".*<weight>(.*?)</weight>.*", "$1");
+        String itemType    = xml.replaceAll(".*<itemType>(.*?)</itemType>.*", "$1");
+        String status      = xml.replaceAll(".*<status>(.*?)</status>.*", "$1");
+        String barcodePath = xml.replaceAll(".*<barcodePath>(.*?)</barcodePath>.*", "$1");
 
-        return new Parcel(
-                Integer.parseInt(id),
-                Double.parseDouble(length),
-                Double.parseDouble(width),
-                Double.parseDouble(height),
-                Double.parseDouble(weight),
-                itemType,
-                ParcelStatus.valueOf(status)
+        Parcel p = new Parcel(
+            Integer.parseInt(id),
+            Double.parseDouble(length),
+            Double.parseDouble(width),
+            Double.parseDouble(height),
+            Double.parseDouble(weight),
+            itemType,
+            ParcelStatus.valueOf(status),
+            barcodePath
         );
+        return p;
     }
 }

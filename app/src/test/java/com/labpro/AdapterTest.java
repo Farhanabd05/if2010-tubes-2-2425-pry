@@ -93,7 +93,7 @@ public class AdapterTest {
     
     @Test
     void testParcelCreation() {
-        Parcel parcel = new Parcel(1, 10.0, 20.0, 30.0, 500.0, "Elektronik", ParcelStatus.UNREGISTERED);
+        Parcel parcel = new Parcel(1, 10.0, 20.0, 30.0, 500.0, "Elektronik", ParcelStatus.UNREGISTERED, null);
         assertNotNull(parcel);
         assertEquals(1, parcel.getId());
         assertEquals(10.0, parcel.getLength());
@@ -137,7 +137,7 @@ public class AdapterTest {
     
     @Test
     void testGenericRepositoryAddAndGet() {
-        Parcel parcel = new Parcel(1, 10.0, 20.0, 30.0, 500.0, "Test Item", ParcelStatus.UNREGISTERED);
+        Parcel parcel = new Parcel(1, 10.0, 20.0, 30.0, 500.0, "Test Item", ParcelStatus.UNREGISTERED,null);
         parcelRepo.add(parcel);
         
         assertEquals(1, parcelRepo.size());
@@ -160,7 +160,7 @@ public class AdapterTest {
     
     @Test
     void testParcelStatusChange() {
-        Parcel parcel = new Parcel(1, 10.0, 20.0, 30.0, 500.0, "Test Item", ParcelStatus.UNREGISTERED);
+        Parcel parcel = new Parcel(1, 10.0, 20.0, 30.0, 500.0, "Test Item", ParcelStatus.UNREGISTERED, null);
         assertEquals(ParcelStatus.UNREGISTERED, parcel.getParcelStatus());
         
         parcel.setParcelStatus(ParcelStatus.REGISTERED);
@@ -175,7 +175,7 @@ public class AdapterTest {
             new ArrayList<>(), new ArrayList<>()
         );
         
-        Parcel parcel = new Parcel(1, 10.0, 20.0, 30.0, 500.0, "Test Item", ParcelStatus.UNREGISTERED);
+        Parcel parcel = new Parcel(1, 10.0, 20.0, 30.0, 500.0, "Test Item", ParcelStatus.UNREGISTERED, null);
         
         assertTrue(shipment.getParcels().isEmpty());
         shipment.addParcel(parcel);

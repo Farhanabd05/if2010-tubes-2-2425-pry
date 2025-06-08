@@ -92,6 +92,17 @@
             <version>5.9.2</version>
             <scope>test</scope>
         </dependency>
+        <!-- ZXing core untuk encode/decode barcode -->
+        <dependency>
+            <groupId>com.google.zxing</groupId>
+            <artifactId>core</artifactId>
+            <version>3.4.1</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.zxing</groupId>
+            <artifactId>javase</artifactId>
+            <version>3.4.1</version>
+        </dependency>
     </dependencies>
 
     <build>

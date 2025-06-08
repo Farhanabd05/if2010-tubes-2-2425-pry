@@ -107,9 +107,9 @@ public class AdapterTest {
 
         // 1. Siapkan repository dan tambahkan objek Parcel contoh
         GenericRepository<Parcel> parcelRepo = new GenericRepository<>(Parcel::getId);
-        Parcel p1 = new Parcel(1, 150.0, 75.0, 40.0, 300.0, "Dokumen", ParcelStatus.UNREGISTERED);
-        Parcel p2 = new Parcel(2, 120.0, 60.0, 30.0, 250.0, "Aksesoris", ParcelStatus.UNREGISTERED);
-        Parcel p3 = new Parcel(3, 200.0, 100.0, 50.0, 500.0, "Barang Pecah Belah", ParcelStatus.UNREGISTERED);
+        Parcel p1 = new Parcel(1, 150.0, 75.0, 40.0, 300.0, "Dokumen", ParcelStatus.UNREGISTERED, null);
+        Parcel p2 = new Parcel(2, 120.0, 60.0, 30.0, 250.0, "Aksesoris", ParcelStatus.UNREGISTERED, null);
+        Parcel p3 = new Parcel(3, 200.0, 100.0, 50.0, 500.0, "Barang Pecah Belah", ParcelStatus.UNREGISTERED, null);
         parcelRepo.add(p1);
         parcelRepo.add(p2);
         parcelRepo.add(p3);
@@ -164,9 +164,9 @@ public class AdapterTest {
         Admin admin = Admin.getInstance();
         admin.addCourier(kurir); // Simpan ke repository admin
         // Buat beberapa parcel untuk shipment
-        Parcel parc1 = new Parcel(1, 150.0, 75.0, 40.0, 300.0, "Dokumen", ParcelStatus.UNREGISTERED);
-        Parcel parc2 = new Parcel(2, 120.0, 60.0, 30.0, 250.0, "Aksesoris", ParcelStatus.UNREGISTERED);
-        Parcel parc3 = new Parcel(3, 200.0, 100.0, 50.0, 500.0, "Barang Pecah Belah", ParcelStatus.UNREGISTERED);
+        Parcel parc1 = new Parcel(1, 150.0, 75.0, 40.0, 300.0, "Dokumen", ParcelStatus.UNREGISTERED, null);
+        Parcel parc2 = new Parcel(2, 120.0, 60.0, 30.0, 250.0, "Aksesoris", ParcelStatus.UNREGISTERED, null);
+        Parcel parc3 = new Parcel(3, 200.0, 100.0, 50.0, 500.0, "Barang Pecah Belah", ParcelStatus.UNREGISTERED, null);
         admin.addParcel(parc1); // Simpan ke repository admin
         admin.addParcel(parc2); // Simpan ke repository admin
         admin.addParcel(parc3); // Simpan ke repository admin

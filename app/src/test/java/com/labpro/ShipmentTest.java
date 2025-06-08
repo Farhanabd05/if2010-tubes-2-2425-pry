@@ -37,7 +37,7 @@ class ShipmentTest {
                 10, 5, 2,
                 500,
                 "Elektronik",
-                ParcelStatus.REGISTERED
+                ParcelStatus.REGISTERED, null
             )
         );
 
@@ -245,7 +245,7 @@ class ShipmentTest {
             null, null
         );
         
-        Parcel parcel = new Parcel(1, 10, 5, 2, 500, "Electronics", ParcelStatus.UNREGISTERED);
+        Parcel parcel = new Parcel(1, 10, 5, 2, 500, "Electronics", ParcelStatus.UNREGISTERED, null);
         shipment.addParcel(parcel);
         
         assertEquals(1, shipment.getParcels().size(), "Harus ada 1 parcel setelah ditambahkan");
@@ -353,7 +353,7 @@ class ShipmentTest {
             null, null
         );
         
-        Parcel parcel = new Parcel(1, 10, 5, 2, 500, "Electronics", ParcelStatus.UNREGISTERED);
+        Parcel parcel = new Parcel(1, 10, 5, 2, 500, "Electronics", ParcelStatus.UNREGISTERED, null);
         shipment.addParcel(parcel);
         
         assertEquals(1, shipment.getParcels().size(), "Harus ada 1 parcel setelah ditambahkan");
@@ -366,8 +366,8 @@ class ShipmentTest {
 
     @Test
     void testSetParcelIfShipmentDeleted() {
-        Parcel parcel1 = new Parcel(1, 10, 5, 2, 500, "Electronics", ParcelStatus.REGISTERED);
-        Parcel parcel2 = new Parcel(2, 15, 10, 3, 750, "Books", ParcelStatus.REGISTERED);
+        Parcel parcel1 = new Parcel(1, 10, 5, 2, 500, "Electronics", ParcelStatus.REGISTERED, null);
+        Parcel parcel2 = new Parcel(2, 15, 10, 3, 750, "Books", ParcelStatus.REGISTERED, null);
         List<Parcel> parcels = List.of(parcel1, parcel2);
         
         Shipment shipment = new Shipment(
@@ -471,7 +471,7 @@ class ShipmentTest {
             10, 5, 2,
             500,
             "Elektronik",
-            ParcelStatus.REGISTERED
+            ParcelStatus.REGISTERED, null
         );
 
         List<Parcel> parcels = Collections.singletonList(parcel);
