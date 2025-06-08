@@ -17,7 +17,9 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
+import javafx.application.Platform;
 import javafx.geometry.Insets;
+import com.labpro.BarcodeScanner.BarcodeScannerService; // Import BarcodeScannerService if it exists
 
 import com.labpro.Admin.Admin;
 import com.labpro.DataLoaderSaver.DataSaver;
@@ -29,11 +31,18 @@ import java.io.File;
 import java.net.URL;
 import java.util.ResourceBundle;
 import org.jfree.data.general.Dataset;
+import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
+import javax.swing.JButton;
+import javax.swing.JPanel;
+import com.github.sarxos.webcam.WebcamPanel; // Import WebcamPanel class
 import java.util.Optional;
 import java.util.ArrayList;
 import java.util.List;
 
 public class ParcelController implements Initializable {
+    private BarcodeScannerService scanner;
+    private Button scannerToggleButton;
     
     @FXML private Button addNewButton;
     @FXML private Button refreshButton;
@@ -84,6 +93,47 @@ public class ParcelController implements Initializable {
         setupTable();
         loadDataFromXML(); // This might be redundant if data is already loaded in Admin, for now leave it here
         setupEventHandlers();
+        
+        // Initialize scanner and toggle button
+        scannerToggleButton = new Button("Start Scanner");
+        scannerToggleButton.getStyleClass().add("scanner-toggle-btn");
+        scannerToggleButton.setOnAction(e -> toggleScanner());
+        
+        // Add scanner button to the toolbar 
+        HBox toolbar = (HBox) addNewButton.getParent();
+        toolbar.getChildren().add(scannerToggleButton);
+
+        // Initialize scanner with callback
+        scanner = new BarcodeScannerService(barcodeText -> {
+            Platform.runLater(() -> {
+                try {
+                    // Parse scanned barcode
+                    int length = Integer.parseInt(barcodeText.substring(0, 4));
+                    int width = Integer.parseInt(barcodeText.substring(4, 8));
+                    int height = Integer.parseInt(barcodeText.substring(8, 12));
+                    int weight = Integer.parseInt(barcodeText.substring(12,17));
+                    int typeCode = Integer.parseInt(barcodeText.substring(17,19));
+
+                    // Search for parcel with these dimensions
+                    Optional<Parcel> matchingParcel = admin.getAllParcels().getAll().values().stream()
+                        .filter(p -> p.getLength() == length 
+                                && p.getWidth() == width
+                                && p.getHeight() == height
+                                && p.getWeight() == weight)
+                        .findFirst();
+
+                    if (matchingParcel.isPresent()) {
+                        Parcel parcel = matchingParcel.get();
+                        // Show parcel details dialog
+                        showParcelDetails(new ParcelData(parcel));
+                    } else {
+                        showAlert("No Match", "No matching parcel found for scanned barcode.");
+                    }
+                } catch (Exception e) {
+                    showAlert("Error", "Invalid barcode format: " + e.getMessage());
+                }
+            });
+        });
     }
     
     private void setupTable() {
@@ -1027,5 +1077,19 @@ public class ParcelController implements Initializable {
         container.getChildren().addAll(labelNode, valueNode);
         container.setAlignment(Pos.CENTER_LEFT);
         return new Label("", container);
+    }
+
+    private void toggleScanner() {
+        if (scanner != null) {
+            if (!scanner.isScanning()) {
+                scanner.start();
+                scannerToggleButton.setText("Stop Scanner");
+                scannerToggleButton.getStyleClass().add("scanner-active");
+            } else {
+                scanner.stop();
+                scannerToggleButton.setText("Start Scanner");
+                scannerToggleButton.getStyleClass().remove("scanner-active");
+            }
+        }
     }
 }

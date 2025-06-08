@@ -275,3 +275,42 @@
 .status-filter:focused {
     -fx-border-color: #3b82f6;
 }
+
+/* Scanner Toggle Button Styling */
+.scanner-toggle-btn {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-cursor: hand;
+    -fx-font-size: 14px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 1);
+    -fx-transition: all 0.2s ease;
+}
+
+.scanner-toggle-btn:hover {
+    -fx-background-color: #2563eb;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 6, 0, 0, 2);
+}
+
+.scanner-toggle-btn:pressed {
+    -fx-background-color: #1d4ed8;
+    -fx-effect: none;
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+/* Active scanner state */
+.scanner-toggle-btn.scanner-active {
+    -fx-background-color: #dc2626;
+}
+
+.scanner-toggle-btn.scanner-active:hover {
+    -fx-background-color: #b91c1c;
+}
+
+.scanner-toggle-btn.scanner-active:pressed {
+    -fx-background-color: #991b1b;
+}

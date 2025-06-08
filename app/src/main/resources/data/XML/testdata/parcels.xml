@@ -1,22 +1,22 @@
 <Parcel>
     <id>1</id>
-    <length>11.0</length>
-    <width>11.0</width>
-    <height>11.0</height>
-    <weight>11.0</weight>
-    <itemType>sabu</itemType>
+    <length>100</length>
+    <width>50</width>
+    <height>30</height>
+    <weight>200</weight>
+    <itemType>Electronics</itemType>
     <status>UNREGISTERED</status>
-    <barcodePath>test_barcodes/sabu.png</barcodePath>
+    <barcodePath>test_barcodes/Electronics.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>2</id>
-    <length>200.0</length>
-    <width>100.0</width>
-    <height>50.0</height>
-    <weight>500.0</weight>
-    <itemType>Pakaian</itemType>
+    <length>100.0</length>
+    <width>50.0</width>
+    <height>30.0</height>
+    <weight>200.0</weight>
+    <itemType>Electronics</itemType>
     <status>REGISTERED</status>
-    <barcodePath>test_barcodes/Pakaian.png</barcodePath>
+    <barcodePath>test_barcodes/Electronics.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>3</id>
