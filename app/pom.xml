@@ -92,6 +92,11 @@
             <version>5.9.2</version>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>com.github.sarxos</groupId>
+            <artifactId>webcam-capture</artifactId>
+            <version>0.3.12</version>
+        </dependency>
         <!-- ZXing core untuk encode/decode barcode -->
         <dependency>
             <groupId>com.google.zxing</groupId>
