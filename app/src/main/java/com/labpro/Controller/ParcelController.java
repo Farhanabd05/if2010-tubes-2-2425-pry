@@ -2,13 +2,13 @@ package com.labpro.Controller;
 
 import com.labpro.util.IconUtil;
 import com.labpro.util.ParcelService;
-
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.geometry.Pos;
@@ -28,9 +28,7 @@ import com.labpro.Logistic.enums.ParcelStatus;
 import java.io.File;
 import java.net.URL;
 import java.util.ResourceBundle;
-
 import org.jfree.data.general.Dataset;
-
 import java.util.Optional;
 import java.util.ArrayList;
 import java.util.List;
@@ -62,7 +60,7 @@ public class ParcelController implements Initializable {
     private ObservableList<ParcelData> parcelList;    // Store current page parcels
     private FilteredList<ParcelData> filteredList;
     private Admin admin;
-    private static final String FILE_PATH = Admin.getInstance().getCurrentPath() + "/parcels." + Admin.getInstance().getCurrentExt().toLowerCase();
+    private String FILE_PATH;
     private static final int ITEMS_PER_PAGE = 20;
     private int currentPage = 0;
     private int totalPages = 0;
@@ -77,6 +75,8 @@ public class ParcelController implements Initializable {
         
         admin = Admin.getInstance();
         pageButtons = new ArrayList<>();
+
+        this.FILE_PATH = Admin.getInstance().getCurrentPath() + "/parcels." + Admin.getInstance().getCurrentExt().toLowerCase();
         
         // saveButton.setText("Save");
         // saveButton.getStyleClass().add("add-btn");
@@ -116,7 +116,10 @@ public class ParcelController implements Initializable {
         actionsColumn.setStyle("-fx-alignment: CENTER;");
         
         // Update column headers to show proper units
-        weightColumn.setText("Weight (kg)");
+        weightColumn.setText("Weight (g)");
+        lengthColumn.setText("Length (mm)");
+        widthColumn.setText("Width (mm)");
+        heightColumn.setText("Height (mm)");
         
         // Add cell factory for item type
         itemTypeColumn.setCellFactory(col -> {
@@ -346,6 +349,7 @@ public class ParcelController implements Initializable {
     }
     
     private void loadDataFromXML() {
+        this.FILE_PATH = Admin.getInstance().getCurrentPath() + "/parcels." + Admin.getInstance().getCurrentExt().toLowerCase();
         try {
             admin.loadAllParcelsFromXML(FILE_PATH);
             refreshTableData();
@@ -533,6 +537,37 @@ public class ParcelController implements Initializable {
         Button saveButton = (Button) dialog.getDialogPane().lookupButton(saveButtonType);
         saveButton.getStyleClass().add("save-button");
 
+        // Add validation on button click before the dialog closes
+        saveButton.addEventFilter(ActionEvent.ACTION, event -> {
+            try {
+                double length = Double.parseDouble(lengthField.getText());
+                double width = Double.parseDouble(widthField.getText());
+                double height = Double.parseDouble(heightField.getText());
+                double weight = Double.parseDouble(weightField.getText());
+                String itemType = itemTypeField.getText().trim();
+                
+                if (itemType.isEmpty()) {
+                    showAlert("Error", "Item type cannot be empty.");
+                    event.consume(); // Prevent dialog from closing
+                    return;
+                }
+                
+                if (length <= 0 || width <= 0 || height <= 0 || weight <= 0) {
+                    showAlert("Error", "Dimensions and weight must be positive numbers.");
+                    event.consume(); // Prevent dialog from closing
+                    return;
+                }
+            } catch (NumberFormatException e) {
+                showAlert("Error", "Please enter valid numeric values for dimensions and weight.");
+                event.consume(); // Prevent dialog from closing
+                return;
+            } catch (Exception e) {
+                showAlert("Error", "Please enter valid values for all fields.");
+                event.consume(); // Prevent dialog from closing
+                return;
+            }
+        });
+
         Button cancelButton = (Button) dialog.getDialogPane().lookupButton(cancelButtonType);
         cancelButton.getStyleClass().add("cancel-button");
 
@@ -544,18 +579,17 @@ public class ParcelController implements Initializable {
 
         dialog.setResultConverter(dialogButton -> {
             if (dialogButton == saveButtonType) {
+                // At this point, validation has already passed in the event filter
                 try {
-
-                    Parcel p = new Parcel(
-                            Double.parseDouble(lengthField.getText()),
-                            Double.parseDouble(widthField.getText()),
-                            Double.parseDouble(heightField.getText()),
-                            Double.parseDouble(weightField.getText()),
-                            itemTypeField.getText()
+                    return new Parcel(
+                        Double.parseDouble(lengthField.getText()),
+                        Double.parseDouble(widthField.getText()),
+                        Double.parseDouble(heightField.getText()),
+                        Double.parseDouble(weightField.getText()),
+                        itemTypeField.getText().trim()
                     );
-                    return p; // Return the new Parcel object
                 } catch (Exception e) {
-                    showAlert("Error", "Please enter valid values for all fields.");
+                    // This shouldn't happen since we validated in the event filter
                     return null;
                 }
             }
@@ -599,6 +633,9 @@ public class ParcelController implements Initializable {
         grid.setHgap(15);
         grid.setVgap(12);
         grid.setPadding(new Insets(10, 0, 10, 0));
+
+        // Store original item type to check if it changed
+        String originalItemType = parcelData.getItemType();
 
         // Create styled form fields with current values pre-filled
         Label itemTypeLabel = new Label("Item Type:");
@@ -676,6 +713,37 @@ public class ParcelController implements Initializable {
         Button saveButton = (Button) dialog.getDialogPane().lookupButton(saveButtonType);
         saveButton.getStyleClass().add("save-button");
 
+        // Add validation on button click before the dialog closes
+        saveButton.addEventFilter(ActionEvent.ACTION, event -> {
+            try {
+                double length = Double.parseDouble(lengthField.getText());
+                double width = Double.parseDouble(widthField.getText());
+                double height = Double.parseDouble(heightField.getText());
+                double weight = Double.parseDouble(weightField.getText());
+                String itemType = itemTypeField.getText().trim();
+                
+                if (itemType.isEmpty()) {
+                    showAlert("Error", "Item type cannot be empty.");
+                    event.consume(); // Prevent dialog from closing
+                    return;
+                }
+                
+                if (length <= 0 || width <= 0 || height <= 0 || weight <= 0) {
+                    showAlert("Error", "Dimensions and weight must be positive numbers.");
+                    event.consume(); // Prevent dialog from closing
+                    return;
+                }
+            } catch (NumberFormatException e) {
+                showAlert("Error", "Please enter valid numeric values for dimensions and weight.");
+                event.consume(); // Prevent dialog from closing
+                return;
+            } catch (Exception e) {
+                showAlert("Error", "Please enter valid values for all fields.");
+                event.consume(); // Prevent dialog from closing
+                return;
+            }
+        });
+
         Button cancelButton = (Button) dialog.getDialogPane().lookupButton(cancelButtonType);
         cancelButton.getStyleClass().add("cancel-button");
 
@@ -691,19 +759,48 @@ public class ParcelController implements Initializable {
                     // Get the actual parcel from admin repository
                     Parcel parcel = admin.getAllParcels().get(parcelData.getId());
                     if (parcel != null) {
+                        String newItemType = itemTypeField.getText().trim();
+                        
                         // Update parcel properties
-                        parcel.setItemType(itemTypeField.getText());
+                        parcel.setItemType(newItemType);
                         parcel.setLength(Double.parseDouble(lengthField.getText()));
                         parcel.setWidth(Double.parseDouble(widthField.getText()));
                         parcel.setHeight(Double.parseDouble(heightField.getText()));
                         parcel.setWeight(Double.parseDouble(weightField.getText()));
                         parcel.setParcelStatus(statusCombo.getValue());
 
+                        // Generate new barcode if item type changed
+                        if (!originalItemType.equals(newItemType)) {
+                            try {
+                                String appDir = System.getProperty("user.dir");
+                                String outputDir = appDir + File.separator + "test_barcodes";
+                                
+                                // Create barcodes directory if it doesn't exist
+                                File barcodesDir = new File(outputDir);
+                                if (!barcodesDir.exists()) {
+                                    barcodesDir.mkdirs();
+                                }
+                                // cek apakah barcode sudah ada di dalam foldernya
+                                File existingBarcode = new File(outputDir + File.separator + parcel.getItemType() + ".png");
+                                if (existingBarcode.exists()) {
+                                    System.out.println("Barcode already exists for parcel Type: " + parcel.getItemType());
+                                } else {
+                                    // Generate new barcode and attach to parcel
+                                    ParcelService.generateAndAttachBarcode(parcel, outputDir);
+                                    System.out.println("New barcode generated for parcel ID: " + parcel.getId()
+                                            + " with item type: " + newItemType);
+                                }
+                            } catch (Exception e) {
+                                System.err.println("Failed to generate new barcode: " + e.getMessage());
+                                showAlert("Warning", "Parcel updated but failed to generate new barcode: " + e.getMessage());
+                            }
+                        }
+
                         // Call updateParcel to ensure repository is updated
                         admin.updateParcel(parcel);
 
                         // Update ParcelData object for immediate table refresh
-                        parcelData.setItemType(itemTypeField.getText());
+                        parcelData.setItemType(newItemType);
                         parcelData.setLength(Double.parseDouble(lengthField.getText()));
                         parcelData.setWidth(Double.parseDouble(widthField.getText()));
                         parcelData.setHeight(Double.parseDouble(heightField.getText()));
@@ -728,8 +825,7 @@ public class ParcelController implements Initializable {
             refreshTableData();
             updateStatusLabel("Parcel updated successfully");
         }
-    }
-    
+    }    
     private void deleteParcel(ParcelData parcelData) {
         if (parcelData == null) return;
         
@@ -845,13 +941,13 @@ public class ParcelController implements Initializable {
         
 
         Label itemTypeLabel = createDetailLabel("Item Type:", parcelData.getItemType());
-        Label dimensionsLabel = createDetailLabel("Dimensions:", 
+        Label dimensionsLabel = createDetailLabel("Dimensions (mm):", 
             String.format("%.1f × %.1f × %.1f", 
                 parcelData.getLength(),
                 parcelData.getWidth(),
                 parcelData.getHeight()
             ));
-        Label weightLabel = createDetailLabel("Weight:", String.format("%.1f kg", parcelData.getWeight()));
+        Label weightLabel = createDetailLabel("Weight (g):", String.format("%.1f", parcelData.getWeight()));
         Label statusValueLabel = createDetailLabel("Status:", parcelData.getStatus());
         
 
