@@ -51,7 +51,6 @@ public class Analytics implements IPlugin {
     public Node createUI(Map<String, Object> props) {
         System.out.println("Creating UI for Analytics plugin...");
         
-        
         VBox container = new VBox(10);
         container.setPadding(new Insets(10));
 

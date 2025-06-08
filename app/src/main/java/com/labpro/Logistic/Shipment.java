@@ -3,13 +3,11 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import com.labpro.Logistic.Parcel;
 import com.labpro.Logistic.enums.ShipmentStatus;
 import com.labpro.Logistic.enums.ShipmentType;
 import com.labpro.Logistic.enums.ParcelStatus;
 import com.labpro.Courier.Courier;
 import com.labpro.Courier.Gender;
-import com.labpro.Logistic.ShipmentLog;
 public class Shipment {
     private static int counter = 0;
     // id pengirim (unik, auto increment)

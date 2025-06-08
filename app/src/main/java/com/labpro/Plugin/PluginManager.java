@@ -13,8 +13,6 @@ import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 
 public class PluginManager {
-    //TODO: Load last loaded plugins in a persistent way
-
     
     private final Map<String, IPlugin> plugins = new HashMap<>();
     private final Map<String, String> pluginPaths = new HashMap<>();
@@ -94,7 +92,7 @@ public class PluginManager {
             if (!destFile.exists()) {
                 Files.copy(jarFile.toPath(), destFile.toPath());
                 System.out.println("Copied plugin JAR to: " + destFile.getAbsolutePath());
-                jarFile = destFile; // Use the copied file for loading
+                jarFile = destFile;
             }
         }
         URL jarURL = jarFile.toURI().toURL();
@@ -108,7 +106,6 @@ public class PluginManager {
 
                 if (entry.isDirectory() || !entry.getName().endsWith(".class")) continue;
 
-                // Convert entry name to class name
                 String className = entry.getName()
                     .replace('/', '.')
                     .replace(".class", "");
