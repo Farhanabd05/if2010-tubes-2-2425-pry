@@ -60,4 +60,9 @@ public class DataLoader {
         return false;
     }
     }
+
+    public static boolean loadData(String folderPath) {
+        // Panggil loadData dengan default extension XML
+        return loadData(folderPath, "XML");
+    }
 }
