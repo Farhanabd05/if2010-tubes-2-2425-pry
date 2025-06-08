@@ -1367,6 +1367,10 @@ private Node createPage(int pageIndex) {
         Map<String, Courier> nameToCourierMap = new HashMap<>();
         
         for (Courier courier : allCouriers) {
+            if (courier.isDeleted()) {
+                // Skip courier yang sudah dihapus
+                continue;
+            }
             String name = courier.getName();
             courierNames.add(name);
             nameToCourierMap.put(name, courier);

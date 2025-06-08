@@ -1102,14 +1102,14 @@
     <id>32</id>
     <resiNumber>SPX00032</resiNumber>
     <destination>111111111111</destination>
-    <shipmentStatus>MENUNGGU_KONFIRMASI</shipmentStatus>
+    <shipmentStatus>GAGAL</shipmentStatus>
     <senderName>111111111111</senderName>
     <senderPhone>111111111111</senderPhone>
     <receiverName>111111111111</receiverName>
     <receiverPhone>111111111111</receiverPhone>
     <dateCreation>2025-06-07T11:42:22.669825831</dateCreation>
-    <dateUpdate>2025-06-07T18:16:27.486347150</dateUpdate>
-    <courierId>0</courierId>
+    <dateUpdate>2025-06-08T09:02:07.267604910</dateUpdate>
+    <courierId>1</courierId>
     <parcels>
         <Parcel>
             <id>49</id>
@@ -1121,6 +1121,18 @@
             <newShipmentStatus>MENUNGGU_KONFIRMASI</newShipmentStatus>
             <timestamp>2025-06-07T18:03:10.969940051</timestamp>
             <msg>Parcel removed with ID: 48</msg>
+        </ShipmentLog>
+        <ShipmentLog>
+            <oldShipmentStatus>MENUNGGU_KONFIRMASI</oldShipmentStatus>
+            <newShipmentStatus>GAGAL</newShipmentStatus>
+            <timestamp>2025-06-08T09:02:07.264598834</timestamp>
+            <msg>Shipment status updated from MENUNGGU_KONFIRMASI to GAGAL</msg>
+        </ShipmentLog>
+        <ShipmentLog>
+            <oldShipmentStatus>GAGAL</oldShipmentStatus>
+            <newShipmentStatus>GAGAL</newShipmentStatus>
+            <timestamp>2025-06-08T09:02:07.267551770</timestamp>
+            <msg>Parcel removed with ID: 49</msg>
         </ShipmentLog>
     </logs>
     <shipmentType>INTERNATIONAL</shipmentType>
