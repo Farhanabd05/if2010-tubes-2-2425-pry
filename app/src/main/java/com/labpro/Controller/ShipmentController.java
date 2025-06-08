@@ -648,7 +648,7 @@ public class ShipmentController extends Application {
         scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
 
-        Scene scene = new Scene(scrollPane, 800, 700);
+        Scene scene = new Scene(scrollPane, 800, 800);
         scene.getStylesheets().add(getClass().getResource("/css/shipment-detail.css").toExternalForm());
         
         detailStage.setScene(scene);
@@ -718,7 +718,7 @@ public class ShipmentController extends Application {
         TableColumn<ShipmentLog, String> datetimeCol = new TableColumn<>("Datetime");
         datetimeCol.setCellValueFactory(cellData -> {
             LocalDateTime timestamp = cellData.getValue().getTimestamp();
-            String formatted = timestamp.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
+            String formatted = timestamp.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
             return new javafx.beans.property.SimpleStringProperty(formatted);
         });
         datetimeCol.setPrefWidth(120);
@@ -1185,12 +1185,22 @@ private Node createPage(int pageIndex) {
         colAssignCourier.setCellFactory(cellFactory);
         colAssignCourier.setPrefWidth(120);
         // Kolom DateCreation
-        TableColumn<Shipment, LocalDateTime> colDateCreation = new TableColumn<>("Tanggal Buat");
-        colDateCreation.setCellValueFactory(new PropertyValueFactory<>("dateCreation"));
+        TableColumn<Shipment, String> colDateCreation = new TableColumn<>("Tanggal Buat");
+        colDateCreation.setCellValueFactory(cellData -> {
+            LocalDateTime dateCreation = cellData.getValue().getDateCreation();
+            String formatted = dateCreation.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
+            return new javafx.beans.property.SimpleStringProperty(formatted);
+        });
+        colDateCreation.setPrefWidth(120);
 
         // Kolom DateUpdate
-        TableColumn<Shipment, LocalDateTime> colDateUpdate = new TableColumn<>("Tanggal Update");
-        colDateUpdate.setCellValueFactory(new PropertyValueFactory<>("dateUpdate"));
+        TableColumn<Shipment, String> colDateUpdate = new TableColumn<>("Tanggal Update");
+        colDateUpdate.setCellValueFactory(cellData -> {
+            LocalDateTime dateUpdate = cellData.getValue().getDateUpdate();
+            String formatted = dateUpdate.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
+            return new javafx.beans.property.SimpleStringProperty(formatted);
+        });
+        colDateUpdate.setPrefWidth(120);
 
         // Kolom Sender Name
         TableColumn<Shipment, String> colSenderName = new TableColumn<>("Nama Pengirim");
