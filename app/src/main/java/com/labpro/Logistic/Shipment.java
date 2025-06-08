@@ -58,6 +58,8 @@ public class Shipment {
                     ShipmentStatus shipmentStatus, LocalDateTime date_creation, LocalDateTime date_update, 
                     String sender_name, String sender_phone, String receiver_name, String receiver_phone, 
                     Courier courier, List<Parcel> parcels, List<ShipmentLog> logs) {
+        if (id <= 0) throw new IllegalArgumentException("ID must be greater than zero");
+        if (resi_number == null || resi_number.isEmpty()) throw new IllegalArgumentException("Resi number cannot be null or empty");
         if (destination == null || destination.isEmpty()) throw new IllegalArgumentException("Destination cannot be null or empty");
         if (shipmentType == null) throw new IllegalArgumentException("Shipment type cannot be null");
         if (shipmentStatus == null) throw new IllegalArgumentException("Shipment status cannot be null");
@@ -65,7 +67,7 @@ public class Shipment {
         if (sender_phone == null || !sender_phone.matches("\\d{10,15}")) throw new IllegalArgumentException("Sender phone must be a number between 10 and 15 characters long");
         if (receiver_name == null || receiver_name.length() < 3) throw new IllegalArgumentException("Receiver name must be at least 3 characters long");
         if (receiver_phone == null || !receiver_phone.matches("\\d{10,15}")) throw new IllegalArgumentException("Receiver phone must be a number between 10 and 15 characters long");
-        
+
         this.id = id;
         this.resi_number = resi_number;
         this.destination = destination;
