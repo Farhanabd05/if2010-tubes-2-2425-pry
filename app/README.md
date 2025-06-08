@@ -1,81 +1,52 @@
-# Template Tugas Besar 2
+# Tugas Besar 2 IF2010 — Purryvate Purropurrty 🐾
 
-## Prerequisites
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=java&logoColor=white)
+![JavaFX](https://img.shields.io/badge/JavaFX-26A69A?style=for-the-badge&logo=java&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
 
-- Java Development Kit (JDK) 8 or higher
-- JavaFX SDK
-- Apache Maven
+## 📦 Deskripsi Aplikasi
 
-## Installation
+**OWLMS (OWCA Logistics Management System)** adalah aplikasi desktop berbasis **JavaFX** yang dirancang untuk mempermudah pengelolaan alur pengiriman barang, mulai dari:
 
-1. **Download JavaFX SDK:**
+- **Pembuatan dan penugasan parsel ke kurir**
+- **Pelacakan status pengiriman** secara real-time (Menunggu Konfirmasi, Diproses, Menunggu Kurir, Dikirim, Tiba di Tujuan, Gagal)
 
-   Pakai curl, download JavaFX SDK. Untuk memudahkan, pastikan lakukan command ini pada folder `app/` bukan pada root directory.
+Semua data disimpan secara lokal menggunakan format **XML/JSON** yang diakses melalui pola desain **Adapter Pattern** dan **Generics Repository**, sehingga fleksibel dan mudah diperluas.
 
-   ```bash
-   curl -L "https://download2.gluonhq.com/openjfx/21.0.2/openjfx-21.0.2_linux-x64_bin-sdk.zip" -o javafx-sdk.zip
-   ```
+## ⚙️ Prasyarat
 
-2. **Unzip JavaFX SDK**
+Pastikan Anda telah menginstal:
 
-   Setelah download berhasil, unzip sdk.
+- ☕ **Java Development Kit (JDK)** versi 8 atau lebih tinggi  
+- 🎨 **JavaFX SDK**  
+- 🔧 **Apache Maven**
 
-   ```bash
-   unzip javafx-sdk.zip
-   ```
+---
 
-3. **Set Path Variable untuk JavaFX SDK:**
+## 🚀 Cara Menjalankan
 
-   Set `PATH_TO_FX` env variable
-
-   ```bash
-   export PATH_TO_FX="$PWD/javafx-sdk-21.0.2/lib"
-   ```
-
-4. **Compile Aplikasi**
-
-   Untuk membuat runnable JAR file, gunakan command berikut.
+1. Buka terminal dan clone repository:
 
    ```bash
-   mvn package
+   git clone https://github.com/Labpro-21/if2010-tubes-2-2425-pry
    ```
 
-   Jar file akan berada di folder `target/`. Jalankan jar file dengan command berikut.
+2. Masukkan command berikut
 
    ```bash
-   java --module-path $PATH_TO_FX --add-modules javafx.controls,javafx.fxml -jar target/courier-app-1.0-SNAPSHOT.jar
+   mvn compile exec:java -Dexec.mainClass="com.labpro.test.LoginControllerTest" -Dexec.args="--add-exports javafx.graphics/com.sun.javafx.application=ALL-UNNAMED"
    ```
 
-5. **Menjalankan Unit Testing**
+---
 
-   Untuk menjalankan unit testing, gunakan command berikut.
+## 👨‍💻 Tim Pengembang
 
-   ```bash
-   mvn test -Djava.awt.headless=true -Dtestfx.robot=glass -Dglass.platform=Monocle -Dmonocle.platform=Headless -Dprism.order=sw
-   ```
+| NIM        | Nama Lengkap                   |
+|------------|--------------------------------|
+| 13523006   | William Andrian Dharma T       |
+| 13523022   | Kenneth Ricardo Chandra        |
+| 13523032   | Nathan Jovial Hartono          |
+| 13523042   | Abdullah Farhan                |
+| 13523052   | Adhimas Aryo Bimo              |
 
-## Common Problems
-
-1. Rendering Issue untuk MacOS Apple Silicon (Development)
-
-   Seharusnya ini tidak terjadi karena seharusnya menggunakan lingkungan Linux, tetapi jika kalian ada yang memakai MacOS untuk development (tidak disarankan), ini beberapa fix yang bisa dilakukan, download JavaFX SDK dengan `arch64`.
-
-   **Cek arsitektur sistem:**
-   ```bash
-   <!-- Cek apakah sistem menggunakan ARM architecture (Apple Silicon) -->
-   uname -m
-   ```
-
-   ```bash
-   <!-- Download JavaFX SDK untuk Apple Silicon (M1/M2/M3) -->
-   curl -L "https://download2.gluonhq.com/openjfx/21.0.2/openjfx-21.0.2_osx-aarch64_bin-sdk.zip" -o javafx-sdk.zip
-
-   <!-- Unzip file -->
-   unzip javafx-sdk.zip
-
-   <!-- Set path -->
-   export PATH_TO_FX="$PWD/javafx-sdk-21.0.2/lib"
-
-   <!-- Jalankan aplikasi dengan tambahan flag berikut -->
-   java --module-path $PATH_TO_FX --add-modules javafx.controls,javafx.fxml -Dprism.order=sw -jar target/courier-app-1.0-SNAPSHOT.jar
-   ```
+---
