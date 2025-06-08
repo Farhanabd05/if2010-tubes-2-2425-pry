@@ -634,6 +634,9 @@ public class ParcelController implements Initializable {
         grid.setVgap(12);
         grid.setPadding(new Insets(10, 0, 10, 0));
 
+        // Store original item type to check if it changed
+        String originalItemType = parcelData.getItemType();
+
         // Create styled form fields with current values pre-filled
         Label itemTypeLabel = new Label("Item Type:");
         itemTypeLabel.getStyleClass().add("form-label");
@@ -710,6 +713,37 @@ public class ParcelController implements Initializable {
         Button saveButton = (Button) dialog.getDialogPane().lookupButton(saveButtonType);
         saveButton.getStyleClass().add("save-button");
 
+        // Add validation on button click before the dialog closes
+        saveButton.addEventFilter(ActionEvent.ACTION, event -> {
+            try {
+                double length = Double.parseDouble(lengthField.getText());
+                double width = Double.parseDouble(widthField.getText());
+                double height = Double.parseDouble(heightField.getText());
+                double weight = Double.parseDouble(weightField.getText());
+                String itemType = itemTypeField.getText().trim();
+                
+                if (itemType.isEmpty()) {
+                    showAlert("Error", "Item type cannot be empty.");
+                    event.consume(); // Prevent dialog from closing
+                    return;
+                }
+                
+                if (length <= 0 || width <= 0 || height <= 0 || weight <= 0) {
+                    showAlert("Error", "Dimensions and weight must be positive numbers.");
+                    event.consume(); // Prevent dialog from closing
+                    return;
+                }
+            } catch (NumberFormatException e) {
+                showAlert("Error", "Please enter valid numeric values for dimensions and weight.");
+                event.consume(); // Prevent dialog from closing
+                return;
+            } catch (Exception e) {
+                showAlert("Error", "Please enter valid values for all fields.");
+                event.consume(); // Prevent dialog from closing
+                return;
+            }
+        });
+
         Button cancelButton = (Button) dialog.getDialogPane().lookupButton(cancelButtonType);
         cancelButton.getStyleClass().add("cancel-button");
 
@@ -725,19 +759,48 @@ public class ParcelController implements Initializable {
                     // Get the actual parcel from admin repository
                     Parcel parcel = admin.getAllParcels().get(parcelData.getId());
                     if (parcel != null) {
+                        String newItemType = itemTypeField.getText().trim();
+                        
                         // Update parcel properties
-                        parcel.setItemType(itemTypeField.getText());
+                        parcel.setItemType(newItemType);
                         parcel.setLength(Double.parseDouble(lengthField.getText()));
                         parcel.setWidth(Double.parseDouble(widthField.getText()));
                         parcel.setHeight(Double.parseDouble(heightField.getText()));
                         parcel.setWeight(Double.parseDouble(weightField.getText()));
                         parcel.setParcelStatus(statusCombo.getValue());
 
+                        // Generate new barcode if item type changed
+                        if (!originalItemType.equals(newItemType)) {
+                            try {
+                                String appDir = System.getProperty("user.dir");
+                                String outputDir = appDir + File.separator + "test_barcodes";
+                                
+                                // Create barcodes directory if it doesn't exist
+                                File barcodesDir = new File(outputDir);
+                                if (!barcodesDir.exists()) {
+                                    barcodesDir.mkdirs();
+                                }
+                                // cek apakah barcode sudah ada di dalam foldernya
+                                File existingBarcode = new File(outputDir + File.separator + parcel.getItemType() + ".png");
+                                if (existingBarcode.exists()) {
+                                    System.out.println("Barcode already exists for parcel Type: " + parcel.getItemType());
+                                } else {
+                                    // Generate new barcode and attach to parcel
+                                    ParcelService.generateAndAttachBarcode(parcel, outputDir);
+                                    System.out.println("New barcode generated for parcel ID: " + parcel.getId()
+                                            + " with item type: " + newItemType);
+                                }
+                            } catch (Exception e) {
+                                System.err.println("Failed to generate new barcode: " + e.getMessage());
+                                showAlert("Warning", "Parcel updated but failed to generate new barcode: " + e.getMessage());
+                            }
+                        }
+
                         // Call updateParcel to ensure repository is updated
                         admin.updateParcel(parcel);
 
                         // Update ParcelData object for immediate table refresh
-                        parcelData.setItemType(itemTypeField.getText());
+                        parcelData.setItemType(newItemType);
                         parcelData.setLength(Double.parseDouble(lengthField.getText()));
                         parcelData.setWidth(Double.parseDouble(widthField.getText()));
                         parcelData.setHeight(Double.parseDouble(heightField.getText()));
@@ -762,8 +825,7 @@ public class ParcelController implements Initializable {
             refreshTableData();
             updateStatusLabel("Parcel updated successfully");
         }
-    }
-    
+    }    
     private void deleteParcel(ParcelData parcelData) {
         if (parcelData == null) return;
         

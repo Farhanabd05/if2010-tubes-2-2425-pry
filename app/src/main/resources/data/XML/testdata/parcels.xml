@@ -494,9 +494,9 @@
     <width>20.0</width>
     <height>20.0</height>
     <weight>200.0</weight>
-    <itemType>Makanan</itemType>
+    <itemType>masa</itemType>
     <status>UNREGISTERED</status>
-    <barcodePath>test_barcodes/Makanan.png</barcodePath>
+    <barcodePath>test_barcodes/masa.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>51</id>
@@ -506,7 +506,7 @@
     <weight>111.0</weight>
     <itemType>babi</itemType>
     <status>UNREGISTERED</status>
-    <barcodePath>/home/farhanabd/OOP/tubes2/if2010-tubes-2-2425-pry/app</barcodePath>
+    <barcodePath>test_barcodes/babi.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>52</id>
@@ -516,7 +516,7 @@
     <weight>111.0</weight>
     <itemType>aaa</itemType>
     <status>UNREGISTERED</status>
-    <barcodePath>if2010-tubes-2-2425-pry/test_barcodes/aaa.png</barcodePath>
+    <barcodePath>test_barcodes/aaa.png</barcodePath>
 </Parcel>
 <Parcel>
     <id>53</id>
