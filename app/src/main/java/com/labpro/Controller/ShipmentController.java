@@ -11,6 +11,7 @@ import com.labpro.Logistic.Shipment;
 import com.labpro.Logistic.ShipmentLog;
 import com.labpro.Logistic.enums.ShipmentStatus;
 import com.labpro.Logistic.enums.ShipmentType;
+import com.labpro.Notification.NotificationService;
 import com.labpro.util.IconUtil;
 
 import javafx.application.Application;
@@ -1393,6 +1394,7 @@ private Node createPage(int pageIndex) {
             // shipment.setStatus(ShipmentStatus.DIPROSES);
 
             // 6. Refresh tampilan tabel agar perubahan courier muncul
+            NotificationService.notifyShipmentUpdated(shipment);
             DataSaver.saveData(Admin.getInstance().getCurrentPath(), Admin.getInstance().getCurrentExt());
             refreshTable();
         }

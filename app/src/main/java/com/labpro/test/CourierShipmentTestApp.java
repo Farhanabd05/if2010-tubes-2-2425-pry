@@ -50,10 +50,9 @@ public class CourierShipmentTestApp extends Application {
             Admin.getInstance().addShipment(s);
         }
 
-        ctrl.initForCourier(courier);
-
         primaryStage.setTitle("Courier Shipment Management");
         primaryStage.setScene(new Scene(root,900 , 600));
+        ctrl.initForCourier(courier, primaryStage);
         primaryStage.show();
     }
 

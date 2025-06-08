@@ -5,23 +5,33 @@ import com.labpro.Courier.Courier;
 import com.labpro.DataLoaderSaver.DataSaver;
 import com.labpro.Logistic.Shipment;
 import com.labpro.Logistic.enums.ShipmentStatus;
-import javafx.scene.image.*;
+import com.labpro.Notification.NotificationService;
+import com.labpro.Notification.ShipmentUpdateListener;
+import com.labpro.Notification.CourierNotification;
+import com.labpro.Notification.NotificationManager;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.VBox;
 import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 
 import java.net.URL;
+import java.time.LocalDateTime;
 import java.util.*;
+import java.util.ResourceBundle;
 
-public class CourierShipmentController {
+public class CourierShipmentController implements Initializable, ShipmentUpdateListener {
 
     @FXML private MenuButton avatarMenuButton;
     @FXML private TableView<Shipment> shipmentsTable;
@@ -32,62 +42,116 @@ public class CourierShipmentController {
     @FXML private TableColumn<Shipment,Void> actionColumn;
     @FXML private TableColumn<Shipment,Void> saveColumn;
     @FXML private Pagination pagination;
-    @FXML private Label menungguLabel;
-    @FXML private Label diprosesLabel;
-    @FXML private Label menungguKurirLabel;
-    @FXML private Label dikirimLabel;
-    @FXML private Label tibaDiTujuanLabel;
-    @FXML private Label gagalLabel;
-    @FXML private Label pageInfoLabel;
-
+    @FXML private Label menungguLabel, diprosesLabel, menungguKurirLabel, dikirimLabel, tibaDiTujuanLabel, gagalLabel, pageInfoLabel;
 
     private final ObservableList<Shipment> shipmentList = FXCollections.observableArrayList();
     private final ObservableList<Shipment> currentPageData = FXCollections.observableArrayList();
     private static final int ROWS_PER_PAGE = 15;
     private Courier loggedCourier;
+    private NotificationManager notificationManager;
 
-    private static final Map<ShipmentStatus,List<ShipmentStatus>> ALLOWED_TRANSITIONS =
-            Map.of(
-                    ShipmentStatus.MENUNGGU_KONFIRMASI, List.of(ShipmentStatus.DIPROSES, ShipmentStatus.GAGAL),
-                    ShipmentStatus.DIPROSES, List.of(ShipmentStatus.MENUNGGU_KURIR, ShipmentStatus.GAGAL),
-                    ShipmentStatus.MENUNGGU_KURIR, List.of(ShipmentStatus.DIKIRIM, ShipmentStatus.GAGAL),
-                    ShipmentStatus.DIKIRIM, List.of(ShipmentStatus.TIBA_DI_TUJUAN, ShipmentStatus.GAGAL)
-            );
+    private static final Map<ShipmentStatus,List<ShipmentStatus>> ALLOWED_TRANSITIONS = Map.of(
+            ShipmentStatus.MENUNGGU_KONFIRMASI, List.of(ShipmentStatus.DIPROSES, ShipmentStatus.GAGAL),
+            ShipmentStatus.DIPROSES,          List.of(ShipmentStatus.MENUNGGU_KURIR, ShipmentStatus.GAGAL),
+            ShipmentStatus.MENUNGGU_KURIR,    List.of(ShipmentStatus.DIKIRIM, ShipmentStatus.GAGAL),
+            ShipmentStatus.DIKIRIM,           List.of(ShipmentStatus.TIBA_DI_TUJUAN, ShipmentStatus.GAGAL)
+    );
 
     public static void showForCourier(Courier c) {
         try {
             FXMLLoader loader = new FXMLLoader(CourierShipmentController.class.getResource("/fxml/couriershipment.fxml"));
             Parent root = loader.load();
             CourierShipmentController ctrl = loader.getController();
-            ctrl.initForCourier(c);
             Stage stage = new Stage();
             stage.setTitle("Courier Shipment Management");
             stage.setScene(new Scene(root, 1000, 600));
+            // Set on shown handler to initialize after the window is visible
+            stage.setOnShown(e -> ctrl.initForCourier(c, stage));
+
+            stage.setOnCloseRequest(e -> ctrl.cleanup());
+
             stage.show();
         } catch (Exception ex) { ex.printStackTrace(); }
     }
 
-    @FXML
-    private void initialize() {
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
         shipmentsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         noResiColumn.setCellValueFactory(new PropertyValueFactory<>("resiNumber"));
         penerimaColumn.setCellValueFactory(new PropertyValueFactory<>("receiverName"));
         alamatColumn.setCellValueFactory(new PropertyValueFactory<>("destination"));
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("shipmentStatus"));
+
         setupStatusColumn();
         setupActionColumn();
         setupActionSaveColumn();
         setupPagination();
         shipmentsTable.setItems(currentPageData);
     }
-    public void initForCourier(Courier c) {
+
+    public void initForCourier(Courier c, Stage stage) {
         loggedCourier = c;
+
+        // Initialize notification manager immediately instead of using Platform.runLater
+        notificationManager = NotificationManager.getInstance(stage);
+
+//        // Add a debug notification to test if the system works
+//        notificationManager.addNotification(new CourierNotification(
+//                loggedCourier.getId(), -1, "Debug: Testing notification system"
+//        ));
+
+        NotificationService.addListener(this);
+
         setupAvatarMenu();
         avatarMenuButton.setText(c.getName());
-        shipmentList.setAll(Admin.getInstance().getAllShipments().getShipmentsByCourierId(c.getId()));
+
+        shipmentList.setAll(Admin.getInstance()
+                .getAllShipments()
+                .getShipmentsByCourierId(c.getId()));
+
+        Platform.runLater(this::checkForPendingNotifications);
+
         updateStatusCounters();
         setupPagination();
         shipmentsTable.refresh();
+    }
+
+    @Override
+    public void onShipmentUpdated(Shipment shipment) {
+        if (shipment.getCourier() != null &&
+                Objects.equals(shipment.getCourier().getId(), loggedCourier.getId()) &&
+                shipment.getShipmentStatus() == ShipmentStatus.MENUNGGU_KONFIRMASI) {
+
+            // Build notification with courier ID and shipment ID
+            CourierNotification notif = new CourierNotification(
+                    loggedCourier.getId(),
+                    shipment.getId(),
+                    "New shipment waiting for confirmation: " + shipment.getResiNumber()
+            );
+
+            if (notificationManager != null) {
+                notificationManager.addNotification(notif);
+            } else {
+                System.err.println("NotificationManager is null");
+            }
+        }
+    }
+
+    public void cleanup() {
+        // Remove this controller from the list of listeners
+        NotificationService.removeListener(this);
+
+        // Clear all pending notifications for this courier from the NotificationManager
+        if (notificationManager != null && loggedCourier != null) {
+            System.out.println("Cleaning up notifications for courier ID: " + loggedCourier.getId());
+            notificationManager.clearNotificationsForCourier(loggedCourier.getId());
+        }
+    }
+
+    public static void resetNotificationState() {
+        if (NotificationManager.getInstance(null) != null) {
+            NotificationManager.getInstance(null).resetProcessedNotifications();
+        }
     }
 
     private void setupAvatarMenu() {
@@ -305,6 +369,7 @@ public class CourierShipmentController {
 
     @FXML
     private void handleLogout(ActionEvent e) {
+        cleanup();
         ((Stage) shipmentsTable.getScene().getWindow()).close();
         try { new LoginController().showRoleSelection(new Stage()); }
         catch (Exception ex) { ex.printStackTrace(); }
@@ -341,5 +406,26 @@ public class CourierShipmentController {
         dikirimLabel.setText(String.valueOf(dikirim));
         tibaDiTujuanLabel.setText(String.valueOf(tibaDiTujuan));
         gagalLabel.setText(String.valueOf(gagal));
+    }
+
+    // Modify the checkForPendingNotifications method
+    private void checkForPendingNotifications() {
+        for (Shipment shipment : shipmentList) {
+            if (shipment.getShipmentStatus() == ShipmentStatus.MENUNGGU_KONFIRMASI) {
+                System.out.println("checkPendingNotifications");
+                // Create and show notification for pending shipments
+                CourierNotification notification = new CourierNotification(
+                        loggedCourier.getId(),
+                        shipment.getId(),
+                        "New shipment waiting for confirmation: " + shipment.getResiNumber()
+                );
+
+                if (notificationManager != null) {
+                    notificationManager.addNotification(notification);
+                } else {
+                    System.err.println("NotificationManager is null when checking for pending notifications");
+                }
+            }
+        }
     }
 }
