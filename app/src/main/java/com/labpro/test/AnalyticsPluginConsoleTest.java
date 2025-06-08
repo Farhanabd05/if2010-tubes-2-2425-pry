@@ -2,6 +2,7 @@ package com.labpro.test;
 
 import java.util.HashMap;
 import com.labpro.Plugin.PluginManager;
+import com.labpro.Plugin.UIPlugin;
 import com.labpro.Plugin.IPlugin;
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -37,7 +38,8 @@ public class AnalyticsPluginConsoleTest {
                     System.out.println("  Plugin can create JavaFX UI components!");
                     // We can't show the UI in console mode, but we can verify it creates without errors
                     try {
-                        plugin.createUI(new HashMap<>());
+                        UIPlugin uiPlugin = (UIPlugin) plugin;
+                        uiPlugin.createUI(new HashMap<>());
                         System.out.println("  ✓ UI creation successful");
                     } catch (Exception e) {
                         System.out.println("  ✗ UI creation failed: " + e.getMessage());

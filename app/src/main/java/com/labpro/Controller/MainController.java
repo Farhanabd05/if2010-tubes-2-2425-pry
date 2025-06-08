@@ -9,7 +9,7 @@ import com.labpro.DataLoaderSaver.DataLoader;
 import com.labpro.DataLoaderSaver.DataSaver;
 import com.labpro.Plugin.IPlugin;
 import com.labpro.Plugin.PluginManager;
-
+import com.labpro.Plugin.UIPlugin;
 import com.labpro.util.Clock;
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -298,7 +298,8 @@ public class MainController extends Application {
     private void showPlugin(IPlugin plugin) {
         if (plugin.hasUI()) {
             // Display the plugin's UI in the center pane
-            root.setCenter(plugin.createUI(new HashMap<>()));
+            UIPlugin uiPlugin = (UIPlugin) plugin;
+            root.setCenter(uiPlugin.createUI(new HashMap<>()));
         } else {
             // Just execute the plugin and show a message
             plugin.execute();

@@ -21,7 +21,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.geometry.Insets;
 
-public class Analytics implements IPlugin {
+public class Analytics implements IPlugin, UIPlugin {
     @Override
     public String getName() {
         return "Analytics";
