@@ -34,7 +34,7 @@ public class PluginManager {
                 while ((line = reader.readLine()) != null) {
                     line = line.trim();
                     if (line.startsWith("- name: ")) {
-                        line = reader.readLine().trim(); // Read next line for path
+                        line = reader.readLine().trim();
                         if (line.startsWith("path: ")) {
                             String fileName = line.substring(6).trim();
                             String pluginDirPath = System.getProperty("user.dir") + "/plugins";

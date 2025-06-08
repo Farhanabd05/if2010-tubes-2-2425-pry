@@ -4,10 +4,6 @@ import java.util.HashMap;
 import com.labpro.Plugin.PluginManager;
 import com.labpro.Plugin.UIPlugin;
 import com.labpro.Plugin.IPlugin;
-import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
 
 /**
  * Command line test for Analytics Plugin loading
@@ -36,7 +32,6 @@ public class AnalyticsPluginConsoleTest {
                 
                 if (plugin.hasUI()) {
                     System.out.println("  Plugin can create JavaFX UI components!");
-                    // We can't show the UI in console mode, but we can verify it creates without errors
                     try {
                         UIPlugin uiPlugin = (UIPlugin) plugin;
                         uiPlugin.createUI(new HashMap<>());
