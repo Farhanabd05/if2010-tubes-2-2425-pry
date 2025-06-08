@@ -72,6 +72,9 @@ public class MainController extends Application {
         MenuItem loadPluginItem = new MenuItem("Load Plugin...");
         loadPluginItem.setOnAction(e -> loadPluginDialog());
         pluginMenu.getItems().add(loadPluginItem);
+        MenuItem removePluginItem = new MenuItem("Remove Plugin...");
+        removePluginItem.setOnAction(e -> removePluginDialog());
+        pluginMenu.getItems().add(removePluginItem);
         menuBar.getMenus().add(pluginMenu);
 
         // HBox sebagai navbar di atas
@@ -226,13 +229,62 @@ public class MainController extends Application {
         }
     }
 
+    private void removePluginDialog() {
+        // Create a dialog to select which plugin to remove
+        Stage dialogStage = new Stage();
+        dialogStage.setTitle("Remove Plugin");
+
+        VBox vbox = new VBox(10);
+        vbox.setPadding(new Insets(15));
+        vbox.getStyleClass().add("settings-container");
+
+        Label label = new Label("Select plugin to remove:");
+        label.getStyleClass().add("settings-label");
+
+        ComboBox<IPlugin> pluginComboBox = new ComboBox<>();
+        pluginComboBox.getItems().addAll(pluginManager.getAllPlugins());
+        pluginComboBox.setMaxWidth(Double.MAX_VALUE);
+
+        Button removeButton = new Button("Remove");
+        removeButton.getStyleClass().add("settings-button");
+        removeButton.setMaxWidth(Double.MAX_VALUE);
+        removeButton.setOnAction(e -> {
+            IPlugin selectedPlugin = pluginComboBox.getValue();
+            if (selectedPlugin != null) {
+                pluginManager.removePlugin(selectedPlugin.getName());
+                updatePluginsMenu();
+                dialogStage.close();
+            } else {
+                Alert alert = new Alert(Alert.AlertType.WARNING);
+                alert.setTitle("No Plugin Selected");
+                alert.setHeaderText(null);
+                alert.setContentText("Please select a plugin to remove.");
+                alert.showAndWait();
+            }
+        });
+
+        Button cancelButton = new Button("Cancel");
+        cancelButton.getStyleClass().add("settings-button");
+        cancelButton.setMaxWidth(Double.MAX_VALUE);
+        cancelButton.setOnAction(e -> dialogStage.close());
+
+        vbox.getChildren().addAll(label, pluginComboBox, removeButton, cancelButton);
+
+        Scene scene = new Scene(vbox, 300, 200);
+        scene.getStylesheets().add(getClass().getResource("/css/login.css").toExternalForm());
+        
+        dialogStage.setScene(scene);
+        dialogStage.initOwner(settingsButton.getScene().getWindow());
+        dialogStage.show();
+    }
+
     private void updatePluginsMenu() {
         MenuBar menuBar = (MenuBar) ((BorderPane) root.getTop()).getTop();
         Menu pluginMenu = menuBar.getMenus().get(0);
 
         // Clear existing plugin items (keep "Load Plugin..." item)
-        if (pluginMenu.getItems().size() > 1) {
-            pluginMenu.getItems().subList(1, pluginMenu.getItems().size()).clear();
+        if (pluginMenu.getItems().size() > 2) {
+            pluginMenu.getItems().subList(2, pluginMenu.getItems().size()).clear();
         }
 
         // Add menu items for each loaded plugin

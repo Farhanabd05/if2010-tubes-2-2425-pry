@@ -130,6 +130,16 @@ public class PluginManager {
         }
     }
 
+    public void removePlugin(String name) {
+        IPlugin plugin = plugins.remove(name);
+        if (plugin != null) {
+            pluginPaths.remove(name);
+            System.out.println("Removed plugin: " + name);
+        } else {
+            System.out.println("Plugin not found: " + name);
+        }
+    }
+
     public IPlugin getPlugin(String name) {
         return plugins.get(name);
     }

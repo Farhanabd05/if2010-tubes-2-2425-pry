@@ -147,6 +147,21 @@
                             </includes>
                         </configuration>
                     </execution>
+                    <!-- Create separate JAR for DriverSim plugin -->
+                    <execution>
+                        <id>driver-sim-plugin</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                        <configuration>
+                            <classifier>driver-sim-plugin</classifier>
+                            <includes>
+                                <include>com/labpro/Plugin/IPlugin.class</include>
+                                <include>com/labpro/Plugin/DriverSim.class</include>
+                            </includes>
+                        </configuration>
+                    </execution>
                 </executions>
             </plugin>
             <plugin>
