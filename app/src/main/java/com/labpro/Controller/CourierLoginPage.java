@@ -104,6 +104,7 @@ public class CourierLoginPage extends Application {
     }
 
     public static void main(String[] args) {
+        CourierShipmentController.resetNotificationState();
         Application.launch(CourierLoginPage.class, args);
     }
 }

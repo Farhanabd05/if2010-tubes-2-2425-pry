@@ -124,3 +124,12 @@
     <dateOfBirth>2025-06-01</dateOfBirth>
     <isDeleted>false</isDeleted>
 </Courier>
+<Courier>
+    <id>15</id>
+    <name>Bimo</name>
+    <gender>MALE</gender>
+    <phoneNumber>323323232423</phoneNumber>
+    <photoPath>C:\Users\adhim\Pictures\Camera Roll\foto bimo (2).jpg</photoPath>
+    <dateOfBirth>2025-06-08</dateOfBirth>
+    <isDeleted>false</isDeleted>
+</Courier>
