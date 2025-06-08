@@ -2,6 +2,7 @@ package com.labpro.Controller;
 
 import com.labpro.Admin.Admin;
 import com.labpro.Courier.Courier;
+import com.labpro.DataLoaderSaver.DataSaver;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.*;
 import javafx.fxml.FXML;
@@ -247,6 +248,7 @@ public class CourierManagementController {
 	private void softDelete(Courier c){
 		if (c == null) return;
 		Admin.getInstance().softDeleteCourier(c.getId());
+		DataSaver.saveData(Admin.getInstance().getCurrentPath(), Admin.getInstance().getCurrentExt());
 		loadMasterAndPaginate();
 	}
 

@@ -1171,7 +1171,7 @@ private Node createPage(int pageIndex) {
                             } else {
                                 Shipment current = getTableView().getItems().get(getIndex());
                                 // Tampilkan tombol HANYA jika status = MENUNGGU_KONFIRMASI
-                                if (current.getShipmentStatus() == ShipmentStatus.MENUNGGU_KONFIRMASI) {
+                                if (current.getShipmentStatus() == ShipmentStatus.MENUNGGU_KONFIRMASI || current.getShipmentStatus() == ShipmentStatus.GAGAL) {
                                     setGraphic(btnAssign);
                                 } else {
                                     setGraphic(null);
@@ -1266,14 +1266,14 @@ private Node createPage(int pageIndex) {
                             Shipment s = getTableView().getItems().get(getIndex());
                             
                             // Update edit button state based on shipment status
-                            if (s.getShipmentStatus() != ShipmentStatus.MENUNGGU_KONFIRMASI) {
-                                btnEdit.setDisable(true);
-                                btnEdit.getStyleClass().removeAll("action-btn-edit");
-                                btnEdit.getStyleClass().add("action-btn-edit-disabled");
-                            } else {
+                            if (s.getShipmentStatus() == ShipmentStatus.MENUNGGU_KONFIRMASI || s.getShipmentStatus() == ShipmentStatus.GAGAL) {
                                 btnEdit.setDisable(false);
                                 btnEdit.getStyleClass().removeAll("action-btn-edit-disabled");
                                 btnEdit.getStyleClass().add("action-btn-edit");
+                            } else {
+                                btnEdit.setDisable(true);
+                                btnEdit.getStyleClass().removeAll("action-btn-edit");
+                                btnEdit.getStyleClass().add("action-btn-edit-disabled");
                             }
 
                             if (s.getShipmentStatus() == ShipmentStatus.TIBA_DI_TUJUAN) {
@@ -1349,10 +1349,14 @@ private Node createPage(int pageIndex) {
         assert shipment != null : "Shipment tidak boleh null";
 
         // 1. Pastikan status memang MENUNGGU_KONFIRMASI
-        if (shipment.getShipmentStatus() != ShipmentStatus.MENUNGGU_KONFIRMASI) {
-            throw new IllegalArgumentException(
-                "Hanya shipment dengan status MENUNGGU_KONFIRMASI yang boleh di-assign courier."
-            );
+        if (shipment.getShipmentStatus() == ShipmentStatus.MENUNGGU_KONFIRMASI || shipment.getShipmentStatus() == ShipmentStatus.GAGAL) {
+            // Status sudah benar, lanjutkan
+            if(shipment.getShipmentStatus() == ShipmentStatus.GAGAL) {
+                // Jika status GAGAL, reset ke MENUNGGU_KONFIRMASI
+                shipment.setShipmentStatus(ShipmentStatus.MENUNGGU_KONFIRMASI);
+            }
+        } else {
+            throw new IllegalArgumentException("Shipment harus dalam status MENUNGGU_KONFIRMASI atau GAGAL untuk meng-assign courier.");
         }
 
         // 2. Ambil daftar semua courier yang tersedia dari Admin singleton

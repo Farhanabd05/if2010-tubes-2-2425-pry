@@ -311,6 +311,11 @@ public class Admin {
             if (courier != null) {
                 courier.softDelete();
                 courierRepo.update(courier);
+                // untuk semua shipment courier dibuat gagal
+                for (Shipment shipment : shipments) {
+                    shipment.setShipmentStatus(ShipmentStatus.GAGAL);
+                    shipmentRepo.update(shipment);
+                }
                 System.out.println("Kurir dengan ID " + id + " telah di-soft delete.");
                 System.out.println("Kurir ini masih memiliki shipment yang aktif, tidak dapat dihapus secara permanen.");
             } else {
