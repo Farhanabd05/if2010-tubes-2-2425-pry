@@ -4,6 +4,7 @@ import java.io.File;
 import java.lang.reflect.Modifier;
 import java.net.URL;
 import java.net.URLClassLoader;
+import java.nio.file.Files;
 import java.util.Map;
 import java.util.HashMap;
 import java.util.Collection;
@@ -37,8 +38,9 @@ public class PluginManager {
                     if (line.startsWith("- name: ")) {
                         line = reader.readLine().trim(); // Read next line for path
                         if (line.startsWith("path: ")) {
-                            String path = line.substring(6).trim();
-                            loadPlugin(path);
+                            String fileName = line.substring(6).trim();
+                            String pluginDirPath = System.getProperty("user.dir") + "/plugins";
+                            loadPlugin(pluginDirPath + "/" + fileName);
                         }
                     }
                 }
@@ -78,7 +80,23 @@ public class PluginManager {
         if (!jarFile.exists() || !jarFile.getName().endsWith(".jar")) {
             throw new IllegalArgumentException("Invalid JAR path: " + jarPath);
         }
-
+        if (plugins.containsKey(jarFile.getName())) {
+            System.out.println("Plugin already loaded: " + jarFile.getName());
+            return; // Plugin already loaded
+        }
+        if(!jarPath.equals(System.getProperty("user.dir") + "/plugins")) {
+            // Copy the JAR file to the plugins directory if it's not already there
+            File pluginsDir = new File(System.getProperty("user.dir") + "/plugins");
+            if (!pluginsDir.exists()) {
+                pluginsDir.mkdirs();
+            }
+            File destFile = new File(pluginsDir, jarFile.getName());
+            if (!destFile.exists()) {
+                Files.copy(jarFile.toPath(), destFile.toPath());
+                System.out.println("Copied plugin JAR to: " + destFile.getAbsolutePath());
+                jarFile = destFile; // Use the copied file for loading
+            }
+        }
         URL jarURL = jarFile.toURI().toURL();
         try (URLClassLoader loader = new URLClassLoader(new URL[]{jarURL}, this.getClass().getClassLoader());
             JarFile jar = new JarFile(jarFile)) {
@@ -105,7 +123,7 @@ public class PluginManager {
 
                         IPlugin plugin = (IPlugin) clazz.getDeclaredConstructor().newInstance();
                         plugins.put(plugin.getName(), plugin);
-                        pluginPaths.put(plugin.getName(), jarPath);
+                        pluginPaths.put(plugin.getName(), jarFile.getName());
                         System.out.println("Loaded plugin: " + plugin.getName());
                     }
                 } catch (ClassNotFoundException | NoClassDefFoundError ignored) {

@@ -78,11 +78,6 @@ public class MainController extends Application {
         HBox navBar = new HBox(10); // spasi horizontal = 10px
         navBar.getStyleClass().add("nav-bar");
         navBar.setPadding(new Insets(10)); // margin di dalam HBox = 10px
-        navBar.setAlignment(Pos.CENTER);
-
-        // Left side - Navigation buttons
-        HBox leftSection = new HBox(10);
-        leftSection.setAlignment(Pos.CENTER_LEFT);
 
         Button shipmentsButton = new Button("Shipments");
         Button parcelsButton   = new Button("Parcels");
@@ -94,36 +89,17 @@ public class MainController extends Application {
         couriersButton.getStyleClass().add("nav-button");
         settingsButton.getStyleClass().add("nav-button");
 
-        leftSection.getChildren().addAll(shipmentsButton, parcelsButton, couriersButton, settingsButton);
-
-        // Center spacer
+        // Create spacer region to push clock to the right
         javafx.scene.layout.Region spacer = new javafx.scene.layout.Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
-        // Right side - Logo and clock
-        HBox rightSection = new HBox(12);
-        rightSection.getStyleClass().add("logo-clock-container");
-        rightSection.setAlignment(Pos.CENTER_RIGHT);
-
-        // Add logo with appropriate size
-        javafx.scene.image.ImageView logoView = new javafx.scene.image.ImageView(
-                new javafx.scene.image.Image(getClass().getResourceAsStream("/logo/logo.png"))
-        );
-        logoView.setFitHeight(40); // Smaller logo size
-        logoView.setPreserveRatio(true);
-        logoView.getStyleClass().add("app-logo");
-
-        // Clock container with label
-        HBox clockContainer = new HBox();
-        clockContainer.getStyleClass().add("clock-container");
+        // Clock label (will be positioned on the right)
         clockLabel = new Label("Time: 00:00:00");
         clockLabel.getStyleClass().add("clock-label");
-        clockContainer.getChildren().add(clockLabel);
+        clockLabel.setPadding(new Insets(5, 0, 5, 15));
 
-        rightSection.getChildren().addAll(logoView, clockContainer);
-
-        // Add all sections to navbar
-        navBar.getChildren().addAll(leftSection, spacer, rightSection);
+        // Add elements to navbar with spacer to push clock to right
+        navBar.getChildren().addAll(shipmentsButton, parcelsButton, couriersButton, settingsButton, spacer, clockLabel);
 
         // Start the clock thread
         startClockThread();
@@ -256,15 +232,9 @@ public class MainController extends Application {
         // 2. Container utama
         VBox v = new VBox(10);
         v.setPadding(new Insets(15));
-        v.getStyleClass().add("settings-container");
-
-        // Add title
-        Label titleLabel = new Label("OWCA Logistics - Settings");
-        titleLabel.getStyleClass().add("settings-title");
 
         // ===== Tombol Load Data =====
         Button btnLoad = new Button("Load Data");
-        btnLoad.getStyleClass().add("settings-button");
         btnLoad.setMaxWidth(Double.MAX_VALUE);
         btnLoad.setOnAction(evt -> {
             // Dialog memilih format & folder
@@ -274,12 +244,9 @@ public class MainController extends Application {
 
             VBox formatVBox = new VBox(10);
             formatVBox.setPadding(new Insets(15));
-            formatVBox.getStyleClass().add("settings-container");
             formatVBox.setAlignment(Pos.CENTER);
 
             Label formatLabel = new Label("Select file format:");
-            formatLabel.getStyleClass().add("settings-label");
-
             ComboBox<String> formatDropdown = new ComboBox<>();
             formatDropdown.getItems().addAll("XML", "JSON");
             // Set default ke ekstensi saat ini
@@ -287,10 +254,8 @@ public class MainController extends Application {
             formatDropdown.setMaxWidth(Double.MAX_VALUE);
 
             Button browseButton = new Button("Browse");
-            browseButton.getStyleClass().add("settings-button");
             browseButton.setMaxWidth(Double.MAX_VALUE);
             Button cancelButton = new Button("Cancel");
-            cancelButton.getStyleClass().add("settings-button");
             cancelButton.setMaxWidth(Double.MAX_VALUE);
 
             browseButton.setOnAction(browseEvt -> {
@@ -336,15 +301,12 @@ public class MainController extends Application {
             cancelButton.setOnAction(e -> formatStage.close());
 
             formatVBox.getChildren().addAll(formatLabel, formatDropdown, browseButton, cancelButton);
-            Scene formatScene = new Scene(formatVBox, 320, 300);
-            formatScene.getStylesheets().add(getClass().getResource("/css/login.css").toExternalForm());
-            formatStage.setScene(formatScene);
+            formatStage.setScene(new Scene(formatVBox, 250, 200));
             formatStage.show();
         });
 
         // ===== Tombol Save Data =====
-        Button saveButton = new Button("Save Data");
-        saveButton.getStyleClass().add("settings-button");
+        Button saveButton = new Button("Save");
         saveButton.setMaxWidth(Double.MAX_VALUE);
         saveButton.setOnAction(evt -> {
             Stage saveStage = new Stage();
@@ -352,33 +314,23 @@ public class MainController extends Application {
             saveStage.initOwner(settingsStage);
 
             VBox saveVBox = new VBox(10);
-            saveVBox.setPadding(new Insets(20));
-            saveVBox.getStyleClass().add("settings-container");
+            saveVBox.setPadding(new Insets(15));
             saveVBox.setAlignment(Pos.CENTER);
 
             Label folderLabel = new Label("Enter folder name:");
-            folderLabel.getStyleClass().add("settings-label");
-
             TextField folderField = new TextField();
-            folderField.getStyleClass().add("settings-field");
             folderField.setPromptText("e.g. backup_2025");
             folderField.setMaxWidth(Double.MAX_VALUE);
 
             Label fmtLabel = new Label("Select file format:");
-            fmtLabel.getStyleClass().add("settings-label");
-
             ComboBox<String> fmtDropdown = new ComboBox<>();
-            fmtDropdown.getStyleClass().add("settings-combo-box");
             fmtDropdown.getItems().addAll("XML","JSON");
             fmtDropdown.setValue(Admin.getInstance().getCurrentExt());
             fmtDropdown.setMaxWidth(Double.MAX_VALUE);
 
             Button confirmSave = new Button("Save");
-            confirmSave.getStyleClass().add("settings-button");
             confirmSave.setMaxWidth(Double.MAX_VALUE);
-
             Button cancelSave = new Button("Cancel");
-            cancelSave.getStyleClass().add("settings-button");
             cancelSave.setMaxWidth(Double.MAX_VALUE);
 
             confirmSave.setOnAction(saveEvt -> {
@@ -426,15 +378,12 @@ public class MainController extends Application {
             saveVBox.getChildren().addAll(
                     folderLabel, folderField, fmtLabel, fmtDropdown, confirmSave, cancelSave
             );
-            Scene saveScene = new Scene(saveVBox, 320, 300);
-            saveScene.getStylesheets().add(getClass().getResource("/css/login.css").toExternalForm());
-            saveStage.setScene(saveScene);
+            saveStage.setScene(new Scene(saveVBox, 300, 250));
             saveStage.show();
         });
 
         // ===== Tombol Profile =====
         Button btnProfile = new Button("Profile");
-        btnProfile.getStyleClass().add("settings-button");
         btnProfile.setMaxWidth(Double.MAX_VALUE);
         btnProfile.setOnAction(evt -> {
             String username = Admin.getInstance().getAdminName();
@@ -447,7 +396,6 @@ public class MainController extends Application {
 
         // ===== Tombol Logout =====
         Button btnLogout = new Button("Logout");
-        btnLogout.getStyleClass().addAll("settings-button", "danger");
         btnLogout.setMaxWidth(Double.MAX_VALUE);
         btnLogout.setOnAction(evt -> {
             // Tutup jendela Settings
@@ -467,15 +415,12 @@ public class MainController extends Application {
 
         // ===== Tombol Close =====
         Button btnClose = new Button("Close");
-        btnClose.getStyleClass().add("settings-button");
         btnClose.setMaxWidth(Double.MAX_VALUE);
         btnClose.setOnAction(e -> settingsStage.close());
 
         // Tambahkan ke layout dan tampilkan
-        v.getChildren().addAll(titleLabel, btnLoad, saveButton, btnProfile, btnLogout, btnClose);
-        Scene settingsScene = new Scene(v, 320, 370);
-        settingsScene.getStylesheets().add(getClass().getResource("/css/login.css").toExternalForm());
-        settingsStage.setScene(settingsScene);
+        v.getChildren().addAll(btnLoad, saveButton, btnProfile, btnLogout, btnClose);
+        settingsStage.setScene(new Scene(v, 300, 250));
         settingsStage.initOwner(owner);
         settingsStage.show();
     }
